@@ -134,7 +134,7 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 .nextbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:6;width:min(760px,calc(100% - 20px));display:flex;gap:8px;align-items:center;padding:8px 8px 8px 14px;border-radius:16px;background:#171b22f7;border:1px solid #3a414e;box-shadow:0 12px 32px #000c;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .nextbar .t{flex:1;min-width:0}.nextbar small{display:block;color:var(--gold);font-size:11.5px;font-weight:700;letter-spacing:.03em}.nextbar b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
 .nextbar button{min-height:44px;padding:0 12px;font-size:14.5px;white-space:nowrap}.nextbar .ok{background:#2f8a00;border-color:var(--u);color:#fff;font-weight:700}
-@media(max-width:760px){.nextbar{bottom:78px}.toast{bottom:160px}.stp{grid-template-columns:40px minmax(0,1fr);column-gap:10px}.dot{width:40px;height:40px;min-height:40px}.stp::before{left:19px}main[data-view=road] .fbar{position:static}.fbar .frow{flex-wrap:nowrap}.fbar .frow input[type=search]{flex:1 1 0}.fbar .frow #bHide,.fbar .frow #bNewT{flex:none}.nextbar button[data-go]{display:none}}
+@media(max-width:760px){.nextbar{bottom:78px}.toast{bottom:160px}.stp{grid-template-columns:40px minmax(0,1fr);column-gap:10px}.dot{width:40px;height:40px;min-height:40px}.stp::before{left:19px}main[data-view=road] .fbar{position:static}.fbar .frow{flex-wrap:nowrap}.fbar .frow input[type=search]{flex:1 1 0}.fbar .frow #bHide,.fbar .frow #bNewT{flex:none}}
 .plan{margin-bottom:16px}.ptitle{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}.ptitle b{font-size:20px}.ptitle span{color:var(--mut);font-size:13.5px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .pcard{background:#14171d;border:1px solid #2a303b;border-radius:12px;padding:14px}.pcard h3{font-size:15.5px;margin-bottom:10px;color:#eceef2}
@@ -159,6 +159,14 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 .anx .g{font-size:20px;color:var(--acc);align-self:center}.anx .nm{font-size:16px;font-weight:700}.anx p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
 .anx .ab{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.anx .ab>*{flex:1 1 140px;min-height:40px;font-size:14px}
 .pn{color:var(--mut);font-weight:500;font-size:14px;margin-left:2px;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
+.trk{margin-top:22px;background:#12151b;border:1px solid var(--bd);border-radius:14px;padding:14px 14px 4px}
+.trkh{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}.trkh h3{font-size:18px}.trkh span{color:var(--mut);font-size:14px}.trkh b{color:var(--ink)}.trkh b.acc{color:var(--acc)}
+.stp.skip .sb{opacity:.55}.stp.skip .dot{border-style:dashed}
+.ovw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
+.ovc{display:block;text-align:left;height:auto;min-height:0;padding:14px;border-radius:14px;background:#12151b;border:1px solid var(--bd);border-top:3px solid var(--c)}
+.ovc>b{display:block;font-size:17px;margin-bottom:8px}.ovr{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;padding:7px 0;border-top:1px solid var(--bd);font-size:14px}
+.ovr span{color:var(--mut);font-size:12.5px}.ovr em{font-style:normal;color:var(--ink)}.ovr i{font-style:normal;color:var(--acc)}
+.stp.ok .nm{text-decoration:none!important;opacity:1!important}.stp.ok .sy{opacity:.7}.has{font-size:11.5px;font-weight:600;color:#7ee08a;border:1px solid #2c5a33;border-radius:6px;padding:1px 7px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -456,9 +464,9 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 <main data-view="road">
 <div class="fbar"><div class="in">
  <div class="brail" id="brs" role="group" aria-label="Ветка"></div>
- <div class="frow"><input type="search" id="q" placeholder="Поиск: предмет, NPC, заметка…" aria-label="Поиск"><button id="bHide" aria-pressed="false" title="Скрыть выполненные">Скрыть ✓</button><button id="bNewT" title="Своя задача">+</button></div>
- <div class="chips" id="stages" role="group" aria-label="Стадия"></div>
- <input type="checkbox" id="hide" hidden>
+ <div class="frow"><input type="search" id="q" placeholder="Найти предмет: Sponge, Yog, Hyper…" aria-label="Поиск"><button id="bNewT" title="Своя задача">+</button></div>
+ <div id="stages" hidden></div>
+ <input type="checkbox" id="hide" hidden><button id="bHide" hidden></button>
  <div class="fcount" id="fcount"></div>
 </div></div>
 <div class="band" style="padding-top:12px"><div class="wrap"><div id="plan"></div><div class="bintro" id="bintro"></div><div id="road"></div></div>
@@ -666,17 +674,17 @@ const num=n=>n.toLocaleString("ru-RU");
 const RN={c:"Common",u:"Uncommon",r:"Rare",e:"Epic",l:"Legendary",m:"Mythic",d:"Divine"};
 
 function progress(){
- const d=T.filter(t=>S.done[t.id]).length,p=Math.round(d/T.length*100);
+ const TT=TV(),d=TT.filter(t=>S.done[t.id]).length,p=Math.round(d/TT.length*100);
  $("profName").textContent=S.pname?" · "+S.pname:"";
- $("miniP").textContent=p+"%";$("miniBar").style.width=p+"%";$("tbRoad").textContent=T.length-d;
- $("tot").textContent=p+"%";$("totn").textContent=`${d} из ${T.length} задач`;$("totbar").style.width=p+"%";
- $("branches").innerHTML=Object.entries(BR).map(([k,[n,c]])=>{const a=T.filter(t=>t.b===k),x=a.filter(t=>S.done[t.id]).length,q=a.length?Math.round(x/a.length*100):0;
+ $("miniP").textContent=p+"%";$("miniBar").style.width=p+"%";$("tbRoad").textContent=TT.length-d;
+ $("tot").textContent=p+"%";$("totn").textContent=`${d} из ${TT.length} шагов сетапа`;$("totbar").style.width=p+"%";
+ $("branches").innerHTML=Object.entries(BR).filter(([k])=>TRACKS[k]).map(([k,[n,c]])=>{const a=TV().filter(t=>t.b===k),x=a.filter(t=>S.done[t.id]).length,q=a.length?Math.round(x/a.length*100):0;
   return `<button class="brow" data-b="${k}" title="Показать только эту ветку"><span>${n}</span><div class="bar"><i style="width:${q}%;background:${c}"></i></div><em>${x}/${a.length}</em></button>`}).join("");
 }
 function next(){
  const si={e:0,m:1,l:2,x:3},D=S.api;
  const sc=t=>si[t.s]*100-(KEY.has(t.id)?30:0)-(D&&REQ[t.id]&&REQ[t.id](D)?20:0)+(D&&REQ[t.id]&&!REQ[t.id](D)?40:0)+(t.w?15:0)+T.indexOf(t)*0.01;
- const L=T.filter(t=>!S.done[t.id]).sort((a,b)=>sc(a)-sc(b)).slice(0,4);
+ const L=TV().filter(t=>!S.done[t.id]&&reqsMet(t)!==false).sort((a,b)=>sc(a)-sc(b)).slice(0,4);
  $("next").innerHTML=L.length?L.map(t=>`<div class="nxr"><input type="checkbox" data-t="${t.id}" aria-label="Выполнено: ${esc(t.n)}"><div><span class="nm ${t.r}">${esc(t.n)}</span> <span class="tag">${ST[t.s]}</span>${KEY.has(t.id)?' <span class="tag k">★</span>':""}<p>${esc(t.y)}</p></div><button data-go="${t.id}">К карточке</button></div>`).join(""):'<p class="sub" style="color:var(--u)">Все задачи выполнены. Ты прошёл Ironman-роадмап.</p>';
 }
 const PRI={lazy:-40,golem:-39,deepcav:-38,prosp:-37,hotm3:-36,jungle:-35,compactor:-5,fish1:-3,dolphin:-2};
@@ -693,7 +701,7 @@ const BRI={
  eco:["Деньги и база","Booster Cookie, миньоны, банк, компакторы и Experimentation Table — фундамент, на котором держится всё остальное.",'<button data-v="money">Способы заработка</button>']
 };
 const ring=(p,c)=>`<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#20252e" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(p*94.25/100).toFixed(1)} 94.25" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#eceef2">${p}</text></svg>`;
-function chips(){
+function chips_old(){
  $("stages").innerHTML=[["all","Все стадии"],...Object.entries(ST)].map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${fS===k}">${v}</button>`).join("");
  const B=[["all","Всё","#ffaa00"],...Object.entries(BR).map(([k,v])=>[k,v[0],v[1]])];
  $("brs").innerHTML=B.map(([k,n,c])=>{const a=k==="all"?T:T.filter(t=>t.b===k),x=a.filter(t=>S.done[t.id]).length,p=a.length?Math.round(x/a.length*100):0;
@@ -716,9 +724,9 @@ function row(t,cur){
  return `<div class="stp${ok?" ok":""}${cur?" cur":""}${op?" open":""}${met===false&&!ok?" locked":""}" id="c-${t.id}">
  <button class="dot" data-tg="${t.id}" aria-label="${ok?"Снять отметку":"Отметить выполненным"}: ${esc(t.n)}" aria-pressed="${ok}">✓</button>
  <div class="sb" data-op="${t.id}" role="button" tabindex="0" aria-expanded="${op}">
-  <div class="sn">${t.slot?`<span class="slot">${icon(t)}${esc(t.slot)}</span>`:""}<span class="nm ${t.r}">${esc(t.n)}</span>${cur?'<span class="nowb">сейчас</span>':""}${state}</div>
+  <div class="sn">${t.slot?`<span class="slot">${icon(t)}${esc(t.slot)}</span>`:""}<span class="nm ${t.r}">${esc(t.n)}</span>${ok?'<span class="has">✓ есть</span>':""}${cur?'<span class="nowb">следующее</span>':""}${state}</div>
   <div class="sy">${esc(op?t.y:shortY(t.y))}</div>
-  ${!op&&(reqChips||apiTags(t.id)||KEY.has(t.id))?`<div class="sc">${KEY.has(t.id)?'<span class="tag k">★</span>':""}${reqChips}${apiTags(t.id)}</div>`:""}
+  ${!op&&!ok&&reqChips?`<div class="sc">${reqChips}</div>`:""}
  </div>
  ${op?`<div class="sx">${reqBlk}${rec}${res}${easy}${t.up?`<div class="blk"><h4>Дальше</h4><p>${esc(t.up)}</p></div>`:""}
  <textarea data-note="${t.id}" placeholder="Заметка: где лежит, сколько осталось…" aria-label="Заметка">${esc(note)}</textarea>
@@ -726,7 +734,7 @@ function row(t,cur){
  </div>`;
 }
 
-function road(){
+function road_old(){
  const q=$("q").value.trim().toLowerCase(),hide=$("hide").checked;
  $("plan").innerHTML=planHTML();
  const bi=BRI[fB]||BRI.all;
@@ -1226,7 +1234,7 @@ const GEAR=[
 {id:"thunder",s:"l",b:"fish",r:"e",slot:"Броня",n:"Thunder Armor",y:"Лавовая фишинг-броня: +890 Health, +780 Defense, +17.5% Sea Creature Chance и урон по Magmatic-мобам.",h:"Только из Thunder Fragment: 5/8/7/4 на части.",q:"Fishing 36",req:[{t:"skill",k:"fishing",lvl:36}],rec:[["Thunder Fragment",24,"THUNDER_SHARDS"]],easy:["Качай Fishing до 36","Лови лавовых существ на Crimson Isle — фрагменты падают с Thunder (сверь в игре)","Скрафти по частям, начни с нагрудника (8)"],up:"Поздний гейм: Magma Lord Armor.",wk:"Thunder_Armor"},
 {id:"drill1",s:"m",b:"mine",r:"r",slot:"Дрель",n:"Mithril Drill SX-R226",y:"Breaking Power 5 и +450 Mining Speed — первая дрель, дальше она апгрейдится в Forge.",h:"The Forge, 4 часа.",q:"HotM 2",req:[{t:"hotm",lvl:2}],rec:[["Mithril",76800,"MITHRIL_ORE"],["Redstone",76800,"REDSTONE"],["Gold Ingot",51200,"GOLD_INGOT"],["Coal",51200,"COAL"],["Diamond",51200,"DIAMOND"],["Iron Ingot",25600,"IRON_INGOT"],["Treasurite",10,"TREASURITE"],["Glacite Jewel",5,"GLACITE_JEWEL"]],easy:["Миньоны на Redstone, Gold, Coal, Diamond, Iron — сырьё копится само","Mithril — фарм в Dwarven Mines","Treasurite и Glacite Jewel — с ранних шахт и Commissions","Скрафти промежуточное (Refined Mithril, Fuel Canister, Drill Motor, Golden Plate) и поставь в Forge"],up:"Апгрейд: SX-R326 (HotM 3, 30 секунд в Forge), затем Titanium Drill DR-X355 (HotM 5).",wk:"Mithril_Drill_SX-R226"},
 {id:"drill2",s:"m",b:"mine",r:"e",slot:"Дрель",n:"Titanium Drill DR-X355",y:"Breaking Power 7 и +700 Mining Speed — ломает почти все Gemstones.",h:"The Forge, 4 часа.",q:"HotM 5",req:[{t:"hotm",lvl:5}],rec:[["Refined Titanium",8,"REFINED_TITANIUM"],["Refined Mithril",8,"REFINED_MITHRIL"],["Drill Motor",1],["Fuel Canister",1],["Golden Plate",6]],easy:["Титан — майни Titanium в Dwarven Mines","Refined Titanium и Refined Mithril — в Forge","Состав рецепта сверь на вики: дерево крафта там сложное"],up:"Апгрейд: DR-X455 (30 секунд в Forge).",wk:"Titanium_Drill_DR-X355"},
-{id:"glacite",s:"m",b:"mine",r:"e",slot:"Броня",n:"Glacite Armor",y:"+415 Defense, +30 True Defense, +2 Mining Speed за уровень Mining. Хороша до Yog или Sorrow.",h:"Дроп с Glacite Walkers (1%).",q:"Dwarven Mines",req:[],rec:[],easy:["Бей Glacite Walkers в Dwarven Mines","Шанс 1% за часть — бери Magic Find","Лишние части — в Ice Essence"],up:"Дальше — Yog Armor или Sorrow Armor.",wk:"Glacite_Armor"},
+{id:"glacarm",s:"m",b:"mine",r:"e",slot:"Броня",n:"Glacite Armor",y:"+415 Defense, +30 True Defense, +2 Mining Speed за уровень Mining. Хороша до Yog или Sorrow.",h:"Дроп с Glacite Walkers (1%).",q:"Dwarven Mines",req:[],rec:[],easy:["Бей Glacite Walkers в Dwarven Mines","Шанс 1% за часть — бери Magic Find","Лишние части — в Ice Essence"],up:"Дальше — Yog Armor или Sorrow Armor.",wk:"Glacite_Armor"},
 {id:"sorrow",s:"l",b:"mine",r:"l",slot:"Броня",n:"Sorrow Armor",y:"+240 True Defense, +200 Mining Speed, +80 Mining Fortune; бонусы против Ghosts. Популярна и для Blaze Slayer.",h:"72 Sorrow: 15/24/21/12 на части.",q:"HotM 5",req:[{t:"hotm",lvl:5}],rec:[["Sorrow",72,"SORROW"]],easy:["Фарми Ghosts в The Mist (низ Dwarven Mines)","Бери много здоровья и True Defense — Ghosts бьют True Damage","Не продавай Sorrow, пока не соберёшь 72"],up:"Дальше — Armor of Divan.",wk:"Sorrow_Armor"},
 {id:"golemarm",s:"e",b:"cmb",r:"r",slot:"Броня",n:"Golem Armor",y:"+205 Health и +250 Defense, иммунитет к отбрасыванию. С 0.28 стоит всего 24 Enchanted Iron Ingot.",h:"24 Enchanted Iron Ingot: 5/8/7/4.",q:"Iron Ingot IV",req:[{t:"coll",id:"IRON_INGOT",tier:4,lbl:"Iron Ingot IV"}],rec:[["Enchanted Iron Ingot",24,"ENCHANTED_IRON"]],easy:["Iron миньоны или Iron Mine в Golemforge","Скомпактируй в Enchanted Iron Ingot","Скрафти все 4 части"],up:"Дальше — Tarantula или данж-броня.",wk:"Golem_Armor"},
 {id:"aote",s:"m",b:"cmb",r:"r",slot:"Оружие",n:"Aspect of the End",y:"Телепорт на 8 блоков и +50 Speed за 50 маны — главный предмет для передвижения.",h:"1 Enchanted Diamond + 32 Enchanted Eye of Ender.",q:"Ender Pearl VIII",req:[{t:"coll",id:"ENDER_PEARL",tier:8,lbl:"Ender Pearl VIII"}],rec:[["Enchanted Eye of Ender",32,"ENCHANTED_EYE_OF_ENDER"],["Enchanted Diamond",1,"ENCHANTED_DIAMOND"],["Ender Pearl (сырьё)",10240,"ENDER_PEARL"],["Blaze Rod (сырьё)",1024,"BLAZE_ROD"]],easy:["Фарми Endermen в The End — основная часть стоимости это Ender Pearls","Blaze Rod — Blaze миньоны или Crimson Isle","Скрафти Enchanted Eye of Ender, затем сам меч"],up:"Позже — Aspect of the Void и Etherwarp.",wk:"Aspect_of_the_End"},
@@ -1256,7 +1264,7 @@ Object.assign(ITEMT,{
  thunder:c=>setRx(c,/^(?:THUNDER|MAGMA_LORD)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
  drill1:c=>hasRx(c,/^(MITHRIL_DRILL_[12]|TITANIUM_DRILL_[1-4]|DIVAN_DRILL)$/),
  drill2:c=>hasRx(c,/^(TITANIUM_DRILL_[1-4]|DIVAN_DRILL)$/),
- glacite:c=>setRx(c,/^GLACITE_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ glacarm:c=>setRx(c,/^GLACITE_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
  sorrow:c=>setRx(c,/^SORROW_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
  aote:c=>hasRx(c,/^(ASPECT_OF_THE_END|ASPECT_OF_THE_VOID)$/),
  tarantula:c=>setRx(c,/^(?:TARANTULA|PRIMORDIAL)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
@@ -1274,6 +1282,75 @@ function reqState(r){const D=S.api;if(!D)return{ok:null,txt:r.lbl||reqLbl(r)};
 function reqLbl(r){return r.t==="skill"?`${SKRU[r.k]||r.k} ${r.lvl}`:r.t==="hotm"?`HotM ${r.lvl}`:r.t==="slayer"?`${r.k} Slayer ${r.lvl}`:r.t==="floor"?`F${r.f}`:r.lbl}
 function reqsMet(t){if(!t.req||!S.api)return null;return t.req.every(r=>reqState(r).ok)}
 const wikiUrl=n=>"https://hypixelskyblock.minecraft.wiki/w/"+encodeURIComponent(String(n).replace(/ /g,"_"));
+
+// ---------- setup tracks ----------
+const GEAR2=[
+{id:"legrod",s:"l",b:"fish",r:"e",slot:"Удочка",n:"Rod of Legends",y:"Следующая ступень после Rod of Champions — ещё больше Fishing Speed и Sea Creature Chance.",h:"Rod of Champions + 128 Enchanted Lily Pad.",q:"Lily Pad VIII",req:[{t:"coll",id:"WATER_LILY",tier:8,lbl:"Lily Pad VIII"}],rec:[["Rod of Champions",1],["Enchanted Lily Pad",128,"ENCHANTED_WATER_LILY"]],easy:["Держи Lily Pad миньонов до Lily Pad VIII","Скомпактируй 128 Enchanted Lily Pad","Апгрейдь Rod of Champions"],up:"Дальше — Rod of the Sea (смотри вики).",wk:"Rod_of_Legends"},
+{id:"sharkscale",s:"l",b:"fish",r:"l",slot:"Броня",n:"Shark Scale Armor",y:"Улучшение Sponge Armor: сильнее для рыбалки на море.",h:"Каждая часть Sponge + 2 Enchanted Shark Fin.",q:"Sponge Armor",req:[],rec:[["Sponge Armor (4 части)",4],["Enchanted Shark Fin",8,"ENCHANTED_SHARK_FIN"]],easy:["Собери Sponge Armor","Shark Fin падают с акул на Fishing Festival — он идёт при мэре Marina","Апгрейдь каждую часть"],up:"Для лавовой рыбалки — Thunder Armor.",wk:"Shark_Scale_Armor"},
+{id:"primordial",s:"x",b:"cmb",r:"l",slot:"Броня",n:"Primordial Armor",y:"Улучшение Tarantula Armor для поздней боёвки.",h:"Часть Tarantula + Tarantula Catalyst + 6 Enchanted Iron Block + 64 Tarantula Silk.",q:"Spider Slayer VII",req:[{t:"slayer",k:"spider",lvl:7}],rec:[["Tarantula Armor (4 части)",4],["Tarantula Catalyst",4],["Enchanted Iron Block",24,"ENCHANTED_IRON_BLOCK"],["Tarantula Silk",256,"TARANTULA_SILK"]],easy:["Качай Tarantula Slayer до VII","Копи Tarantula Silk и железо с миньонов","Апгрейдь по частям"],up:"Эндгейм.",wk:"Primordial_Armor"},
+{id:"sprout",s:"e",b:"farm",r:"u",slot:"Броня",n:"Sprout Armor",y:"+60 Farming Fortune на сет — первая нормальная фарм-броня.",h:"Часть Haymaker + 64 Enchanted Carrot.",q:"Carrot VIII, Farming 15",req:[{t:"coll",id:"CARROT_ITEM",tier:8,lbl:"Carrot VIII"},{t:"skill",k:"farming",lvl:15}],rec:[["Haymaker Armor (4 части)",4],["Enchanted Carrot",256,"ENCHANTED_CARROT"]],easy:["Собери Haymaker Armor","Фарми морковь в Garden до Carrot VIII","Скрафти по 64 Enchanted Carrot на часть"],up:"Дальше — Tater Armor (Potato IX).",wk:"Sprout_Armor"},
+{id:"cropie",s:"m",b:"farm",r:"r",slot:"Броня",n:"Cropie Armor",y:"Следующая после Tater: больше Farming Fortune и шанс на Squash для следующего сета.",h:"Часть Tater + Cropie, Box of Seeds, Enchanted Hay Bale.",q:"Tater Armor",req:[],rec:[["Tater Armor (4 части)",4],["Cropie",80,"CROPIE"],["Enchanted Hay Bale",24,"ENCHANTED_HAY_BALE"],["Box of Seeds",12,"BOX_OF_SEEDS"]],easy:["Носи Tater в Greenhouse — так Cropie падают чаще всего","Шлем: 6 Box of Seeds, 8 Enchanted Hay Bale, 20 Cropie; ботинки: 16 Hay Bale, 20 Cropie","Точный рецепт нагрудника и поножей — на вики"],up:"Дальше — Squash Armor (Farming 35).",wk:"Cropie_Armor"},
+{id:"squash",s:"l",b:"farm",r:"r",slot:"Броня",n:"Squash Armor",y:"+110 Farming Fortune на сет, с 2+ частями тростник, кактус, грибы и варт роняют Fermento.",h:"Часть Cropie + Polished Pumpkin, Squash, Enchanted Melon.",q:"Farming 35",req:[{t:"skill",k:"farming",lvl:35}],rec:[["Cropie Armor (4 части)",4],["Squash",80,"SQUASH"],["Polished Pumpkin",36,"POLISHED_PUMPKIN"],["Enchanted Melon",144,"ENCHANTED_MELON"],["Enchanted Cookie",50,"ENCHANTED_COOKIE"]],easy:["Носи Cropie — она даёт шанс на Squash","Фарми тыквы и арбузы под Polished Pumpkin и Enchanted Melon","Апгрейдь по частям"],up:"Дальше — Fermento Armor (Farming 40).",wk:"Squash_Armor"},
+{id:"fermento",s:"l",b:"farm",r:"e",slot:"Броня",n:"Fermento Armor",y:"+130 Farming Fortune, объединяет бонусы Tater, Cropie и Squash и даёт шанс на Helianthus.",h:"Часть Squash + 2 Condensed Fermento + грибные блоки, тростник и др.",q:"Farming 40",req:[{t:"skill",k:"farming",lvl:40}],rec:[["Squash Armor (4 части)",4],["Condensed Fermento",8,"CONDENSED_FERMENTO"],["Enchanted Brown Mushroom Block",64,"ENCHANTED_HUGE_MUSHROOM_1"],["Enchanted Red Mushroom Block",64,"ENCHANTED_HUGE_MUSHROOM_2"],["Enchanted Sugar Cane",96,"ENCHANTED_SUGAR_CANE"],["Mutant Nether Wart",70,"MUTANT_NETHER_STALK"]],easy:["Носи Squash и фарми тростник, кактус, грибы и варт — с них Fermento","Скомпактируй Fermento в Condensed Fermento","Апгрейдь по частям"],up:"Дальше — Helianthus Armor: часть Fermento + 2 Condensed Helianthus и цветы.",wk:"Fermento_Armor"}
+];
+const TRACKS={
+ mine:[["Кирка и дрель",["lazy","jungle","drill1","drill2"]],["Броня",["prosp","glacarm","flame","yog","sorrow","divan"]],["Зоны и HotM",["golem","deepcav","hotm3","mithril","gem","glacite","hotm10"]]],
+ fish:[["Удочка",["challrod","champrod","legrod"]],["Броня",["angler","sponge","sharkscale","thunder"]],["Прогресс",["fish1","dolphin","fish2","fish3"]]],
+ cmb:[["Оружие",["cleaver","super","hyper","aote","livid","giant"]],["Броня",["golemarm","tarantula","shadowass","primordial"]],["Данжи",["f13","f45","f6","f7"]]],
+ farm:[["Броня",["sprout","tater","cropie","squash","fermento"]],["Garden и Greenhouse",["garden","jacob","beth","skymart","compost","mut","rose"]]],
+ for:[["Топор",["treecap"]],["Galatea",["galatea","agatha","hunt","chapters"]]],
+ rift:[["Слейеры",["revs","orbs","slay4","vamp","sven5","t5"]],["Rift",["rift"]]]
+};
+const BRN={mine:"Майнинг",fish:"Рыбалка",cmb:"Бой и данжи",farm:"Фарминг",for:"Форейджинг",rift:"Слейеры и Rift"};
+const BRC={mine:"#55ffff",fish:"#3fa9ff",cmb:"#ff5555",farm:"#55ff55",for:"#8bd16a",rift:"#ff55ff"};
+(function(){const at=T.findIndex(t=>t.id==="maxmp");GEAR2.forEach(g=>{if(!T.some(t=>t.id===g.id))T.splice(at,0,g)})})();
+Object.assign(ITEMT,{
+ legrod:c=>hasRx(c,/^(LEGEND_ROD|ROD_OF_THE_SEA)$/),
+ sharkscale:c=>setRx(c,/^SHARK_SCALE_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ primordial:c=>setRx(c,/^PRIMORDIAL_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ sprout:c=>setRx(c,/^(?:SPROUT|TATER|MELON|CROPIE|SQUASH|FERMENTO|HELIANTHUS)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ tater:c=>setRx(c,/^(?:TATER|MELON|CROPIE|SQUASH|FERMENTO|HELIANTHUS)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ cropie:c=>setRx(c,/^(?:CROPIE|SQUASH|FERMENTO|HELIANTHUS)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ squash:c=>setRx(c,/^(?:SQUASH|FERMENTO|HELIANTHUS)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ fermento:c=>setRx(c,/^(?:FERMENTO|HELIANTHUS)_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/)
+});
+const TRK=new Set(Object.values(TRACKS).flatMap(L=>L.flatMap(x=>x[1])));
+const TV=()=>T.filter(t=>TRK.has(t.id)||t.c);
+function trackState(ids){
+ const L=ids.map(id=>T.find(t=>t.id===id)).filter(Boolean);
+ let best=-1;L.forEach((t,i)=>{if(S.done[t.id])best=i});
+ const ni=L.findIndex((t,i)=>i>best&&!S.done[t.id]);
+ return{L,best,next:ni>=0?L[ni]:null,have:best>=0?L[best]:null};
+}
+function road(){
+ const q=$("q").value.trim().toLowerCase();
+ const br=TRACKS[fB]?fB:"all";
+ $("plan").innerHTML=planHTML();
+ let html="",firstNext=null;
+ if(q){
+  const M=TV().filter(t=>(t.n+" "+t.y+" "+t.h+" "+(t.rec||[]).map(r=>r[0]).join(" ")+" "+(S.notes[t.id]||"")).toLowerCase().includes(q));
+  html=M.length?`<section class="trk"><div class="trkh"><h3>Найдено: ${M.length}</h3></div><div class="tl">${M.map(t=>row(t,false)).join("")}</div></section>`:'<p class="empty">Ничего не найдено.</p>';
+ }else if(br==="all"){
+  $("bintro").innerHTML=`<h2>Твой сетап</h2><p>Для каждой ветки: что у тебя сейчас и что брать следующим. Нажми на ветку, чтобы открыть всю дорожку.</p>`;
+  html=`<div class="ovw">${Object.entries(TRACKS).map(([b,tr])=>`<button class="ovc" data-b="${b}" style="--c:${BRC[b]}"><b>${BRN[b]}</b>${tr.map(([n,ids])=>{const s=trackState(ids);if(!firstNext&&s.next)firstNext=s.next;return `<div class="ovr"><span>${esc(n)}</span><em>${s.have?esc(s.have.n):"—"}</em><i>→ ${s.next?esc(s.next.n):"всё ✔"}</i></div>`}).join("")}</button>`).join("")}</div>`;
+ }else{
+  $("bintro").innerHTML="";
+  html=TRACKS[br].map(([n,ids])=>{const s=trackState(ids);if(!firstNext&&s.next)firstNext=s.next;
+   return `<section class="trk"><div class="trkh"><h3>${esc(n)}</h3><span>${s.have?`Сейчас: <b>${esc(s.have.n)}</b>`:"Пока ничего"}${s.next?` · Дальше: <b class="acc">${esc(s.next.n)}</b>`:" · всё собрано ✔"}</span></div>
+   <div class="tl">${s.L.map((t,i)=>{const skip=!S.done[t.id]&&i<s.best;let h=row(t,t===s.next).replace('class="stp','class="stp'+(skip?" skip":""));return skip?h.replace('<span class="can">можно сделать</span>','<span class="slot">можно пропустить</span>'):h}).join("")}</div></section>`}).join("");
+ }
+ if(q||br!=="all")$("bintro").innerHTML="";
+ S.ui.fB=fB;save();
+ $("fcount").textContent="";
+ $("road").innerHTML=html;
+ const cur=firstNext;
+ $("nextbar").innerHTML=cur?`<div class="t"><small>СЛЕДУЮЩЕЕ${br!=="all"?" · "+esc(BRN[br]):""}</small><b class="${cur.r}">${esc(cur.n)}</b></div><button data-go="${cur.id}">Как получить</button>`:'<div class="t"><small>ГОТОВО</small><b>Все дорожки пройдены ✔</b></div>';
+}
+function chips(){
+ const B=[["all","Всё","#ffaa00"],...Object.keys(TRACKS).map(k=>[k,BRN[k],BRC[k]])];
+ $("brs").innerHTML=B.map(([k,n,c])=>{const ids=k==="all"?[...TRK]:TRACKS[k].flatMap(x=>x[1]);const a=ids.filter(id=>T.some(t=>t.id===id)),x=a.filter(id=>S.done[id]).length,p=a.length?Math.round(x/a.length*100):0;
+  return `<button class="bb" data-b="${k}" aria-pressed="${(TRACKS[fB]?fB:"all")===k}">${ring(p,c)}<span><b>${esc(n)}</b><small>${x}/${a.length}</small></span></button>`}).join("");
+}
 
 // ---------- mayor / minister (public election endpoint) ----------
 const MAYOR={
