@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#110e1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ironman">
+<title>Ironman Roadmap</title>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: игровой справочник — плотный, уверенный, без лишних слов
+   IDEA: каждая задача — всплывающая подсказка предмета Minecraft (тёмная плашка с фиолетовой рамкой)
+   PICTURE: большой счётчик прогресса и XP-полосы веток в шапке
+   COLOUR and TYPE: ночное небо SkyBlock, цвета редкостей как акценты; Rubik для всего текста, пиксельный шрифт только у большого процента
+   LAYOUT: шапка-прогресс, панель фильтров, ежедневки, список задач по стадиям */
+:root{color-scheme:dark;--bg:#110e1a;--bg2:#1a1527;--tip:#100010f2;--bd:#2d0a63;--bd2:#5b1fb8;--ink:#e9e4f5;--mut:#c3bbd6;--c:#fff;--u:#55ff55;--r:#5555ff;--e:#aa00aa;--l:#ffaa00;--m:#ff55ff;--d:#55ffff;--gold:#ffaa00}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1a4a 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:Rubik,system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--bd2);background:#1d1233;cursor:pointer}button:hover{background:#2a1a4a}
+:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+.nx{display:grid;gap:10px}
+.nxr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;background:var(--tip);border:2px solid var(--bd);border-left:4px solid var(--gold)}
+.nxr p{margin:2px 0 0;font-size:14px;color:var(--mut)}.nxr .nm{font-size:17px}
+.nxr button{min-height:40px;font-size:14px;padding:0 12px}
+.tag.k{color:var(--gold);border-color:#6b4800}.tag.n{color:#d0c8ff}
+.more{border-top:1px dashed #3a2d58;padding-top:6px}.more>summary{cursor:pointer;color:var(--d);font-size:14px;min-height:40px;display:flex;align-items:center}
+.more>div{display:grid;gap:10px;padding-top:4px}
+.more textarea{width:100%;min-height:64px;font-size:15px;padding:8px;border-radius:6px;border:2px solid #3a2d58;background:#0d0a15;resize:vertical}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:#1d1233;border:2px solid var(--bd2);border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:8;transition:transform .25s;max-width:calc(100% - 24px);box-shadow:0 8px 30px #000a}
+.toast{visibility:hidden;opacity:0;transition:transform .25s,opacity .25s,visibility .25s}.toast.on{transform:translate(-50%,0);visibility:visible;opacity:1}.toast span{font-size:15px}
+.dhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mut)}.dhead b{color:var(--ink);font-variant-numeric:tabular-nums}
+.streak{color:var(--gold)!important}
+.daily .off{opacity:.4}.daily .x{margin-left:auto;min-height:36px;padding:0 10px;font-size:13px;white-space:nowrap;flex:none}
+button.brow{all:unset;display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;cursor:pointer;min-height:28px;border-radius:4px}
+button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-visible{outline:3px solid var(--d)}
+.stage.full>summary h2{color:var(--gold)}
+@media(max-width:760px){button.brow{grid-template-columns:7.5em minmax(0,1fr) 3em}.nxr{grid-template-columns:auto minmax(0,1fr)}.nxr button{grid-column:2;justify-self:start}}
+.topbar{position:sticky;top:0;z-index:7;background:#110e1aee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid #2a2040}
+.tb{max-width:1240px;margin:0 auto;padding:6px max(4vw,14px);display:flex;gap:14px;align-items:center}
+.brand{font-weight:700;color:var(--gold);text-decoration:none;font-size:18px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.mini{display:flex;align-items:center;gap:8px;flex:1;max-width:240px}.mini b{font-variant-numeric:tabular-nums;color:var(--gold);min-width:3ch}.mini .xp{flex:1;margin:0;height:10px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tab{min-height:44px;border:0;background:transparent;border-radius:6px;padding:0 14px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tab:hover{background:#ffffff10;color:var(--ink)}.tab[aria-current=page]{background:var(--bd2);color:#fff}
+.tab small{font-size:12px;background:#0007;border-radius:10px;padding:1px 7px;font-weight:500;font-variant-numeric:tabular-nums}
+.fbar{position:sticky;top:var(--tbh,58px);z-index:6;background:#110e1af5;border-bottom:2px solid #2a2040;padding:10px max(4vw,14px)}
+.fbar .in{max-width:1240px;margin:0 auto;display:grid;gap:8px}
+.frow{display:flex;gap:8px;align-items:center}.frow input[type=search]{flex:1;min-height:44px;font-size:16px;padding:0 14px;border-radius:6px;border:2px solid #3a2d58;background:#0d0a15}
+.frow button{white-space:nowrap}.frow button[aria-pressed=true]{background:var(--bd2);color:#fff}
+.fbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.fbar .chips::-webkit-scrollbar{display:none}.fbar .chip{flex:none}
+.fx{display:grid;gap:8px}.fx[hidden]{display:none}
+.fcount{font-size:13px;color:var(--mut)}
+#road.compact .tip{padding:8px 12px;gap:4px}#road.compact .tip dl,#road.compact .tip .more,#road.compact .tip .res{display:none}
+#road.compact .meta .tag:not(.k):not(.a):not(.w){display:none}#road.compact .meta:not(:has(.tag.k,.tag.a,.tag.w)){display:none}
+#road.compact .list{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px}#road.compact .nm{font-size:16px}
+.hd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hd label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border:2px solid #3a2d58;border-radius:22px;cursor:pointer;font-size:15px}
+.hd label:hover{border-color:var(--bd2)}
+@media(max-width:760px){.topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#110e1a}.mini{max-width:none}
+ .frow{flex-wrap:wrap}.frow input[type=search]{flex:1 1 100%}.frow button{flex:1}.fcount{display:none}.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:#140f20f7;border-top:2px solid #2a2040;padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:7}
+ .tab{flex-direction:column;gap:2px;font-size:12px;padding:4px 2px;min-height:54px;flex:1;justify-content:center}.tab small{font-size:11px}
+ body{padding-bottom:84px}.toast{bottom:96px}}
+.mh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px}
+.mc{background:var(--tip);border:3px solid var(--bd);box-shadow:0 0 0 2px #000,inset 0 0 0 1px var(--bd2);padding:14px;display:flex;flex-direction:column;gap:8px}
+.mc.now{border-color:#7a5a00;box-shadow:0 0 0 2px #000,inset 0 0 0 1px var(--gold)}
+.mc h3{font-size:18px;line-height:1.25}.mc dl{margin:0;display:grid;gap:6px;font-size:15px}.mc dt{font-weight:600;color:var(--mut);font-size:13.5px}.mc dd{margin:0}
+.pow{display:inline-flex;gap:3px;vertical-align:middle}.pow i{width:10px;height:10px;background:#2a2040;border:1px solid #000}.pow i.on{background:var(--gold)}
+.mc .pin{align-self:flex-start;min-height:40px;font-size:14px}.mc .pin[aria-pressed=true]{background:#3f2a00;border-color:var(--gold);color:var(--gold)}
+.npc{width:100%;border-collapse:collapse;font-size:15px}.npc th,.npc td{text-align:left;padding:8px 10px;border-bottom:1px solid #2a2040;vertical-align:top}.npc th{color:var(--mut);font-weight:600;font-size:13.5px}
+.npc td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+.rs{width:100%;border-collapse:collapse;font-size:15px}.rs th,.rs td{text-align:left;padding:9px 10px;border-bottom:1px solid #2a2040;vertical-align:top}.rs th{color:var(--mut);font-weight:600;font-size:13.5px}.rs td:first-child{font-weight:700;white-space:nowrap}
+.sec{font-size:22px;margin:30px 0 4px}
+@media(max-width:600px){.stack td.n{text-align:left}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #2a2040}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-weight:500;font-size:13px}}
+.subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px max(4vw,14px) 0;max-width:1240px;margin:0 auto}.subnav::-webkit-scrollbar{display:none}.subnav .chip{flex:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.fm{display:grid;gap:8px}.fm label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.fm input,.fm select,.fm textarea,.ci{min-height:44px;font-size:16px;padding:0 12px;border-radius:6px;border:2px solid #3a2d58;background:#0d0a15;width:100%;color:var(--ink)}
+.fm textarea{min-height:90px;padding:8px}.fm .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ci{min-height:40px;padding:0 8px;max-width:140px;text-align:right;font-variant-numeric:tabular-nums}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:8px;border-bottom:1px solid #2a2040;vertical-align:middle}.tbl th{color:var(--mut);font-weight:600;font-size:13.5px}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tbl tr.best td{color:var(--gold)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 12px;background:var(--tip);border:2px solid var(--bd);align-items:center}
+.ev b{font-size:16px}.ev small{color:var(--mut);font-size:13px;grid-column:1}.ev .when{grid-row:1/3;grid-column:2;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--d);font-weight:600}
+.ev.live{border-color:#22661f}.ev.live .when{color:var(--u)}
+.big2{font-size:clamp(40px,7vw,64px);font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.af{margin-top:18px}.af h3{font-size:16px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.af h3 small{color:var(--mut);font-weight:400;font-size:13px}
+.ar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto 3.2em;gap:10px;align-items:center;padding:6px 8px;border-bottom:1px solid #2a2040}
+.ar .an{font-weight:600}.ar select{min-height:40px;border-radius:6px;border:2px solid #3a2d58;background:#0d0a15;font-size:14px;padding:0 6px}
+.ar .rc{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);cursor:pointer;min-height:40px}.ar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.ar.own em{color:var(--gold)}.ar .q{color:var(--l);font-size:12px;margin-left:4px}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.ach{padding:12px;border:2px solid #2a2040;border-radius:8px;opacity:.5}.ach.on{opacity:1;border-color:#7a5a00;background:#2a1f05}.ach b{display:block}.ach small{color:var(--mut)}
+.chart{position:relative;height:260px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.wkbar{height:10px;background:#0a0712;border:1px solid #000;margin:6px 0 10px}.wkbar i{display:block;height:100%;background:var(--d)}
+.tip .acts{display:flex;flex-wrap:wrap;gap:6px}.tip .acts button{min-height:38px;font-size:13.5px;padding:0 10px}.tip .acts button[aria-pressed=true]{border-color:var(--d);color:var(--d)}
+.tag.my{color:#9fe0ff;border-color:#1f4a63}.tag.wk{color:var(--d);border-color:#1f5a63}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.ar{grid-template-columns:auto minmax(0,1fr) 3em;}.ar select,.ar .rc{grid-column:2}.ar em{grid-row:1;grid-column:3}}
+@media(max-width:600px){.fm .r2{grid-template-columns:minmax(0,1fr)}.tbl.stack td{padding:3px 0;padding-inline-start:7em;border:0}.tbl.stack td.n{text-align:left}.tbl.stack .ci{max-width:none;text-align:left}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}.hero h1 span{color:var(--mut)}
+.lead{color:var(--mut);margin:12px 0 18px;max-width:52ch}
+.big{display:flex;align-items:baseline;gap:12px}.big b{font-family:"Pixelify Sans";font-size:clamp(56px,9vw,96px);color:var(--gold);line-height:1;text-shadow:4px 4px 0 #3f2a00}
+.big small{color:var(--mut)}
+.xp{height:14px;background:#0a0712;border:2px solid #000;box-shadow:inset 0 0 0 1px #333;margin-top:8px}.xp i{display:block;height:100%;background:linear-gradient(#80ff20,#3c9a00);transition:width .4s}
+.br{display:grid;gap:10px;padding:18px;background:var(--tip);border:3px solid var(--bd);box-shadow:0 0 0 2px #000,inset 0 0 0 1px var(--bd2)}
+.brow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.brow .bar{height:12px;background:#0a0712;border:1px solid #000}.brow .bar i{display:block;height:100%;transition:width .4s}
+.brow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:7.5em minmax(0,1fr) 3em}}
+</style>
+<nav class="topbar" id="topbar" aria-label="Разделы"><div class="tb">
+ <a class="brand" href="#home">♲ Ironman</a>
+ <div class="mini" title="Общий прогресс"><b id="miniP">0%</b><div class="xp"><i id="miniBar" style="width:0"></i></div></div>
+ <div class="tabs" role="tablist">
+  <button class="tab" data-v="home">Главная</button>
+  <button class="tab" data-v="road">Задачи <small id="tbRoad"></small></button>
+  <button class="tab" data-v="money">Заработок</button>
+  <button class="tab" data-v="acc">Аксессуары <small id="tbAcc"></small></button>
+  <button class="tab" data-v="more">Ещё <small id="tbDaily"></small></button>
+ </div>
+</div></nav>
+<header class="band" data-view="home"><div class="wrap hero">
+ <div>
+  <h1>Ironman SkyBlock <span>— с нуля до эндгейма</span></h1>
+  <p class="lead">Чек-лист прогрессии Ironman: всё добываешь и крафтишь сам. Отметки сохраняются в этом браузере; перенос — во вкладке «Профиль».</p>
+  <div class="big"><b id="tot">0%</b><small id="totn">0 из 0 задач</small></div>
+  <div class="xp"><i id="totbar" style="width:0"></i></div>
+  <div class="tools"><button data-v="road">Открыть задачи</button><button data-v="sync">Синхронизация с игрой</button></div>
+ </div>
+ <div class="br" id="branches" aria-label="Прогресс по веткам"></div>
+</div></header>
+
+<section class="band" style="padding-top:0" data-view="home"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:10px">Ежедневки сегодня <button data-v="daily" style="font-size:15px">Все ежедневки</button></h2>
+ <div class="dhead" id="hdhead" style="margin:0"></div>
+ <div class="hd" id="hdaily"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" data-view="home"><div class="wrap grid2">
+ <div class="panel"><h2 style="font-size:24px;margin-bottom:4px">Цели недели <span id="wkLbl" style="font-size:14px;color:var(--mut);font-weight:500"></span></h2>
+  <div id="wk"></div></div>
+ <div class="panel"><h2 style="font-size:24px;margin-bottom:10px">Ближайшие события <button data-v="cal" style="font-size:15px">Календарь</button></h2>
+  <div class="nx" id="hev"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0" data-view="home"><div class="wrap grid2">
+ <div class="panel"><h2 style="font-size:24px;margin-bottom:10px">Мэр сейчас <button id="bMayor" style="font-size:15px">Обновить</button></h2><div id="mayor"></div></div>
+ <div class="panel"><h2 style="font-size:24px;margin-bottom:10px">Что нового в игре</h2>
+  <details open><summary style="cursor:pointer;color:var(--d);min-height:36px">0.28 · 8 декабря — Mining Remastered</summary><ul style="margin:6px 0 10px;padding-left:18px;font-size:14.5px">
+   <li>Gold Mine → Golemforge (главы у Gabriel), Deep Caverns из 4 глав; глава IV открывает Dwarven Mines без требований.</li>
+   <li>Lazy Miner в Hub даёт Stone Pickaxe; Reforging теперь с Mining V.</li>
+   <li>Sven T5 (Packmaster Soul) и Slayer Fragments; Pet Luck → Pet Growth.</li>
+   <li>Fishing Outpost: главы Gerald, удочки с Fishing Speed 20, Hub Fishing Challenge.</li>
+   <li>При смерти теряется 10% монет кошелька вместо 50%.</li></ul></details>
+  <details><summary style="cursor:pointer;color:var(--d);min-height:36px">0.27.3 · 17 ноября — Magic Find и Accessory Bag</summary><ul style="margin:6px 0 10px;padding-left:18px;font-size:14.5px">
+   <li>MF влияет на все дропы, потолок 500; лут-шер по своему MF.</li>
+   <li>Сумка аксессуаров со слотами под каждый предмет и подсказками, где взять; +9 бесплатных слотов; слоты у Jacobus — максимум 10M за штуку.</li>
+   <li>SPECIAL-аксессуары не дают MP; Enrichments дают +1 Tuning Point.</li>
+   <li>Personal Compactor — по одному на скилл, без слотов; команды /compactor и /deletor с Cookie.</li>
+   <li>Цены NPC: Automaton Parts 50k → 10k, Helianthus 500k, вернули Flawless-камни, культуры дешевле.</li></ul></details>
+  <details><summary style="cursor:pointer;color:var(--d);min-height:36px">0.27.2 · 6 октября — Minister Update</summary><ul style="margin:6px 0 0;padding-left:18px;font-size:14.5px">
+   <li>Полный набор перков министров; Mining Fiesta у Cole теперь на весь срок.</li>
+   <li>Greenhouse: культуры без воды замирают, а не гибнут; бонус уникальных культур — с 10 культур; шард Flora.</li>
+   <li>Bait Sack вместо Fishing Bag; Hotspot-таланты.</li></ul></details>
+  <p class="note" style="margin:8px 0 0">Все эти изменения уже внесены в задачи, способы заработка, цены NPC и список аксессуаров.</p>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0" data-view="home" id="pinSec" hidden><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:10px">Мой план заработка <button data-v="money" style="font-size:15px">Все способы</button></h2>
+ <div class="nx" id="pins"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" data-view="home"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:4px">Что делать дальше</h2>
+ <p class="note" style="margin:0 0 12px">Подборка из невыполненного: ранние стадии и ключевые задачи идут первыми, задачи с выполненными требованиями поднимаются выше.</p>
+ <div class="nx" id="next"></div>
+</div></section>
+
+<style>
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--bg2);border:2px solid #2a2040;border-radius:8px;padding:18px}
+.panel h2{font-size:24px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.daily{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.daily label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 8px;border-radius:6px;cursor:pointer}.daily label:hover{background:#ffffff0a}
+.daily small{color:var(--mut);display:block;font-size:13px}
+input[type=checkbox]{appearance:none;width:22px;height:22px;flex:none;border:2px solid var(--bd2);background:#0a0712;display:grid;place-content:center;cursor:pointer}
+input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type=checkbox]:checked::after{content:"✔";color:#fff;font-size:14px;line-height:1}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.flt{display:grid;gap:12px}
+.flt input[type=search]{width:100%;min-height:44px;font-size:16px;padding:0 14px;border-radius:6px;border:2px solid #3a2d58;background:#0d0a15}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 12px;border-radius:20px;border:2px solid #3a2d58;background:transparent;font-size:14px}
+.chip[aria-pressed=true]{background:var(--bd2);border-color:var(--bd2);color:#fff}
+.sw{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+@media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="subnav" data-view="more" aria-label="Инструменты" id="subnav"></nav>
+<section class="band" data-view="more" data-sub="daily"><div class="wrap panel">
+  <h2>Ежедневки <span style="display:flex;gap:6px;flex-wrap:wrap"><button id="bDEdit" style="font-size:15px">Настроить</button><button id="bDaily" style="font-size:15px">Сбросить дневные задачи</button></span></h2>
+  <div class="dhead" id="dhead"></div>
+  <ul class="daily" id="daily"></ul>
+  <p class="note" id="lastReset"></p>
+</div></section>
+
+<style>
+.sync h2{font-size:24px;margin-bottom:12px}
+.sf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.sf input,.sf select,.man input,.man textarea{min-height:44px;font-size:16px;padding:0 12px;border-radius:6px;border:2px solid #3a2d58;background:#0d0a15;width:100%}
+.man textarea{min-height:120px;padding:8px;font:13px/1.4 ui-monospace,monospace}
+.sf input[type=checkbox]{width:22px;min-height:22px;padding:0;border-radius:0}.sf .sw{display:flex;gap:10px;align-items:center;grid-column:1/-1;min-height:36px;font-size:14px;color:var(--mut)}
+#pick{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:14px}
+.st{background:var(--tip);border:2px solid var(--bd);padding:8px 10px}.st small{display:block;color:var(--mut);font-size:13px}.st b{font-size:20px;font-weight:700}
+.man{margin-top:12px}.man summary{cursor:pointer;color:var(--d);min-height:40px;display:flex;align-items:center}.man>div{display:grid;gap:8px}
+.smsg{min-height:1.4em;font-size:14px;margin-top:10px}.smsg.err{color:#ff6b6b}.smsg.ok{color:var(--u)}
+.sync code{background:#0a0712;padding:1px 5px;border-radius:3px;font-size:13px}
+.tag.a{color:var(--d);border-color:#1f5a63}.tag.ok{color:var(--u);border-color:#22661f}.tag.no{color:#ff8080;border-color:#6b2020}
+@media(max-width:600px){.sf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" data-view="more" data-sub="sync"><div class="wrap panel sync">
+ <h2>Синхронизация с Hypixel API</h2>
+ <div class="sf">
+  <input id="nick" placeholder="Ник или UUID" autocomplete="off" aria-label="Ник или UUID">
+  <input id="key" type="password" placeholder="Hypixel API-Key" autocomplete="off" aria-label="API-ключ">
+  <button id="bSync">Загрузить</button>
+  <label class="sw"><input type="checkbox" id="remKey"> Запомнить ключ в этом браузере</label>
+  <select id="pick" hidden aria-label="Профиль"></select>
+ </div>
+ <p class="note">Ключ — на <a href="https://developer.hypixel.net/dashboard/" style="color:var(--d)">developer.hypixel.net</a> (личный, не публикуй). В игре включи API: SkyBlock Menu → Settings → API Settings. Синхронизация только <b>ставит</b> отметки на задачи с меткой «авто», сама она их не снимает. Работает в скачанном файле или на твоём хостинге: внутри страницы-артефакта внешние запросы заблокированы, там используй ручной JSON.</p>
+ <div class="stats" id="stats"></div>
+ <details class="man"><summary>Вставить JSON профиля вручную</summary><div>
+  <p class="note" style="margin:0">Получи ответ, например так: <code>curl -H "API-Key: КЛЮЧ" "https://api.hypixel.net/v2/skyblock/profiles?uuid=UUID"</code>. Вставь его ниже вместе со своим UUID.</p>
+  <input id="mUuid" placeholder="UUID игрока (без дефисов можно)" autocomplete="off">
+  <textarea id="mJson" placeholder='{"success":true,"profiles":[...]}' spellcheck="false"></textarea>
+  <button id="bMan">Применить JSON</button>
+ </div></details>
+ <div class="smsg" id="smsg" role="status"></div>
+</div></section>
+<section class="band" style="padding-top:0" data-view="more" data-sub="sync"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:8px">С телефона</h2>
+ <p class="note" style="margin:0" id="whereSt"></p>
+ <ol style="margin:8px 0 0;padding-left:20px;font-size:15px">
+  <li><b>В приложении Claude</b> всё работает, кроме загрузки из Hypixel: отметки, ежедневки, калькулятор, журнал; прогресс синхронизируется с компьютером через облако.</li>
+  <li><b>Для загрузки из Hypixel на телефоне</b> открой копию этого файла, выложенную на хостинг (например, GitHub Pages), в браузере телефона и добавь её на главный экран: «Поделиться → На экран „Домой“» в Safari или «⋮ → Добавить на главный экран» в Chrome.</li>
+  <li><b>Перенос между копиями:</b> «Экспорт / импорт» ниже — скопируй JSON в одной копии и вставь в другой.</li>
+ </ol>
+</div></section>
+
+<section class="band" style="padding-top:0" data-view="more" data-sub="sync"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:8px">Кооп: сравнение участников</h2>
+ <p class="note" style="margin:0 0 10px">Появится после загрузки кооп-профиля через API: показывает статы всех участников рядом.</p>
+ <div class="scroll" id="coop"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" data-view="more" data-sub="sync"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:8px">Приложение, облако и уведомления</h2>
+ <p class="note" style="margin:0" id="cloudSt">Облачная синхронизация: проверяю…</p>
+ <p class="note" id="appSt"></p>
+ <div class="tools" style="margin:8px 0 0"><button id="bInstall" hidden>Установить как приложение</button><button id="bNotif">Включить уведомления</button></div>
+ <div class="hd" id="ntOpts"></div>
+ <p class="note">Уведомления приходят, пока страница или приложение открыты. Напоминание о сбросе ежедневок на телефон приходит отдельно, по расписанию.</p>
+</div></section>
+
+<section class="band" style="padding-top:0" data-view="more" data-sub="sync"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:8px">Данные</h2>
+ <p class="note" style="margin:0 0 12px">Прогресс хранится в этом браузере. Чтобы перенести его на другое устройство, сделай экспорт и вставь JSON там.</p>
+ <div class="tools" style="margin:0"><button id="bExp">Экспорт / импорт</button><button id="bWipe">Сбросить всё</button></div>
+ <p class="note">Горячие клавиши: <b>1–5</b> — разделы (Главная, Задачи, Заработок, Аксессуары, Ещё), <b>/</b> — поиск, <b>Ctrl+Z</b> — отменить отметку.</p>
+</div></section>
+
+<style>
+.stage{margin-top:28px}.stage>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0;border-bottom:2px solid #2a2040}
+.stage>summary::-webkit-details-marker{display:none}
+.stage>summary h2{font-size:clamp(24px,3.4vw,34px)}.stage>summary span{color:var(--mut);font-size:14px}
+.stage>summary::after{content:"▾";margin-left:auto;font-size:22px;color:var(--mut)}.stage:not([open])>summary::after{content:"▸"}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-top:16px}
+.tip{background:var(--tip);border:3px solid var(--bd);box-shadow:0 0 0 2px #000,inset 0 0 0 1px var(--bd2);padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.tip.done{opacity:.7}.tip.done .nm{text-decoration:line-through;text-decoration-thickness:2px}
+.sub{margin:18px 0 0;font-size:17px;color:var(--mut);display:flex;gap:8px;align-items:center}.sub b{color:var(--ink)}
+.donebox{margin-top:18px}.donebox>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--u);list-style:none}.donebox>summary::-webkit-details-marker{display:none}.donebox>summary::before{content:"▸";width:1em}.donebox[open]>summary::before{content:"▾"}
+.top{display:flex;gap:12px;align-items:flex-start}
+.nm{font-size:18px;font-weight:700;line-height:1.25;cursor:pointer;text-shadow:1px 1px 0 #000}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{padding:2px 8px;border:1px solid #3a2d58;border-radius:4px;color:var(--mut);white-space:nowrap}
+.tag.w{color:var(--l);border-color:#6b4800}
+.tip dl{margin:0;display:grid;gap:6px;font-size:15.5px;line-height:1.5}.tip dt{font-weight:600;color:var(--mut);font-size:13.5px}.tip dd{margin:0}
+.res{border-top:1px dashed #3a2d58;padding-top:8px}.res summary{cursor:pointer;color:var(--d);font-size:14px;min-height:32px;display:flex;align-items:center}
+.res ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}.res label{display:flex;gap:10px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
+.res b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.c{color:var(--c)}.u{color:var(--u)}.r{color:#7777ff}.e{color:#d23cd2}.l{color:var(--l)}.m{color:var(--m)}.d{color:var(--d)}
+.foot{color:var(--mut);font-size:13px;border-top:2px solid #2a2040;margin-top:36px;padding-top:16px}
+.foot a{color:var(--d)}
+</style>
+<section data-view="money">
+<div class="fbar"><div class="in">
+ <div class="frow"><input type="search" id="mq" placeholder="Что нужно? Монеты, Hard Stone, Copper…" aria-label="Поиск по способам и ресурсам"></div>
+ <div class="chips" id="mst" role="group" aria-label="Стадия"></div>
+ <div class="chips" id="mty" role="group" aria-label="Тип"></div>
+</div></div>
+<div class="band" style="padding-top:14px"><div class="wrap">
+ <div class="grid2" style="margin-bottom:18px">
+  <div class="panel"><h2 style="font-size:22px;margin-bottom:8px">Можно продать прямо сейчас</h2><div id="sellNow"></div></div>
+  <div class="panel"><h2 style="font-size:22px;margin-bottom:8px">Копишь на цель</h2><div id="saveGoal"></div></div>
+ </div>
+ <p class="mh" id="mstage"></p>
+ <p class="note" style="margin:0">Для Ironman монеты — это продажа NPC. Сила способа <span class="pow"><i class="on"></i><i class="on"></i><i></i></span> — относительная оценка, а не точные монеты в час. Кнопка «В мой план» выносит способ на Главную.</p>
+ <div class="mlist" id="mlist"></div>
+ <h2 class="sec">Что выгодно продавать NPC</h2>
+ <p class="note" style="margin:0 0 8px">Цены NPC по патчам 0.23.5, 0.27.2 и 0.27.3 (декабрь 2026). Дневной лимит — 500M монет.</p>
+ <div class="scroll"><table class="npc stack" id="npc"><thead><tr><th>Предмет</th><th>Откуда</th><th style="text-align:right">Цена NPC</th></tr></thead><tbody></tbody></table></div>
+ <h2 class="sec">Где добыть ресурс</h2>
+ <p class="note" style="margin:0 0 8px">Каждый материал добываешь сам — вот лучшие источники.</p>
+ <table class="rs stack" id="rs"><thead><tr><th>Ресурс</th><th>Лучший источник</th><th>Ещё варианты / совет</th></tr></thead><tbody></tbody></table>
+</div></div>
+</section>
+
+<section class="band" data-view="more" data-sub="calc"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:8px">Калькулятор крафтов</h2>
+ <p class="note" style="margin:0 0 10px">Выбери цель и впиши, сколько добываешь в час. «Есть» подставляется из мешков и инвентаря после синхронизации с API (метка «из API»); впиши число сам, чтобы заменить.</p><p class="note" id="invSt" style="margin:0 0 10px"></p>
+ <div class="chips" id="cgoals" style="flex-wrap:wrap"></div>
+ <div id="cbody" style="margin-top:12px"></div>
+ <details class="man" style="margin-top:16px"><summary>Новая цель</summary><div class="fm" style="padding-top:6px">
+  <label>Название<input id="cgN" placeholder="Например: Divan Armor"></label>
+  <label>Ресурсы — по одному в строке: «название; количество»<textarea id="cgR" placeholder="Divan Fragment; 20&#10;Монеты; 5000000"></textarea></label>
+  <button id="cgAdd">Добавить цель</button></div></details>
+</div></section>
+
+<section class="band" data-view="more" data-sub="log"><div class="wrap grid2">
+ <div class="panel fm"><h2 style="font-size:24px">Записать сессию фарма</h2>
+  <label>Способ<select id="lgM"></select></label>
+  <div class="r2"><label>Минут<input id="lgMin" type="number" inputmode="numeric" min="1" value="60"></label>
+  <label>Заработано монет<input id="lgC" type="number" inputmode="numeric" min="0" placeholder="3200000"></label></div>
+  <label>Заметка (по желанию)<input id="lgNote" placeholder="Например: с Yog, без бустов"></label>
+  <button id="lgAdd">Сохранить сессию</button>
+  <p class="note" style="margin:0">Монеты в час подставятся в карточки способов во вкладке «Заработок».</p></div>
+ <div class="panel"><h2 style="font-size:24px;margin-bottom:8px">Твои реальные цифры</h2><div class="scroll" id="lgStats"></div></div>
+</div>
+<div class="wrap panel" style="margin-top:20px"><h2 style="font-size:24px;margin-bottom:8px">Последние сессии</h2><div class="scroll" id="lgList"></div></div></section>
+
+<section class="band" data-view="more" data-sub="cal"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:4px">Календарь событий</h2>
+ <p class="note" style="margin:0 0 12px" id="sbNow"></p>
+ <div class="nx" id="cal"></div>
+ <p class="note">Время рассчитано по формуле календаря SkyBlock (день = 20 минут, год = 124 часа). События, помеченные «≈», сверь в игре: их даты могли сдвинуться патчами.</p>
+</div></section>
+
+<section class="band" data-view="more" data-sub="hist"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:8px">История прогресса</h2>
+ <div class="chips" id="hm" style="flex-wrap:wrap"></div>
+ <div class="chart" style="margin-top:12px"><svg id="hsvg" role="img" aria-label="График прогресса"></svg></div>
+ <p class="note" id="hnote"></p>
+</div></section>
+
+<section class="band" data-view="more" data-sub="ach"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:8px">Достижения <span id="achN" style="font-size:16px;color:var(--gold)"></span></h2>
+ <div class="achs" id="achs"></div>
+</div></section>
+
+<section class="band" data-view="acc"><div class="wrap grid2">
+ <div class="panel"><small style="color:var(--mut)">Magical Power по отмеченным</small><div class="big2" id="accMP">0</div>
+  <p class="note" id="accInfo" style="margin:6px 0 0"></p></div>
+ <div class="panel"><h2 style="font-size:22px;margin-bottom:8px">Выгоднее всего дальше</h2><div class="nx" id="accNext"></div></div>
+</div>
+<div class="wrap panel" style="margin-top:20px">
+ <div class="frow"><input type="search" id="aq" placeholder="Поиск аксессуара или источника" aria-label="Поиск аксессуаров" class="ci" style="max-width:none;text-align:left"></div>
+ <div class="chips" id="aflt" style="margin-top:8px"></div>
+ <p class="note" id="offSt"></p>
+ <p class="note">MP: Common 3, Uncommon 5, Rare 8, Epic 12, Legendary 16, Mythic 22; с 0.27.3 SPECIAL-аксессуары не дают MP. Сумка в игре теперь сама показывает, где взять каждый аксессуар. В семействе считается только лучший предмет. «?» — редкость из памяти, поправь по игре; Recomb поднимает редкость на одну ступень. Список — основные таланты, не полный: добавляй свои внизу.</p>
+ <div id="accList"></div>
+ <details class="man" style="margin-top:16px"><summary>Добавить свой аксессуар</summary><div class="fm" style="padding-top:6px">
+  <div class="r2"><label>Название<input id="acN"></label><label>Редкость<select id="acR"></select></label></div>
+  <label>Где взять<input id="acS" placeholder="Коллекция, квест, дроп…"></label>
+  <button id="acAdd">Добавить</button></div></details>
+</div></section>
+
+<main data-view="road">
+<div class="fbar"><div class="in">
+ <div class="frow"><input type="search" id="q" placeholder="Предмет, NPC, заметка… ( / )" aria-label="Поиск"><button id="bFx" aria-pressed="false">Фильтры</button><button id="bCmp" aria-pressed="false">Компактно</button><button id="bNewT">+ Задача</button></div>
+ <div class="chips" id="stages" role="group" aria-label="Стадия"></div>
+ <div class="fx" id="fx" hidden>
+  <div class="chips" id="brs" role="group" aria-label="Ветка"></div>
+  <label class="sw" style="min-height:36px"><input type="checkbox" id="hide"> Скрыть блок «Выполнено»</label>
+  <p class="note" style="margin:0">Метка <b style="color:var(--l)">⚠ проверить</b> — механика из задания, которую не удалось подтвердить по вики.</p>
+ </div>
+ <div class="fcount" id="fcount"></div>
+</div></div>
+<div class="band" style="padding-top:8px"><div class="wrap" id="road"></div>
+<div class="wrap foot">Источники: Hypixel SkyBlock Wiki (Ironman, Shop, Jungle Pickaxe, Armor of Yog, Crop Analyzer, Super/Hyper Cleaver, Moonglade Marsh), патчноуты 0.23.5 и 0.24. Цифры могут меняться с патчами — сверяйся с <a href="https://hypixelskyblock.minecraft.wiki/">вики</a>.</div></div></main>
+
+<style>
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}
+.box{width:min(640px,100%);background:var(--bg2);border:3px solid var(--bd2);padding:18px;display:grid;gap:10px}
+.box textarea{width:100%;min-height:220px;font:13px/1.4 ui-monospace,monospace;background:#0a0712;border:2px solid #3a2d58;padding:10px}
+.box .row{display:flex;flex-wrap:wrap;gap:8px}.msg{font-size:14px;color:var(--u);min-height:1.4em}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
+ <h2 id="mt" style="font-size:24px">Экспорт / импорт сохранения</h2>
+ <p class="note" style="margin:0">Скопируй JSON в файл или заметку. Для импорта вставь сохранённый JSON и нажми «Импортировать».</p>
+ <textarea id="ta" spellcheck="false"></textarea>
+ <div class="row"><button id="bCopy">Копировать</button><button id="bImp">Импортировать</button><button id="bClose">Закрыть</button></div>
+ <div class="msg" id="msg"></div>
+</div></div>
+
+<div class="modal" id="ntm" role="dialog" aria-modal="true" aria-labelledby="ntmT"><div class="box fm">
+ <h2 id="ntmT" style="font-size:22px">Своя задача</h2>
+ <label>Название<input id="ntN" placeholder="Например: 1M Hard Stone в сундук"></label>
+ <div class="r2"><label>Стадия<select id="ntS"></select></label><label>Ветка<select id="ntB"></select></label></div>
+ <label>Зачем<input id="ntY"></label><label>Как получить<input id="ntH"></label>
+ <div class="row"><button id="ntOk">Добавить</button><button id="ntNo">Отмена</button></div>
+ <div class="msg" id="ntMsg" style="color:#ff6b6b"></div>
+</div></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tUndo">Отменить</button></div>
+
+<div class="modal" id="confirm" role="dialog" aria-modal="true"><div class="box">
+ <h2 style="font-size:22px" id="ct">Точно?</h2><p class="note" id="cx" style="margin:0"></p>
+ <div class="row"><button id="cYes" style="border-color:#c33">Да, сбросить</button><button id="cNo">Отмена</button></div>
+</div></div>
+
+<script>
+{
+const ST={e:"Early Game",m:"Mid Game",l:"Late Game",x:"End Game"};
+const STD={e:"первые дни: деньги, базовые скиллы, Galatea и Garden",m:"HotM, Yog, Hyper Cleaver, Rift и Slayers",l:"Divan, Glacite Tunnels, F6–F7, Greenhouse",x:"Master Mode, максимальный MP и макс. скиллы"};
+const BR={eco:["Старт и экономика","#ffaa00"],mine:["Mining","#55ffff"],farm:["Farming / Garden","#55ff55"],cmb:["Combat / Dungeons","#ff5555"],for:["Foraging / Galatea","#8bd16a"],rift:["Rift и Slayers","#ff55ff"],fish:["Fishing","#3fa9ff"],acc:["Accessories","#7777ff"]};
+const T=[
+// ---------- EARLY ----------
+{id:"cookie",s:"e",b:"eco",r:"l",n:"Booster Cookie",y:"Бонусы к XP и Magic Find, меню отовсюду, Bits для Enrichments и команды /compactor и /deletor. Окупается с первых дней.",h:"Это единственная покупка за монеты в Bazaar, доступная Ironman; ещё её можно взять за SkyBlock Gems у Elizabeth.",q:"Монеты"},
+{id:"carp",s:"e",b:"eco",r:"u",n:"Carpentry 3",y:"Каждый уровень скилла приносит монеты — Carpentry качается почти мгновенно и даёт стартовый капитал.",h:"Крафти зачарованные материалы и мебель; Quick Craft в меню крафта ускоряет повторные крафты.",q:"Нет"},
+{id:"wheat",s:"e",b:"eco",r:"c",n:"Ранний фарм Wheat",y:"Farming XP для Garden и Jacob's Contests. С 0.27.3 цены культур у NPC урезаны (Wheat 6 → 2,5), так что это больше про XP, чем про монеты.",h:"Farming Islands → затем Garden. Продавай излишки NPC, оставляя часть на крафты.",q:"Мотыга"},
+{id:"ender",s:"e",b:"eco",r:"r",n:"Ender Nodes в The End",y:"Ноды дают ценные дропы для крафтов и NPC-продажи — один из лучших ранних заработков без аукциона.",h:"The End: ломай блоки с фиолетовыми частицами (ноды) киркой, по пути бей Endermen.",q:"Кирка, базовая броня"},
+{id:"minions",s:"e",b:"eco",r:"r",n:"Сеть миньонов",y:"Почти все материалы ты добываешь сам: миньоны закрывают коллекции и сырьё для крафтов.",h:"Ставь миньонов под ближайшие нужды (Cobblestone, Clay, Snow, Slime, Hard Stone), апгрейдь тиры, добавь компакторы.",q:"Коллекции соответствующих ресурсов"},
+{id:"npccap",s:"e",b:"eco",r:"u",n:"Помни про NPC-лимит 500M",y:"С патча 0.23.5 дневной лимит заработка с продажи NPC — 500 000 000 монет для всех профилей. Ранний гейм его не упирается, но для поздних ферм это потолок.",h:"Распределяй продажу по дням; излишки храни в сундуках/сумках.",q:"—"},
+{id:"shen",s:"m",b:"eco",r:"e",n:"Shen's Auction для Ironman",y:"С 0.23.5 у Ironman свой Shen's Auction: торги отдельно от обычных профилей, 50% от обычного количества лотов, выигранное становится Co-op Soulbound.",h:"Открой доступ через вехи Museum, копи монеты к концу игрового года и делай ставки.",q:"Веха Museum"},
+{id:"prosp",s:"e",b:"mine",r:"c",n:"Prospector Armor",y:"С 0.28 Prospector-сет стал Common: каждая часть даёт +5 Mining Fortune и +5 Mining Speed. Бонуса за полный сет больше нет — носи части, пока нет лучшего.",h:"Скрафти или найди части на ранних шахтах Golemforge; бывшие «Prospecting» вещи переименованы в «Prospector».",q:"Ранний майнинг"},
+{id:"hotm3",s:"e",b:"mine",r:"r",n:"Heart of the Mountain 3",y:"Открывает Crystal Hollows-предметы, включая Jungle Pickaxe, и ключевые перки на скорость и Powder.",h:"Выполняй 4 Daily Commissions в Dwarven Mines. С 0.28 Dwarven Mines открываются сразу после главы IV Deep Caverns — без требования по Mining.",q:"Доступ в Dwarven Mines"},
+{id:"jungle",s:"e",b:"mine",r:"u",n:"Jungle Pickaxe",y:"Дешёвая кирка с Breaking Power 5 — ломает Mithril и Gemstones и сама добывает Sludge Juice в Jungle.",h:"Купи у Odawa в Jungle (Crystal Hollows). Sludge Juice — из сундуков Jungle и с Hard Stone в этой зоне.",q:"HotM 3",res:[["Sludge Juice",200]]},
+{id:"garden",s:"e",b:"farm",r:"u",n:"Открыть Garden и визитёров",y:"Visitors дают Copper и Farming XP; Garden — база для всего фарминга и Greenhouse.",h:"Перейди в /garden, выполняй заказы визитёров, расширяй плоты.",q:"Открытый Garden"},
+{id:"jacob",s:"e",b:"farm",r:"r",n:"Jacob's Farming Contests",y:"Медали и Jacob's Tickets — основная валюта фарм-апгрейдов.",h:"Участвуй в контестах (каждые 3 игровых дня, в реальном времени с XX:15 до XX:35).",q:"Минимум коллекций культур"},
+{id:"beth",s:"e",b:"farm",r:"e",n:"Квест Beth → Crop Analyzer",y:"Greenhouse (патч 0.24): анализ мутаций в Crop Analyzer даёт Copper, а первый анализ каждой мутации — ещё +250 Copper сверху.",h:"Пройди продолжение квеста Beth; анализатор стоит в Underground Lab. Анализ стоит монет (обычно ~2k монет за 1 Copper).",q:"Квест Beth, Greenhouse"},
+{id:"galatea",s:"e",b:"for",r:"r",n:"Galatea: Hina и Heart of the Forest",y:"Heart of the Forest — перки на Foraging; Moonglade Marsh даёт 69 задач в 7 главах с наградами.",h:"Приплыви в Moonglade Marsh, поговори с Hina в Tangleburg's Path.",q:"Доступ к Galatea"},
+{id:"agatha",s:"e",b:"for",r:"r",n:"Ежедневный Agatha's Contest",y:"Agatha's Coupons (~10k монет каждый), Forest Whispers и быстрый Foraging XP — ранние деньги для Ironman.",h:"Участвуй каждый день в контесте Agatha и добирайся до верхних брекетов.",q:"Galatea"},
+{id:"hunt",s:"e",b:"for",r:"r",n:"Hunting: квест David Hunterborough",y:"Открывает Hunting и Attribute Shards с Critters — замена покупным атрибутам.",h:"Поговори с David Hunterborough на Moonglade Marsh.",q:"Galatea"},
+{id:"cleaver",s:"e",b:"cmb",r:"u",n:"Cleaver",y:"Первый шаг линейки Cleaver: урон по площади, дешёвый вход в данжи берсерком.",h:"Крафт: 4 Gold Ingot + 2 Stick.",q:"Gold Ingot II",res:[["Gold Ingot",4],["Stick",2]]},
+{id:"super",s:"e",b:"cmb",r:"r",n:"Super Cleaver",y:"Лучшее оружие берсерка для F1–F3 за смешные деньги.",h:"Купи у Ophelia (Dungeon Hub).",q:"Cleaver",res:[["Cleaver",1],["Монеты",80000]]},
+{id:"f13",s:"e",b:"cmb",r:"r",n:"Catacombs F1–F3",y:"Catacombs XP, первые дропы и открытие Hyper Cleaver (нужен проход F3).",h:"Ходи в пати или соло; берсерк с Super Cleaver.",q:"Catacombs вход"},
+{id:"bag",s:"e",b:"acc",r:"u",n:"Accessory Bag через Redstone",y:"Слоты сумки растут по Redstone Collection — без них таланты бесполезны.",h:"Redstone Minions + майнинг редстоуна в Deep Caverns.",q:"Redstone Collection"},
+{id:"love",s:"e",b:"acc",r:"r",n:"Ring of Love",y:"Бесплатный аксессуар из квеста — +Magical Power.",h:"Квест Romero и Juliette в Hub (доставка роз).",q:"—"},
+{id:"campfire",s:"e",b:"acc",r:"u",n:"Campfire Badge",y:"Многоступенчатый аксессуар из квеста, растёт вместе с прогрессом.",h:"Квест костра: сдавай древесину, переходя на следующие ступени бейджа.",q:"Древесина"},
+{id:"wolfpaw",s:"e",b:"acc",r:"u",n:"Wolf Paw",y:"Ранний дешёвый талисман на скорость и MP.",h:"Дроп с волков; шанс растёт с Magic Find.",q:"—"},
+{id:"easyacc",s:"e",b:"acc",r:"c",n:"Лёгкие таланты из коллекций",y:"Каждый аксессуар — Magical Power. Самые дешёвые закрываются по пути.",h:"Пролистай меню Collections: Speed, Farming, Night Vision, Feather и т.д.",q:"Коллекции"},
+// ---------- MID ----------
+{id:"exptable",s:"m",b:"eco",r:"e",n:"Experimentation Table",y:"Главный приоритет: Enchanting XP и книги, которые Ironman не может купить.",h:"Делай эксперименты каждый день (Superpairs, Chronomatron, Ultrasequencer).",q:"Enchanting уровень"},
+{id:"mithril",s:"m",b:"mine",r:"r",n:"HotM 5–7 и Mithril Powder",y:"Mithril Powder — основа апгрейдов HotM и кирок.",h:"Фарм в Dwarven Mines с Mining Speed Boost, Commissions каждый день.",q:"HotM 3+"},
+{id:"flame",s:"m",b:"mine",r:"e",n:"Flamebreaker Armor",y:"База для Yog Armor.",h:"Крафт из Hard Stone (Enchanted/Concentrated Stone).",q:"Hard Stone V"},
+{id:"yog",s:"m",b:"mine",r:"e",n:"Yog Armor",y:"Иммунитет к жаре Magma Fields, Topaz-слоты (кроме Yog их держат только Sorrow и Divan) — мост к Divan.",h:"Апгрейд Flamebreaker. Yoggies падают с Yogs в Magma Fields (Bal — босс той же зоны).",q:"Hard Stone V, Flamebreaker",res:[["Flamebreaker Armor (4 части)",4],["Yoggie",160],["Hard Stone (всего на весь путь)",276480]]},
+{id:"gem",s:"m",b:"mine",r:"e",n:"Gemstone Powder и Topaz",y:"Gemstone Powder нужен для HotM, Topaz — для Pristine/Mining Fortune в броне.",h:"Майнь Gemstones в Crystal Hollows, вставляй Topaz в Yog.",q:"Jungle Pickaxe"},
+{id:"reforge",s:"m",b:"farm",r:"e",w:1,n:"Фарм-рефорджи",y:"Приоритет из задания: броня Mossy > Bustling, инструменты Blessed > Earthy, экипировка Squeaky > Blooming.",h:"С 0.28 базовый Reforging и все Reforge Stones требуют Mining V. Камни — с Garden, визитёров и коллекций.",q:"Mining V, камни рефорджа"},
+{id:"skymart",s:"m",b:"farm",r:"r",n:"Апгрейды за Copper (SkyMart)",y:"Copper — главная валюта Garden: инструменты, апгрейды, скины.",h:"Визитёры + Crop Analyzer, трать в SkyMart.",q:"Copper"},
+{id:"hyper",s:"m",b:"cmb",r:"e",n:"Hyper Cleaver",y:"Лучшее соотношение цены и силы для F3–F6 берсерком.",h:"Купи у Ophelia.",q:"Пройден Catacombs F3",res:[["Super Cleaver",1],["Монеты",800000]]},
+{id:"f45",s:"m",b:"cmb",r:"e",n:"Catacombs F4–F5",y:"Секретные дропы, Catacombs XP, путь к F6.",h:"Пати с Hyper Cleaver; на F5 нужен заметный урон.",q:"Catacombs ~15–20"},
+{id:"vsword",s:"m",b:"cmb",r:"e",w:1,n:"Void Sword / Dragon Shortbow",y:"По заданию — альтернативы для соло-игры (Lone Adventurer).",h:"Сверь текущие рецепты в игре.",q:"—"},
+{id:"rift",s:"m",b:"rift",r:"m",n:"Вход в The Rift",y:"Отдельный прогресс: Motes, Rift-аксессуары и Timecharms, полезные даже ранним игрокам.",h:"Портал в Rift через Wizard Tower; качай Rift-статы и Motes.",q:"—"},
+{id:"revs",s:"m",b:"rift",r:"r",n:"Revenant и Tarantula Slayer",y:"Slayer XP открывает рецепты (оружие, орбы, таланты) — для Ironman это обязательный источник предметов.",h:"Квесты у Maddox в Hub; начинай с Revenant T1–T3, затем Tarantula.",q:"Combat уровень для каждого тира"},
+{id:"orbs",s:"m",b:"rift",r:"e",n:"Power Orbs (Radiant → Mana Flux)",y:"Хил и маны в данжах и на слейерах.",h:"Рецепты открываются со Slayer-уровнями; затем апгрейд.",q:"Slayer-уровень"},
+{id:"wandheal",s:"m",b:"rift",r:"u",w:1,n:"Wand of Healing / Spider Shortbow",y:"Из задания: ранний хил и лук с Tarantula-линейки.",h:"Сверь рецепты в меню Slayer/Collections.",q:"—"},
+{id:"mf",s:"m",b:"acc",r:"l",n:"Magic Find после 0.27.3",y:"Magic Find теперь влияет на все дропы и работает как Fortune: сверх 100% даёт шанс на двойной дроп. Потолок снижен с 900 до 500, лут-шер считает твой собственный MF, а оверворлд-слейеры роллят все дропы за убийство.",h:"Не гонись за MF выше 500. Собирай его из аксессуаров, питомцев и брони; Four-Leaf Clover даёт +4 MF.",q:"—"},
+{id:"maxwell",s:"m",b:"acc",r:"e",n:"Accessory Power у Maxwell",y:"Power и Tuning Points превращают MP в нужные статы.",h:"Hub → Maxwell: выбери Power, распредели Tuning.",q:"Accessory Bag"},
+// ---------- LATE ----------
+{id:"divan",s:"l",b:"mine",r:"l",n:"Armor of Divan",y:"Топовая броня майнинга до Glacite-эндгейма.",h:"Крафт в Forge; Divan Fragments — из Mines of Divan / Crystal Hollows.",q:"HotM 7+"},
+{id:"glacite",s:"l",b:"mine",r:"l",n:"Glacite Tunnels: Corpses",y:"Umber, Tungsten и Vanguard Corpses дают редкие материалы и Frozen Scute для эндгейм-майнинга.",h:"Ищи трупы в Glacite Mineshafts, открывай ключами соответствующего типа.",q:"Доступ к Glacite Tunnels"},
+{id:"mut",s:"l",b:"farm",r:"l",n:"Greenhouse: редкие мутации",y:"Мутации дают культуры, Copper и ведут к Rose Dragon (Timestalk нужен для яйца у Ludleth).",h:"Расставляй культуры по эффектам (например, Wheat = Harvest Boost +20%).",q:"Greenhouse"},
+{id:"chapters",s:"l",b:"for",r:"l",n:"Все главы Galatea",y:"69 задач Moonglade Marsh: Foraging/Combat XP, HotF XP, Forest Whispers.",h:"Hina → Chapters; выполняй по порядку.",q:"Galatea"},
+{id:"f6",s:"l",b:"cmb",r:"l",n:"F6 + RNG Meter на Giant's Sword",y:"Giant's Sword — главный апгрейд урона для Ironman-берсерка.",h:"Поставь RNG Meter на Giant's Sword и фарми F6.",q:"Catacombs ~24+"},
+{id:"giant",s:"l",b:"cmb",r:"l",n:"Giant Cleaver",y:"Финальная форма линейки Cleaver.",h:"Купи у Ophelia.",q:"Hyper Cleaver",res:[["Hyper Cleaver",1],["Монеты",5000000]]},
+{id:"vamp",s:"l",b:"rift",r:"l",n:"Vampire Slayer (Rift)",y:"Rift-слейер; на Vampire III открывается Super Sharp 'n Stabby Steak Stake.",h:"Maddox в Rift, тиры по порядку.",q:"Rift-прогресс"},
+{id:"slay4",s:"l",b:"rift",r:"l",n:"Sven и Voidgloom T3–T4",y:"Оружие и аксессуары со слейеров. С 0.28 для призыва Sven нужно больше Combat XP: T1 750, T2 2 000, T3 5 000, T4 10 000.",h:"Maddox в Hub. Пещеры The Park расширены, warp туда больше не требует MVP+.",q:"Combat + Slayer уровни"},
+{id:"enrich",s:"l",b:"acc",r:"l",n:"Enrichments",y:"С 0.27.3 каждое Enrichment даёт +1 Tuning Point вместо отдельного стата — а Tuning Points у Maxwell превращаются в нужные статы.",h:"Покупаются за Bits; ставь на Legendary+ аксессуары.",q:"Legendary+ аксессуары"},
+// ---------- END ----------
+{id:"f7",s:"x",b:"cmb",r:"m",n:"F7 и Master Mode",y:"Главный эндгейм боёвки: Wither-предметы и дропы MM.",h:"Готовь сет, урон и пати.",q:"Catacombs 30+"},
+{id:"t5",s:"x",b:"rift",r:"m",n:"Slayers T5 / макс. уровни",y:"Лучшие таланты и оружие со слейеров.",h:"Фарм с лучшим доступным гиром.",q:"Высокий Combat"},
+{id:"hotm10",s:"x",b:"mine",r:"m",n:"Максимальный HotM",y:"Все перки и максимальный Powder-доход.",h:"Powder + Commissions + Glacite.",q:"—"},
+{id:"rose",s:"x",b:"farm",r:"m",n:"Rose Dragon Pet",y:"Требует большинство Legendary-мутаций Greenhouse — эндгейм фарминга.",h:"Собирай мутации и Timestalk, обменяй у Ludleth.",q:"Greenhouse-мутации"},
+{id:"lazy",s:"e",b:"mine",r:"c",n:"Lazy Miner: Stone Pickaxe",y:"С 0.28 первый шаг майнинга: Lazy Miner переехал в Hub и сразу даёт Stone Pickaxe.",h:"Найди Lazy Miner в Hub, выполни «Cobblestone Quota» (16 Cobblestone) — в награду Common Silverfish Pet.",q:"Нет"},
+{id:"golem",s:"e",b:"mine",r:"u",n:"Golemforge: главы I–III",y:"Golemforge заменил Gold Mine: Copper Mine → Iron Mine → Gold Mine. Глава III открывает Deep Caverns.",h:"Главы выдаёт Golemsmith Gabriel. Rusty даёт Rusty's Minecart (повторно — 500 монет). Copper Ingot открывает Autostep Talisman на IV тире.",q:"Lazy Miner"},
+{id:"deepcav",s:"e",b:"mine",r:"r",n:"Deep Caverns: главы I–IV",y:"Четыре слоя-главы: Lapis Quarry, Redstone Caverns, Slimehill, Diamond Reserve. Глава IV сразу открывает Dwarven Mines — без Mining-требования и квеста.",h:"Спускайся через Lift Operator. За первую главу — Grand Experience Bottle. По пути: Experience Ring (Lapis V), Emerald Talisman (Emerald V).",q:"Golemforge глава III"},
+{id:"compactor",s:"e",b:"eco",r:"r",n:"Personal Compactor по скиллам",y:"С 0.27.3 компакторы без слотов: у каждого основного скилла и Husbandry свой Personal Compactor, а сжатие идёт прямо в мешках.",h:"Открывается рано в коллекции нужного скилла. С Booster Cookie доступны команды /compactor и /deletor.",q:"Коллекции скиллов"},
+{id:"dolphin",s:"e",b:"fish",r:"u",n:"Hub Fishing Challenge: Dolphin Pet",y:"Новая цепочка Angler Marvin: от Common Dolphin Pet до Massive Dolphin Charm для Mythic Water Hydra. Dolphin Pet подешевел (Common 10k → 5k).",h:"Поговори с Angler Marvin в Hub и проходи испытания по порядку.",q:"Базовая рыбалка"},
+{id:"jacobus",s:"m",b:"acc",r:"e",n:"Слоты Accessory Bag у Jacobus",y:"С 0.27.3 каждый слот стоит не больше 10M монет, а все слоты — около 870M вместо ~1,8B. Ранние слоты сильно подешевели. Плюс всем выдали 9 бесплатных слотов.",h:"Покупай слоты у Jacobus по мере роста коллекции аксессуаров. За слоты больше не дают SkyBlock XP.",q:"Монеты"},
+{id:"sven5",s:"x",b:"rift",r:"m",n:"Sven T5: Packmaster Soul",y:"Новый тир Wolf Slayer из 0.28. Slayer Fragments с минибоссов T4–T5 (Magic Find на них не влияет) идут на улучшенные сеты и оружие.",h:"Улучшенный сет: 16 фрагментов + 128 дропов T2; оружие — 18; Warden Helmet и аналоги — 20. В новой пещере Moonglade Marsh есть Travel Scroll.",q:"Sven T4"},
+{id:"pgrowth",s:"m",b:"eco",r:"r",n:"Pet Growth вместо Pet Luck",y:"С 0.28 каждый пункт Pet Growth даёт всем питомцам +1% Pet XP. Многие питомцы (Enderman, Flying Fish, Ghoul, Hound, Megalodon, Squid) теперь падают фиксированной редкостью.",h:"Зелья Pet Luck переименованы в Pet Growth — пей их при прокачке питомцев.",q:"—"},
+{id:"maxmp",s:"x",b:"acc",r:"d",n:"Максимальный Magical Power",y:"Все доступные таланты в сумке — потолок статов Ironman.",h:"Сверь недостающие в меню сумки / с модами-трекерами.",q:"—"}
+,
+{id:"bank",s:"e",b:"eco",r:"u",n:"Банк и проценты",y:"Монеты в банке приносят проценты каждые 3 игровых месяца. С 0.28 при смерти теряется только 10% монет из кошелька (было 50%), но банк всё равно надёжнее.",h:"Клади свободные монеты в банк в Hub; апгрейдь счёт, когда хватит денег.",q:"—"},
+{id:"choco",s:"e",b:"eco",r:"e",n:"Hoppity's Chocolate Factory",y:"Пассивный прогресс: кролики, Chocolate и награды магазина. Pity ретроактивен — до 1 Mythic и 1 Divine кролика.",h:"Открой Chocolate Factory через SkyBlock Menu, собирай яйца Hoppity и апгрейдь кроликов.",q:"—"},
+{id:"museum",s:"m",b:"eco",r:"r",n:"Museum: сдача предметов",y:"Пожертвования в Museum дают SkyBlock XP и награды за пороги.",h:"Museum в Hub: сдавай оружие, броню и редкости, которые уже не носишь.",q:"—"},
+{id:"fish1",s:"e",b:"fish",r:"c",n:"Fishing Outpost: главы Gerald",y:"С 0.28 ранняя рыбалка переделана: у удочек базовая Fishing Speed выросла с 5 до 20, а три главы Fisherman Gerald ведут к Rusty Ship Engine.",h:"Пройди три главы Gerald на Fishing Outpost; бери Bait Boxes (160 наживки из зачарованных предметов).",q:"Удочка"},
+{id:"fish2",s:"m",b:"fish",r:"r",n:"Trophy Fishing у Odger",y:"Трофейные рыбы Crimson Isle — отдельная прогрессия с наградами Odger.",h:"Crimson Isle: лови в лаве, сдавай трофеи Odger.",q:"Доступ к Crimson Isle"},
+{id:"fish3",s:"l",b:"fish",r:"l",n:"Сезонная рыбалка",y:"Spooky Festival и Fishing Festival дают уникальных морских существ и дропы, которых иначе не получить.",h:"Следи за календарём событий и мэром (Fishing Festival — перк Marina).",q:"Fishing ~20+"},
+{id:"compost",s:"m",b:"farm",r:"r",n:"Composter в Garden",y:"Перерабатывает органику в Compost — ресурс для апгрейдов Garden.",h:"Garden → Composter: загружай культуры и топливо, апгрейдь за Copper.",q:"Garden"},
+{id:"bestiary",s:"m",b:"cmb",r:"r",n:"Bestiary",y:"Каждый уровень Bestiary моба даёт +2% монет с него — бесплатные бонусы по пути.",h:"SkyBlock Menu → Bestiary: добивай вехи по мобам, которых и так фармишь.",q:"—"}
+];
+const MT={a:"Активно",p:"Пассивно",d:"Ежедневно"};
+const M=[
+{id:"skillcoins",s:"e",t:"a",p:1,n:"Монеты за уровни скиллов",get:"Монеты за каждый новый уровень любого скилла",req:"Нет",
+ st:["Скрафти пачку зачарованных материалов — Carpentry 1–5 идёт за минуты","Пройди Golemforge и главы Deep Caverns: Mining и коллекции растут сами","Подними Farming, Foraging и Fishing до 5–10 — первые уровни самые быстрые"],gear:"Любое стартовое",tip:"Не сиди на одном скилле: первые 10 уровней каждого дают больше монет за час, чем поздние.",why:"Самый быстрый первый капитал на новом профиле."},
+{id:"minions",s:"e",t:"p",p:2,n:"Миньоны → продажа NPC",get:"Материалы и монеты, пока ты офлайн",req:"Коллекции ресурсов",
+ st:["Поставь миньонов под то, что тебе скоро нужно (Hard Stone, Gold, Redstone, Clay)","Апгрейдь тиры и добавь хранилища — меньше заходов","Раз в день забирай: нужное в сундук, лишнее — NPC"],gear:"Minion Storage, Super Compactor 3000 (Cobblestone IX)",tip:"Ставь миньонов под свои будущие крафты, а не ради монет: для Ironman материалы ценнее денег.",why:"Пассивно закрывает коллекции и сырьё для всех крафтов."},
+{id:"agatha",s:"e",t:"d",p:2,n:"Agatha's Contest",get:"Agatha's Coupons (~10k монет каждый), Forest Whispers, Foraging XP",req:"Доступ к Galatea",
+ st:["Каждый день заходи на контест Agatha на Galatea","Руби деревья весь контест — брекет зависит от количества","Купоны — NPC, Forest Whispers — в Heart of the Forest"],gear:"Лучший топор, Foraging-броня",tip:"Верхние брекеты дают кратно больше — лучше один полный контест, чем три неполных.",why:"Надёжный ежедневный доход плюс Foraging."},
+{id:"ender",s:"e",t:"a",p:1,n:"Ender Nodes в The End",get:"Дропы с нод + Combat XP",req:"Кирка, базовая броня",
+ st:["Иди в The End, ищи блоки с фиолетовыми частицами","Ломай ноды киркой, по пути бей Endermen","Ненужное — NPC, редкое оставь на крафты"],gear:"Любая кирка, броня с защитой",tip:"С 0.28 Mining Fortune даёт шанс на дополнительного Nest Endermite при ломании нод.",why:"Работает с самым слабым снаряжением."},
+{id:"bank",s:"e",t:"p",p:1,n:"Банк и проценты",get:"Проценты каждые 3 игровых месяца",req:"—",
+ st:["Держи свободные монеты в банке, в кошельке — только на покупки","Апгрейдь счёт, когда хватит денег"],gear:"—",tip:"При смерти теряется 10% кошелька — банк от этого защищает.",why:"Деньги работают сами."},
+{id:"crops",s:"e",t:"a",p:1,n:"Фарм культур в Garden",get:"Farming XP, Copper, медали Jacob",req:"Garden",
+ st:["Фарми культуру с лучшим тулом","Выполняй заказы визитёров — это Copper","Ходи на Jacob's Contests за медалями"],gear:"Фарм-тул, фарм-броня",tip:"Цены культур у NPC урезаны (Wheat 2,5) — фарми ради Copper, медалей и XP, а не монет.",why:"Подпитывает весь фарминг-прогресс."},
+{id:"jungle",s:"m",t:"a",p:2,n:"Jungle: Sludge Juice",get:"Sludge Juice — 1 000 монет у NPC",req:"HotM 3, Jungle Pickaxe",
+ st:["Иди в Jungle (Crystal Hollows) с Jungle Pickaxe","Майнь Hard Stone — 3% шанс на Sludge Juice","Открывай сундуки, лишний Sludge Juice — NPC (200 оставь на кирку)"],gear:"Jungle Pickaxe, Mining Speed",tip:"Hard Stone в Crystal Hollows теперь ломается мгновенно на стороне клиента — фарм стал быстрее.",why:"Простой стабильный доход на середине игры."},
+{id:"hollows",s:"m",t:"a",p:3,n:"Лут Crystal Hollows",get:"Divan Fragment 200k, Corleonite 50k, Automaton Parts 10k, Green Goblin Egg 1k",req:"HotM 4–5+, кирка под Gemstones",
+ st:["Mines of Divan: открывай сундуки, ищи Corleone (Corleonite)","Precursor Remnants: бей Automatons","Всё лишнее — NPC; Divan Fragment оставь, если идёшь в Divan Armor"],gear:"Кирка/дрель, Yog Armor (жара)",tip:"После 0.27.3 Automaton Parts стоят 10k, а не 50k — главная ценность теперь в Divan Fragment и Corleonite.",why:"Главный доход Ironman на середине игры."},
+{id:"gems",s:"m",t:"a",p:3,n:"Gemstones → NPC",get:"Rough, Fine и Flawless Gemstones",req:"Кирка/дрель под Gemstones",
+ st:["Найди жилы Topaz, Jasper или Onyx — они стали ломаться быстрее","Майнь с Mining Speed и Pristine","Компактируй в Fine/Flawless и продавай лишнее NPC"],gear:"Дрель с Gemstone-слотами, Yog/Divan",tip:"В 0.27.3 вернули цены Flawless у NPC — компактировать выгоднее, чем продавать Rough.",why:"Масштабируется с гиром и одновременно качает HotM."},
+{id:"ghosts",s:"m",t:"a",p:2,n:"Ghosts в Dwarven Mines",get:"Sorrow — 50 000 монет у NPC + Combat XP",req:"Здоровье и True Defense",
+ st:["Спустись в The Mist (низ Dwarven Mines)","Бей Ghosts — они бьют True Damage","Sorrow — NPC, остальное по ситуации"],gear:"Много здоровья, True Defense, хил",tip:"Magic Find теперь влияет на все дропы — MF-гир заметно поднимает доход.",why:"Один из лучших боевых доходов на середине игры."},
+{id:"commis",s:"m",t:"d",p:1,n:"Commissions + Puzzler + Fetchur",get:"Mithril Powder, HotM XP",req:"Dwarven Mines",
+ st:["4 Commissions каждый день","Puzzler и Fetchur в Dwarven Mines","Трать Powder на перки HotM"],gear:"Кирка",tip:"Не монеты напрямую, но ускоряет весь майнинг-доход.",why:"Ежедневный фундамент майнинга."},
+{id:"dungeons",s:"m",t:"a",p:2,n:"Данжи F4–F6",get:"Лут из сундуков, Essence, Catacombs XP",req:"Hyper Cleaver, Catacombs ~15+",
+ st:["Ходи раны на своём лучшем этаже","Открывай сундуки, дорогие дропы — NPC","Ненужный гир — в Essence"],gear:"Hyper Cleaver / данж-гир",tip:"Catacombs Gobbler (0.27.3) сам съедает мусорные дропы и возвращает 10% Essence.",why:"Гир и деньги одновременно."},
+{id:"fishing",s:"m",t:"a",p:2,n:"Рыбалка на редких существ",get:"Emperor's Skull 50k, Agarimoo Tongue 5k",req:"Fishing ~20+",
+ st:["Пройди главы Gerald и Hub Fishing Challenge (0.28)","Рыбачь с наживкой — Bait Boxes дают по 160 штук","Дропы редких Sea Creatures — NPC"],gear:"Удочка линии Rod of the Sea, Sea Creature Chance",tip:"При мэре Marina (Fishing Festival) рыбалка заметно выгоднее.",why:"Цены на эти дропы подняты в 0.23.5."},
+{id:"slayer",s:"m",t:"a",p:2,n:"Slayers",get:"Дропы со слейеров, рецепты, Combat XP",req:"Combat-уровни под тиры",
+ st:["Revenant → Tarantula → Sven → Voidgloom","Редкие дропы — NPC или в крафт","Качай уровни слейеров ради рецептов"],gear:"Лучшее оружие и броня",tip:"С 0.27.3 оверворлд-боссы роллят все дропы за убийство — несколько дропов сразу.",why:"Для Ironman — единственный источник многих предметов."},
+{id:"glacite",s:"l",t:"a",p:3,n:"Glacite Tunnels: Corpses",get:"Редкие материалы эндгейм-майнинга",req:"Доступ к Glacite Tunnels",
+ st:["Заходи в Glacite Mineshafts","Ищи Umber, Tungsten и Vanguard Corpses","Открывай их ключами соответствующего типа"],gear:"Сильный майнинг-сет",tip:"При мэре Cole Mining Fiesta идёт весь срок (+25% Mining Fortune).",why:"Лучший поздний майнинг-источник материалов."},
+{id:"helianthus",s:"l",t:"a",p:2,n:"Helianthus из Greenhouse",get:"Helianthus — 500 000 монет у NPC",req:"Greenhouse, фарм-броня",
+ st:["Посади культуры в Greenhouse и поливай","Собирай урожай в фарм-броне","Helianthus — NPC (500k)"],gear:"Фарм-броня",tip:"Без воды культуры теперь замирают, а не гибнут — можно не сидеть у теплицы.",why:"Цена выросла с 275k до 500k в 0.27.3."},
+{id:"dunloot",s:"l",t:"a",p:2,n:"Дорогие дропы → NPC",get:"Sinful Dice, Handy Blood Chalice, Void Conqueror Skin — по 100k; Scorched Books, Hazmat Enderman — по 10k",req:"Данжи / слейеры",
+ st:["Не выкидывай эти дропы","Проверяй блок «Можно продать прямо сейчас» после синхронизации"],gear:"—",tip:"Многие из них раньше стоили 1 монету.",why:"Деньги из того, что раньше было мусором."},
+{id:"latedun",s:"x",t:"a",p:3,n:"F7 и Master Mode",get:"Самый дорогой лут игры",req:"Эндгейм-гир",
+ st:["Стабильные раны F7/MM","Всё, что не идёт в гир, — NPC"],gear:"Эндгейм",tip:"MF работает как Fortune: сверх 100% даёт шанс на двойной дроп.",why:"Пиковый доход боёвки."}
+];
+const NPCP=[["Potato Talisman","Farming",1000000],["Precious Pearl","редкий дроп",500000],["Helianthus","фарм-броня в Greenhouse",500000],["Flying Pig","дроп",500000],["Blood God Crest","дроп",500000],["Daedalus Stick","Mythological",500000],["Potato Spreading","книга",250000],["Divan Fragment","Mines of Divan (Crystal Hollows)",200000],["Enderman Cortex Rewriter","Voidgloom",100000],["Sinful Dice","дроп",100000],["Handy Blood Chalice","дроп",100000],["Void Conqueror Skin","Voidgloom",100000],["Farming for Dummies","книга",100000],["Sorrow","Ghosts, The Mist",50000],["Emperor's Skull","Sea Emperor (рыбалка)",50000],["Corleonite","Corleone, Mines of Divan",50000],["Squeaky Toy","Garden",50000],["Kelvin Inverter","Crystal Hollows",25000],["Automaton Parts","Automatons, Precursor Remnants",10000],["Transmission Tuner","Crystal Hollows",10000],["Scorched Books","дроп",10000],["Hazmat Enderman","Voidgloom",10000],["Agarimoo Tongue","Agarimoo (рыбалка)",5000],["Sludge Juice","Jungle, Crystal Hollows",1000],["Green Goblin Egg","Goblins, Crystal Hollows",1000]];
+const RS=[
+["Монеты","Лут Crystal Hollows → NPC","Ghosts (Sorrow), Sludge Juice, миньоны, Agatha's Coupons"],
+["Hard Stone","Майнинг в Crystal Hollows","Hard Stone Minion. Нужно ~276 480 на путь до Yog Armor"],
+["Sludge Juice","Сундуки в Jungle","3% с Hard Stone в Jungle с Jungle Pickaxe"],
+["Yoggie","Yogs в Magma Fields","Нужна защита от жары; 160 штук на Yog Armor"],
+["Mithril / Mithril Powder","Dwarven Mines","Commissions, Puzzler, Fetchur"],
+["Gemstones","Crystal Hollows","Topaz оставляй для Yog/Divan"],
+["Divan Fragment","Mines of Divan","Продаётся NPC за 200k, если не нужен для Divan"],
+["Gold Ingot","Gold Minion","Gold Mine в Hub"],
+["Redstone","Redstone Minion","Deep Caverns. Нужен для слотов Accessory Bag"],
+["Copper","Visitors в Garden","Crop Analyzer: +250 за первый анализ каждой мутации"],
+["Jacob's Tickets / медали","Jacob's Farming Contests","Нужен минимум коллекций культур"],
+["Forest Whispers","Ягоды (50 за штуку)","Tree Gifts (10 за штуку), брекеты Agatha's Contest"],
+["Agatha's Coupons","Agatha's Contest","~10k монет каждый"],
+["Attribute Shards","Hunting Critters на Galatea","Квест David Hunterborough"],
+["Enchanting XP и книги","Experimentation Table","Каждый день, главный приоритет"],
+["Bits","Booster Cookie","Трать на Enrichments и апгрейды"],
+["Motes","The Rift","Rift-прогресс и Timecharms"],
+["Essence","Сундуки данжей","Апгрейд звёзд данж-гира"],
+["Rift / Slayer-дропы","Maddox (Slayer)","Рецепты открываются по уровню слейера"],
+["Copper Ingot","Copper Mine (Golemforge)","Коллекция открывает Golemheart Ripper и Autostep Talisman; у NPC — 0,5 монеты"],
+["Slayer Fragments","Минибоссы Sven T4–T5","Не зависят от Magic Find; нужны на улучшенный Wolf-гир"],
+["Trade Token","Коллекция Emerald VI","Обмен на Gordian Knot и Blade Oil (по 64)"]
+];
+const KEY=new Set(["golem","deepcav","cookie","minions","exptable","hotm3","jungle","super","hyper","bag","agatha","beth","galatea","yog","f6"]);
+const DAILY=[
+["comm","4× Mining Commissions","HotM XP и Mithril Powder"],
+["exp","Experimentation Table","главный приоритет — Enchanting"],
+["jacob","Jacob's Contest","медали и тикеты"],
+["agatha","Agatha's Contest","купоны и Forest Whispers"],
+["puzz","Puzzler","Dwarven Mines, Mithril Powder"],
+["fetch","Fetchur","Dwarven Mines, Mithril Powder"],
+["pearl","Heavy Pearls","Crimson Isle"],
+["visit","Visitors в Garden","Copper"],
+["hop","Hoppity / Chocolate Factory","Pity ретроактивен: до 1 Mythic и 1 Divine"]
+];
+const K="ironman-guide-v1";
+const DEF=()=>({mt:0,invP:{},elec:null,inv:null,apiAcc:[],apiAccT:0,ct:[],wk:[],acc:{},ar:{},accC:[],calc:{},cgC:[],log:[],hp:{},ach:{},nt:{daily:1,jacob:0,spooky:1},nk:{},ui:{sub:"daily",af:"all",hm:"p",cg:"yog",v:"home",cmp:0,fx:0,fS:"all",fB:"all",hide:0,ms:"now",mt:"all"},pin:{},done:{},res:{},daily:{},last:0,open:{e:1,m:1,l:0,x:0},notes:{},off:{},day:"",streak:0,best:0});
+let S=DEF();
+try{const v=JSON.parse(localStorage.getItem(K));if(v)S=Object.assign(S,v)}catch(e){}
+var lastSaved="";
+function save(){const str=JSON.stringify(Object.assign({},S,{mt:0}));if(str===lastSaved)return;lastSaved=str;S.mt=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(typeof cloudQ==="function")cloudQ()}
+S.ui=Object.assign(DEF().ui,S.ui||{});if(!S.pin)S.pin={};if(!S.ui.ms)S.ui.ms="now";if(!S.ui.mt)S.ui.mt="all";
+let fS=S.ui.fS||"all",fB=S.ui.fB||"all";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>n.toLocaleString("ru-RU");
+const RN={c:"Common",u:"Uncommon",r:"Rare",e:"Epic",l:"Legendary",m:"Mythic",d:"Divine"};
+
+function chips(){
+ $("stages").innerHTML=[["all","Все стадии"],...Object.entries(ST)].map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${fS===k}">${v}</button>`).join("");
+ $("brs").innerHTML=[["all","Все ветки"],...Object.entries(BR).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button class="chip" data-b="${k}" aria-pressed="${fB===k}">${v}</button>`).join("");
+}
+function progress(){
+ const d=T.filter(t=>S.done[t.id]).length,p=Math.round(d/T.length*100);
+ $("miniP").textContent=p+"%";$("miniBar").style.width=p+"%";$("tbRoad").textContent=T.length-d;
+ $("tot").textContent=p+"%";$("totn").textContent=`${d} из ${T.length} задач`;$("totbar").style.width=p+"%";
+ $("branches").innerHTML=Object.entries(BR).map(([k,[n,c]])=>{const a=T.filter(t=>t.b===k),x=a.filter(t=>S.done[t.id]).length,q=a.length?Math.round(x/a.length*100):0;
+  return `<button class="brow" data-b="${k}" title="Показать только эту ветку"><span>${n}</span><div class="bar"><i style="width:${q}%;background:${c}"></i></div><em>${x}/${a.length}</em></button>`}).join("");
+}
+function card(t){
+ const res=t.res?`<details class="res"${S.open["r"+t.id]?" open":""} data-r="${t.id}"><summary>Ресурсы для крафта (${t.res.length})</summary><ul>${t.res.map((r,i)=>`<li><label><input type="checkbox" data-res="${t.id}:${i}"${S.res[t.id+":"+i]?" checked":""}>${esc(r[0])}<b>${num(r[1])}</b></label></li>`).join("")}</ul></details>`:"";
+ const note=S.notes[t.id]||"";
+ return `<article class="tip${S.done[t.id]?" done":""}" id="c-${t.id}"><div class="top"><input type="checkbox" id="t-${t.id}" data-t="${t.id}"${S.done[t.id]?" checked":""}><label class="nm ${t.r}" for="t-${t.id}">${esc(t.n)}</label></div>
+ <div class="meta">${t.c?'<span class="tag my">своя</span>':""}${S.wk.includes(t.id)?'<span class="tag wk">цель недели</span>':""}${KEY.has(t.id)?'<span class="tag k">★ ключевое</span>':""}<span class="tag ${t.r}">${RN[t.r]}</span><span class="tag">${BR[t.b][0]}</span>${t.w?'<span class="tag w">⚠ проверить</span>':""}${apiTags(t.id)}${note?'<span class="tag n">заметка</span>':""}</div>
+ <dl><dt>Зачем</dt><dd>${esc(t.y)}</dd></dl>
+ <details class="more"${S.open["m"+t.id]?" open":""} data-m="${t.id}"><summary>Как получить, требования${t.res?", ресурсы":""} и заметка</summary><div>
+ <dl><dt>Как получить</dt><dd>${esc(t.h)}</dd><dt>Требования</dt><dd>${esc(t.q)}</dd></dl>${res}
+ <textarea data-note="${t.id}" placeholder="Твоя заметка: где лежит, сколько осталось…" aria-label="Заметка">${esc(note)}</textarea>
+ <div class="acts"><button data-wk="${t.id}" aria-pressed="${S.wk.includes(t.id)}">${S.wk.includes(t.id)?"Убрать из целей недели":"В цели недели"}</button>${t.c?`<button data-del="${t.id}">Удалить задачу</button>`:""}</div></div></details></article>`;
+}
+function next(){
+ const si={e:0,m:1,l:2,x:3},D=S.api;
+ const sc=t=>si[t.s]*100-(KEY.has(t.id)?30:0)-(D&&REQ[t.id]&&REQ[t.id](D)?20:0)+(D&&REQ[t.id]&&!REQ[t.id](D)?40:0)+(t.w?15:0)+T.indexOf(t)*0.01;
+ const L=T.filter(t=>!S.done[t.id]).sort((a,b)=>sc(a)-sc(b)).slice(0,4);
+ $("next").innerHTML=L.length?L.map(t=>`<div class="nxr"><input type="checkbox" data-t="${t.id}" aria-label="Выполнено: ${esc(t.n)}"><div><span class="nm ${t.r}">${esc(t.n)}</span> <span class="tag">${ST[t.s]}</span>${KEY.has(t.id)?' <span class="tag k">★</span>':""}<p>${esc(t.y)}</p></div><button data-go="${t.id}">К карточке</button></div>`).join(""):'<p class="sub" style="color:var(--u)">Все задачи выполнены. Ты прошёл Ironman-роадмап.</p>';
+}
+function road(){
+ const q=$("q").value.trim().toLowerCase(),hide=$("hide").checked;
+ let html="",any=0;
+ for(const [k,name] of Object.entries(ST)){
+  if(fS!=="all"&&fS!==k)continue;
+  const all=T.filter(t=>t.s===k),done=all.filter(t=>S.done[t.id]).length;
+  const match=t=>(fB==="all"||t.b===fB)&&(!q||(t.n+" "+t.y+" "+t.h+" "+t.q+" "+(t.res||[]).map(r=>r[0]).join(" ")+" "+(S.notes[t.id]||"")+" "+BR[t.b][0]).toLowerCase().includes(q));
+  const todo=all.filter(t=>!S.done[t.id]&&match(t)),fin=hide?[]:all.filter(t=>S.done[t.id]&&match(t));
+  if(!todo.length&&!fin.length)continue;any=1;
+  const open=q||fS!=="all"||S.open[k],dOpen=q||S.open["d"+k];
+  const todoHtml=todo.length?`<p class="sub">Осталось: <b>${todo.length}</b></p><div class="list">${todo.map(card).join("")}</div>`:`<p class="sub" style="color:var(--u)">Всё в этой стадии выполнено ✔</p>`;
+  const finHtml=fin.length?`<details class="donebox" data-dn="${k}"${dOpen?" open":""}><summary>Выполнено: ${fin.length}</summary><div class="list">${fin.map(card).join("")}</div></details>`:"";
+  html+=`<details class="stage${done===all.length?" full":""}" data-st="${k}"${open?" open":""}><summary><h2>${name}</h2><span>${done}/${all.length} · ${STD[k]}</span></summary>${todoHtml}${finHtml}</details>`;
+ }
+ S.ui.fS=fS;S.ui.fB=fB;S.ui.hide=$("hide").checked?1:0;save();
+ const vis=T.filter(t=>(fS==="all"||t.s===fS)&&(fB==="all"||t.b===fB)),vd=vis.filter(t=>S.done[t.id]).length;
+ $("fcount").textContent=`Показано: ${vis.length} задач · выполнено ${vd}`+(fB!=="all"?` · ветка «${BR[fB][0]}»`:"")+(q?` · поиск «${$("q").value.trim()}»`:"");
+ $("road").innerHTML=any?html:`<p class="empty">Ничего не найдено. Измени поиск или фильтры.</p>`;
+}
+let dEdit=false;
+const utcKey=d=>d.toISOString().slice(0,10);
+const onD=()=>DAILY.filter(d=>!S.off[d[0]]);
+const allDaily=()=>{const o=onD();return o.length>0&&o.every(d=>S.daily[d[0]])};
+function rollover(){
+ const k=utcKey(new Date());
+ if(!S.day){S.day=k;save();return}
+ if(S.day===k)return;
+ const gap=Math.round((Date.parse(k)-Date.parse(S.day))/864e5);
+ S.streak=allDaily()&&gap===1?S.streak+1:0;S.best=Math.max(S.best,S.streak);
+ S.daily={};S.last=Date.now();S.day=k;save();daily();if(S.nt.daily)notify("Ежедневки SkyBlock сброшены — пора на Commissions, Experimentation Table и контесты.");
+}
+function dclock(){
+ const n=new Date(),m=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1)),ms=m-n;
+ const h=Math.floor(ms/36e5),mi=Math.floor(ms%36e5/6e4);
+ const o=onD(),dn=o.filter(d=>S.daily[d[0]]).length,cur=S.streak+(allDaily()?1:0);
+ $("tbDaily").textContent=`${dn}/${o.length}`;
+ $("hdhead").innerHTML=`<span>Сделано: <b>${dn}/${o.length}</b></span><span>До сброса: <b>${h} ч ${String(mi).padStart(2,"0")} мин</b></span><span class="streak">Серия: <b>${cur}</b> дн.</span>`;
+ const left=o.filter(d=>!S.daily[d[0]]);
+ $("hdaily").innerHTML=left.length?left.map(([k,n])=>`<label><input type="checkbox" data-d="${k}">${n}</label>`).join(""):'<p class="sub" style="color:var(--u);margin:0">Все ежедневки на сегодня сделаны ✔</p>';
+ $("dhead").innerHTML=`<span>Сделано: <b>${dn}/${o.length}</b></span><span>До сброса: <b>${h} ч ${String(mi).padStart(2,"0")} мин</b> (00:00 UTC = ${m.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})} у тебя)</span><span class="streak">Серия: <b>${cur}</b> дн.${S.best?` · рекорд ${Math.max(S.best,cur)}`:""}</span>`;
+}
+function daily(){
+ $("daily").innerHTML=DAILY.filter(d=>dEdit||!S.off[d[0]]).map(([k,n,s])=>`<li><label class="${S.off[k]?"off":""}"><input type="checkbox" data-d="${k}"${S.daily[k]?" checked":""}${dEdit?" disabled":""}><span>${n}<small>${s}</small></span>${dEdit?`<button class="x" data-off="${k}">${S.off[k]?"Вернуть":"Не делаю"}</button>`:""}</label></li>`).join("");
+ $("bDEdit").textContent=dEdit?"Готово":"Настроить";
+ $("lastReset").textContent="Автосброс в 00:00 UTC, когда сбрасываются лимиты NPC. Серия растёт, если за день отмечены все включённые пункты."+(S.last?" Последний сброс: "+new Date(S.last).toLocaleString("ru-RU")+".":"");
+ dclock();
+}
+// ---------- Hypixel API ----------
+const SKX=[50,125,200,300,500,750,1000,1500,2000,3500,5000,7500,10000,15000,20000,30000,50000,75000,100000,200000,300000,400000,500000,600000,700000,800000,900000,1000000,1100000,1200000,1300000,1400000,1500000,1600000,1700000,1800000,1900000,2000000,2100000,2200000,2300000,2400000,2500000,2600000,2750000,2900000,3100000,3400000,3700000,4000000,4300000,4600000,4900000,5200000,5500000,5800000,6100000,6400000,6700000,7000000];
+const CTX=[50,75,110,160,230,330,470,670,950,1340,1890,2665,3760,5260,7380,10300,14400,20000,27600,38000,52500,71500,97000,132000,180000,243000,328000,445000,600000,800000,1065000,1410000,1900000,2500000,3300000,4300000,5600000,7200000,9200000,12000000,15000000,19000000,24000000,30000000,38000000,48000000,60000000,75000000,93000000,116250000];
+const HOTM=[0,3000,12000,37000,97000,197000,347000,557000,847000,1247000];
+const SLX={zombie:[5,15,200,1000,5000,20000,100000,400000,1000000],spider:[5,25,200,1000,5000,20000,100000,400000,1000000],wolf:[10,30,250,1500,5000,20000,100000,400000,1000000],enderman:[10,30,250,1500,5000,20000,100000,400000,1000000],blaze:[10,30,250,1500,5000,20000,100000,400000,1000000],vampire:[20,75,240,840,2400]};
+const lvlInc=(xp,inc)=>{let l=0,s=0;for(const x of inc){s+=x;if(xp>=s)l++;else break}return l};
+const lvlCum=(xp,cum)=>{let l=0;cum.forEach((c,i)=>{if(xp>=c)l=i+1});return l};
+const cc=(D,f)=>(D.cat[f]||0)>0;
+const AUTO={
+ golem:D=>(D.hx||0)>0, deepcav:D=>(D.hx||0)>0, lazy:D=>(D.hx||0)>0,
+ carp:D=>(D.sk.carpentry||0)>=3, hotm3:D=>D.hotm>=3, mithril:D=>D.hotm>=7, hotm10:D=>D.hotm>=10,
+ galatea:D=>D.hotf>0, f13:D=>cc(D,3), f45:D=>cc(D,5), f7:D=>cc(D,7)&&Object.values(D.mm).some(v=>v>0),
+ revs:D=>D.sl.zombie>=3&&D.sl.spider>=3, slay4:D=>D.sl.wolf>=4&&D.sl.enderman>=4, vamp:D=>D.sl.vampire>=3,
+ t5:D=>["zombie","spider","wolf","enderman"].every(k=>D.sl[k]>=9), bag:D=>D.coll.includes("REDSTONE_2")
+};
+const REQ={
+ jungle:D=>D.hotm>=3, cleaver:D=>D.coll.includes("GOLD_INGOT_2"), flame:D=>D.coll.includes("HARD_STONE_5"),
+ yog:D=>D.coll.includes("HARD_STONE_5"), hyper:D=>cc(D,3), f6:D=>cc(D,5), giant:D=>cc(D,3), divan:D=>D.hotm>=7
+};
+function apiTags(id){const D=S.api;let h="";
+ if(!AUTO[id]&&typeof ITEMT!=="undefined"&&ITEMT[id])h+=S.inv?`<span class="tag a">авто по предметам ${ITEMT[id](S.inv.c)?"✓":"✗"}</span>`:'<span class="tag a">авто по предметам</span>';
+ if(AUTO[id])h+=D?`<span class="tag a">авто ${AUTO[id](D)?"✓":"✗"}</span>`:'<span class="tag a">авто</span>';
+ if(REQ[id]&&D)h+=REQ[id](D)?'<span class="tag ok">требования ✓</span>':'<span class="tag no">требования ✗</span>';
+ return h}
+function derive(p,uuid){
+ const m=p.members&&p.members[uuid];if(!m)throw new Error("В профиле нет игрока с таким UUID.");
+ const ex=(m.player_data&&m.player_data.experience)||{},sk={};
+ for(const k in ex)if(k.startsWith("SKILL_"))sk[k.slice(6).toLowerCase()]=lvlInc(ex[k],SKX);
+ const st=m.skill_tree&&m.skill_tree.experience||{};
+ const hx=st.mining??(m.mining_core&&m.mining_core.experience)??0;
+ const cat=m.dungeons&&m.dungeons.dungeon_types||{};
+ const sb=m.slayer&&m.slayer.slayer_bosses||{},sl={};
+ for(const k in SLX)sl[k]=lvlCum((sb[k]&&sb[k].xp)||0,SLX[k]);
+ return {name:p.cute_name||"?",mode:p.game_mode||"normal",sk,coll:(m.player_data&&m.player_data.unlocked_coll_tiers)||[],
+  hotm:lvlCum(hx,HOTM),hotf:st.foraging||0,cl:lvlInc((cat.catacombs&&cat.catacombs.experience)||0,CTX),
+  cat:(cat.catacombs&&cat.catacombs.tier_completions)||{},mm:(cat.master_catacombs&&cat.master_catacombs.tier_completions)||{},
+  hx,sl,mp:(m.accessory_bag_storage&&m.accessory_bag_storage.highest_magical_power)||0,sbl:Math.floor(((m.leveling&&m.leveling.experience)||0)/100),t:Date.now()}
+}
+let PROF=[],UUID="";
+const smsg=(t,c)=>{const e=$("smsg");e.textContent=t;e.className="smsg "+(c||"")};
+function applyProfile(p){
+ try{const D=derive(p,UUID);S.api=D;let n=0;
+  for(const id in AUTO)if(AUTO[id](D)&&!S.done[id]){S.done[id]=1;n++}
+  coopRender(p);save();all();smsg(`Профиль ${D.name}${D.mode==="ironman"?" ♲":""} загружен. Новых авто-отметок: ${n}. Читаю сумку аксессуаров…`,"ok");
+  (async()=>{const m=p.members[UUID];let msg=`Профиль ${D.name}${D.mode==="ironman"?" ♲":""} загружен. По статам отмечено задач: ${n}.`,bad=false;
+   try{await loadItems(false).catch(()=>{});const r=await accFromApi(m);msg+=" "+(r.err?r.err:`Аксессуары: ${r.total} в сумке, ${r.matched} узнано${r.extra?`, ${r.extra} добавлено отдельно`:""}.`);if(r.err)bad=true}catch(e){msg+=" Сумку аксессуаров прочитать не удалось: "+e.message;bad=true}
+   try{const v=await invScan(p,m);msg+=v.blobs?` Предметы и мешки: ${v.items} видов, по предметам отмечено задач: ${v.marked}.`:" Инвентарь не пришёл — включи Inventory API в игре.";if(!v.blobs)bad=true}catch(e){msg+=" Инвентарь прочитать не удалось.";bad=true}
+   mayorRefresh(false);save();all();smsg(msg,bad?"err":"ok")})()}
+ catch(e){smsg(e.message,"err")}
+}
+function setProfiles(json){
+ if(!json||!json.success)throw new Error(json&&json.cause?"API: "+json.cause:"Ответ API без success: true.");
+ PROF=(json.profiles||[]).filter(p=>p.members&&p.members[UUID]);
+ if(!PROF.length)throw new Error("Профили SkyBlock не найдены (или API в игре выключен).");
+ PROF.sort((a,b)=>(b.game_mode==="ironman")-(a.game_mode==="ironman")||(b.selected?1:0)-(a.selected?1:0));
+ $("pick").innerHTML=PROF.map((p,i)=>`<option value="${i}">${esc(p.cute_name||"?")}${p.game_mode==="ironman"?" ♲ Ironman":p.game_mode?" ("+esc(p.game_mode)+")":""}${p.selected?" · активный":""}</option>`).join("");
+ $("pick").hidden=PROF.length<2;applyProfile(PROF[0]);
+}
+const clean=u=>u.replace(/-/g,"").toLowerCase();
+let lastSync=0;
+async function sync(){
+ const nick=$("nick").value.trim(),key=$("key").value.trim();
+ if(!nick||!key){smsg("Нужны ник (или UUID) и API-ключ.","err");return}
+ if(Date.now()-lastSync<60000){smsg("Подожди минуту между запросами — так просит политика Hypixel API.","err");return}
+ try{localStorage.setItem(K+"-nick",nick);$("remKey").checked?localStorage.setItem(K+"-key",key):localStorage.removeItem(K+"-key")}catch(e){}
+ $("bSync").disabled=true;smsg("Загружаю…");
+ try{
+  if(/^[0-9a-f]{32}$/i.test(clean(nick)))UUID=clean(nick);
+  else{const r=await fetch("https://playerdb.co/api/player/minecraft/"+encodeURIComponent(nick));const j=await r.json();
+   UUID=j&&j.data&&j.data.player&&j.data.player.raw_id;if(!UUID)throw new Error("Игрок с таким ником не найден.")}
+  const r=await fetch("https://api.hypixel.net/v2/skyblock/profiles?uuid="+UUID,{headers:{"API-Key":key}});
+  lastSync=Date.now();
+  if(r.status===403)throw new Error("Ключ не принят (403). Проверь или пересоздай его на developer.hypixel.net.");
+  if(r.status===429)throw new Error("Превышен лимит запросов (429). Попробуй позже.");
+  setProfiles(await r.json());
+ }catch(e){smsg(e instanceof TypeError?"Браузер заблокировал запрос. На странице-артефакте внешние запросы запрещены — открой скачанный HTML-файл или вставь JSON вручную.":e.message,"err")}
+ finally{$("bSync").disabled=false}
+}
+function stats(){const D=S.api,el=$("stats");if(!D){el.innerHTML="";return}
+ const tiles=[["Профиль",esc(D.name)+(D.mode==="ironman"?" ♲":"")],["SkyBlock lvl",D.sbl],["Magical Power",num(D.mp)],["HotM",D.hotm],["Catacombs",D.cl],
+  ...["farming","mining","combat","foraging","fishing","enchanting","alchemy","carpentry","taming","hunting"].filter(k=>k in D.sk).map(k=>[k[0].toUpperCase()+k.slice(1),D.sk[k]]),
+  ["Slayers Z/S/W/E",`${D.sl.zombie}/${D.sl.spider}/${D.sl.wolf}/${D.sl.enderman}`],["Обновлено",new Date(D.t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})]];
+ el.innerHTML=tiles.map(([a,b])=>`<div class="st"><small>${a}</small><b>${b}</b></div>`).join("");
+}
+function curStage(){for(const k of Object.keys(ST)){const a=T.filter(t=>t.s===k);if(a.filter(t=>S.done[t.id]).length/a.length<0.7)return k}return "x"}
+const pow=n=>`<span class="pow" title="Сила: ${n}/3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
+function money(){
+ sellRender();saveRender();
+ const cs=curStage(),ord=["e","m","l","x"],ci=ord.indexOf(cs),q=$("mq").value.trim().toLowerCase();
+ const fit=m=>{const i=ord.indexOf(m.s);return i===ci||i===ci-1};
+ $("mstage").innerHTML=`Твоя стадия по прогрессу: <b style="color:var(--gold)">${ST[cs]}</b>. Золотая рамка — способы, которые подходят сейчас.`;
+ $("mst").innerHTML=[["now","Подходит сейчас"],["all","Все стадии"],...Object.entries(ST)].map(([k,v])=>`<button class="chip" data-ms="${k}" aria-pressed="${S.ui.ms===k}">${v}</button>`).join("");
+ $("mty").innerHTML=[["all","Любой тип"],...Object.entries(MT)].map(([k,v])=>`<button class="chip" data-mt="${k}" aria-pressed="${S.ui.mt===k}">${v}</button>`).join("");
+ const L=M.filter(m=>(S.ui.ms==="all"||(S.ui.ms==="now"?fit(m):m.s===S.ui.ms))&&(S.ui.mt==="all"||m.t===S.ui.mt)&&(!q||(m.n+" "+m.get+" "+m.st.join(" ")+" "+m.req+" "+m.why+" "+m.tip+" "+m.gear).toLowerCase().includes(q)))
+  .sort((a,b)=>(fit(b)-fit(a))||(mayorBoost(b.id)-mayorBoost(a.id))||(b.p-a.p));
+ $("mlist").innerHTML=L.length?L.map(m=>`<article class="mc${fit(m)?" now":""}"><h3>${esc(m.n)}</h3>
+ <div class="meta"><span class="tag">${ST[m.s]}</span><span class="tag">${MT[m.t]}</span><span class="tag">Сила ${pow(m.p)}</span>${mayorBoost(m.id)?'<span class="tag k">бонус мэра</span>':""}${myRate(m.id)}</div>
+ <dl><dt>Что получаешь</dt><dd>${esc(m.get)}</dd><dt>Нужно</dt><dd>${esc(m.req)}</dd><dt>Совет</dt><dd>${esc(m.tip)}</dd></dl>
+ <details class="more"><summary>Как делать по шагам</summary><div><ol style="margin:0;padding-left:20px;font-size:15px">${m.st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><dl><dt>Снаряжение</dt><dd>${esc(m.gear)}</dd><dt>Почему стоит</dt><dd>${esc(m.why)}</dd></dl></div></details>
+ <button class="pin" data-pin="${m.id}" aria-pressed="${!!S.pin[m.id]}">${S.pin[m.id]?"★ В плане":"☆ В мой план"}</button></article>`).join(""):'<p class="empty">Ничего не найдено — попробуй «Все стадии» или другой запрос.</p>';
+ const nq=r=>!q||r.join(" ").toLowerCase().includes(q);
+ $("npc").tBodies[0].innerHTML=NPCP.filter(nq).map(([a,b,c])=>`<tr><td data-l="Предмет">${a}</td><td data-l="Откуда">${b}</td><td data-l="Цена NPC" class="n">${num(c)}</td></tr>`).join("")||'<tr><td colspan="3">Нет совпадений</td></tr>';
+ $("rs").tBodies[0].innerHTML=RS.filter(nq).map(([a,b,c])=>`<tr><td data-l="Ресурс">${a}</td><td data-l="Источник">${b}</td><td data-l="Ещё">${c}</td></tr>`).join("")||'<tr><td colspan="3">Нет совпадений</td></tr>';
+ const P=M.filter(m=>S.pin[m.id]);$("pinSec").hidden=!P.length||S.ui.v!=="home";
+ $("pins").innerHTML=P.map(m=>`<div class="nxr" style="border-left-color:var(--gold)"><span class="pow">${pow(m.p)}</span><div><span class="nm l">${esc(m.n)}</span> <span class="tag">${MT[m.t]}</span><p>${esc(m.get)}</p></div><button data-pin="${m.id}">Убрать</button></div>`).join("");
+}
+function all(){syncCustom();chips();progress();daily();stats();road();next();money();extras()}
+try{$("nick").value=localStorage.getItem(K+"-nick")||"";const k=localStorage.getItem(K+"-key");if(k){$("key").value=k;$("remKey").checked=true}}catch(e){}
+$("bSync").onclick=sync;
+$("pick").onchange=()=>applyProfile(PROF[+$("pick").value]);
+$("bMan").onclick=()=>{try{UUID=clean($("mUuid").value.trim());if(!/^[0-9a-f]{32}$/.test(UUID))throw new Error("Укажи UUID: 32 шестнадцатеричных символа.");setProfiles(JSON.parse($("mJson").value))}catch(e){smsg(e instanceof SyntaxError?"Это не JSON.":e.message,"err")}};
+
+document.addEventListener("change",e=>{const el=e.target;
+ if(el.dataset.t)setDone(el.dataset.t,el.checked);
+ else if(el.dataset.res){S.res[el.dataset.res]=el.checked||undefined;save()}
+ else if(el.dataset.d){S.daily[el.dataset.d]=el.checked||undefined;save();daily();checkAch()}
+ else if(el.id==="hide")road();
+});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.st&&!$("q").value&&fS==="all"){S.open[d.dataset.st]=d.open?1:0;save()}if(d.dataset&&d.dataset.dn&&!$("q").value){S.open["d"+d.dataset.dn]=d.open?1:0;save()}if(d.dataset&&d.dataset.m){S.open["m"+d.dataset.m]=d.open?1:0;save()}if(d.dataset&&d.dataset.r){S.open["r"+d.dataset.r]=d.open?1:0;save()}},true);
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.s){fS=b.dataset.s;chips();road()}
+ if(b.dataset.v){go(b.dataset.v);return}
+ if(b.dataset.ms){S.ui.ms=b.dataset.ms;save();money();return}
+ if(b.dataset.wk){const i=S.wk.indexOf(b.dataset.wk);i>=0?S.wk.splice(i,1):S.wk.push(b.dataset.wk);save();road();extras();return}
+ if(b.dataset.del){const id=b.dataset.del;S.ct=S.ct.filter(t=>t.id!==id);delete S.done[id];S.wk=S.wk.filter(x=>x!==id);save();all();return}
+ if(b.dataset.af){S.ui.af=b.dataset.af;save();accRender();return}
+ if(b.dataset.anext){const a=accAll().find(x=>x.id===b.dataset.anext);if(a){S.acc[a.id]=Object.assign({},S.acc[a.id],{o:1});save();accRender();extras();toastMsg("Отмечено: "+a.n)}return}
+ if(b.dataset.adel){S.accC=S.accC.filter(x=>x.id!==b.dataset.adel);delete S.acc[b.dataset.adel];save();accRender();return}
+ if(b.dataset.cg){S.ui.cg=b.dataset.cg;save();calcRender();return}
+ if(b.dataset.cgdel){S.cgC=S.cgC.filter(g=>g.id!==b.dataset.cgdel);S.ui.cg="yog";save();calcRender();return}
+ if(b.dataset.lgdel){S.log=S.log.filter(x=>x.id!==b.dataset.lgdel);save();logRender();money();return}
+ if(b.dataset.hm){S.ui.hm=b.dataset.hm;save();histRender();return}
+ if(b.dataset.nt){S.nt[b.dataset.nt]=S.nt[b.dataset.nt]?0:1;save();notifRender();return}
+ if(b.id==="wkNew"){S.wk=S.wk.filter(id=>!S.done[id]);save();extras();road();return}
+ if(b.dataset.mt){S.ui.mt=b.dataset.mt;save();money();return}
+ if(b.dataset.pin){S.pin[b.dataset.pin]=S.pin[b.dataset.pin]?undefined:1;save();money();return}
+ if(b.dataset.b){if(b.classList.contains("brow"))go("road");fB=fB===b.dataset.b&&b.classList.contains("brow")?"all":b.dataset.b;chips();road();}
+ if(b.dataset.go){go("road");fS="all";fB="all";$("q").value="";S.open[T.find(t=>t.id===b.dataset.go).s]=1;chips();road();const c=$("c-"+b.dataset.go);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.style.outline="3px solid var(--gold)";setTimeout(()=>c.style.outline="",1800)}}
+ if(b.dataset.off){S.off[b.dataset.off]=S.off[b.dataset.off]?undefined:1;save();daily()}
+});
+let hist=[],tt=0,nt=0;
+const VIEWS=["home","road","money","acc","more"],SUBS=["daily","calc","log","cal","hist","ach","sync"];
+const SUBN={daily:"Ежедневки",calc:"Калькулятор",log:"Журнал фарма",cal:"Календарь",hist:"История",ach:"Достижения",sync:"Профиль и данные"};
+function go(v,keep){
+ let sub=null;if(SUBS.includes(v)){sub=v;v="more"}
+ if(!VIEWS.includes(v))v="home";
+ if(v==="more"){sub=sub||S.ui.sub||"daily";S.ui.sub=sub}
+ S.ui.v=v;save();
+ document.querySelectorAll("[data-view]").forEach(e=>e.hidden=e.dataset.view!==v||(e.dataset.sub&&e.dataset.sub!==sub));
+ document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-current",t.dataset.v===v?"page":"false"));
+ $("subnav").innerHTML=SUBS.map(k=>`<button class="chip" data-v="${k}" aria-pressed="${k===sub}">${SUBN[k]}</button>`).join("");
+ const h=sub||v;if(location.hash!=="#"+h)history.replaceState(null,"","#"+h);
+ if(!keep)window.scrollTo(0,0);
+ if(typeof money==="function"){money();extras()}
+}
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+const tbh=()=>document.documentElement.style.setProperty("--tbh",$("topbar").offsetHeight+"px");
+new ResizeObserver(tbh).observe($("topbar"));
+function ui(){
+ $("road").classList.toggle("compact",!!S.ui.cmp);$("bCmp").setAttribute("aria-pressed",!!S.ui.cmp);
+ $("fx").hidden=!S.ui.fx;$("bFx").setAttribute("aria-pressed",!!S.ui.fx);$("hide").checked=!!S.ui.hide;
+}
+$("bCmp").onclick=()=>{S.ui.cmp=S.ui.cmp?0:1;save();ui()};
+$("bFx").onclick=()=>{S.ui.fx=S.ui.fx?0:1;save();ui()};
+function setDone(id,v){
+ hist.push([id,S.done[id]]);if(hist.length>50)hist.shift();
+ S.done[id]=v||undefined;save();progress();road();next();money();extras();
+ const t=T.find(x=>x.id===id);$("tmsg").textContent=(v?"Выполнено: ":"Снято: ")+t.n;$("tUndo").hidden=false;$("toast").classList.add("on");
+ clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),6000);
+}
+function undo(){const h=hist.pop();if(!h)return;S.done[h[0]]=h[1];save();progress();road();next();money();extras();$("tmsg").textContent="Отменено";$("tUndo").hidden=true;clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2500)}
+$("tUndo").onclick=undo;
+document.addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.note)return;
+ const id=el.dataset.note,v=el.value.trim();S.notes[id]=v||undefined;clearTimeout(nt);nt=setTimeout(save,400)});
+$("bDEdit").onclick=()=>{dEdit=!dEdit;daily()};
+$("q").addEventListener("input",road);
+$("mq").addEventListener("input",money);
+let pend=null;
+function ask(t,x,fn){$("ct").textContent=t;$("cx").textContent=x;pend=fn;$("confirm").classList.add("on");$("cNo").focus()}
+$("cNo").onclick=()=>{$("confirm").classList.remove("on");pend=null};
+$("cYes").onclick=()=>{$("confirm").classList.remove("on");if(pend)pend();pend=null};
+$("bDaily").onclick=()=>{S.daily={};S.last=Date.now();save();daily()};
+$("bWipe").onclick=()=>ask("Сбросить весь прогресс?","Все отметки задач, ресурсов и ежедневок будут удалены. Сначала сделай экспорт, если хочешь сохранить копию.",()=>{S=DEF();hist=[];save();all()});
+$("bExp").onclick=()=>{$("ta").value=JSON.stringify({v:1,date:new Date().toLocaleString("ru-RU"),state:S},null,1);$("msg").textContent="";$("modal").classList.add("on");$("ta").focus()};
+$("bClose").onclick=()=>$("modal").classList.remove("on");
+$("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("ta").value);$("msg").textContent="Скопировано."}catch(e){$("ta").select();$("msg").textContent="Выделено — скопируй вручную (Ctrl+C / долгий тап)."}};
+$("bImp").onclick=()=>{try{const v=JSON.parse($("ta").value),st=v.state||v;if(typeof st!=="object"||!st.done)throw 0;
+ S=Object.assign(DEF(),st);S.ui=Object.assign(DEF().ui,S.ui||{});hist=[];save();all();$("msg").style.color="var(--u)";$("msg").textContent="Импортировано: "+T.filter(t=>S.done[t.id]).length+" выполненных задач."}
+ catch(e){$("msg").style.color="#ff6b6b";$("msg").textContent="Не похоже на сохранение этого гайда. Проверь JSON."}};
+document.addEventListener("keydown",e=>{const tg=e.target.tagName,typing=tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT";
+ if(e.key==="/"&&!typing){e.preventDefault();go("road",1);$("q").focus()}
+ if(!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key))go(VIEWS[+e.key-1]);
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!typing){e.preventDefault();undo()}
+ if(e.key==="Escape"){$("modal").classList.remove("on");$("confirm").classList.remove("on");$("ntm").classList.remove("on")}});
+// ================= v7: custom tasks, week, accessories, calc, log, calendar, history, achievements, notify, cloud, app =================
+function syncCustom(){for(let i=T.length-1;i>=0;i--)if(T[i].c)T.splice(i,1);(S.ct||[]).forEach(t=>T.push(Object.assign({},t,{c:1})))}
+function toastMsg(m){$("tmsg").textContent=m;$("tUndo").hidden=true;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),3500)}
+const fmtDur=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d} д ${h} ч`:h?`${h} ч ${m} мин`:`${m} мин`};
+const dkey=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const short=n=>n>=1e9?(n/1e9).toFixed(2).replace(/\.?0+$/,"")+"B":n>=1e6?(n/1e6).toFixed(2).replace(/\.?0+$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"k":String(Math.round(n));
+
+// ---------- custom task modal ----------
+$("bNewT").onclick=()=>{$("ntS").innerHTML=Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");$("ntB").innerHTML=Object.entries(BR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");$("ntS").value=fS!=="all"?fS:curStage();if(fB!=="all")$("ntB").value=fB;$("ntMsg").textContent="";$("ntm").classList.add("on");$("ntN").focus()};
+$("ntNo").onclick=()=>$("ntm").classList.remove("on");
+$("ntOk").onclick=()=>{const n=$("ntN").value.trim();if(!n){$("ntMsg").textContent="Впиши название.";return}
+ S.ct.push({id:"c"+Date.now().toString(36),s:$("ntS").value,b:$("ntB").value,r:"c",n,y:$("ntY").value.trim()||"Своя цель.",h:$("ntH").value.trim()||"—",q:"—"});
+ ["ntN","ntY","ntH"].forEach(i=>$(i).value="");$("ntm").classList.remove("on");save();all();toastMsg("Задача добавлена: "+n)};
+
+// ---------- week goals + home events ----------
+function isoWeek(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return Math.ceil(((d-y)/864e5+1)/7)}
+function wkRender(){
+ S.wk=S.wk.filter(id=>T.some(t=>t.id===id));
+ const L=S.wk.map(id=>T.find(t=>t.id===id)),dn=L.filter(t=>S.done[t.id]).length;
+ $("wkLbl").textContent="· неделя "+isoWeek(new Date());
+ $("wk").innerHTML=L.length?`<div class="dhead" style="margin:0"><span>Выполнено: <b>${dn}/${L.length}</b></span></div><div class="wkbar"><i style="width:${Math.round(dn/L.length*100)}%"></i></div>
+ <div class="nx">${L.map(t=>`<div class="nxr" style="border-left-color:var(--d)"><input type="checkbox" data-t="${t.id}"${S.done[t.id]?" checked":""} aria-label="${esc(t.n)}"><div><span class="nm ${t.r}"${S.done[t.id]?' style="text-decoration:line-through"':""}>${esc(t.n)}</span> <span class="tag">${ST[t.s]}</span></div><button data-wk="${t.id}">Убрать</button></div>`).join("")}</div>
+ ${dn?'<button id="wkNew" style="margin-top:10px">Новая неделя: убрать выполненные</button>':""}`
+ :'<p class="note" style="margin:0">Выбери 3–5 задач на неделю: открой карточку задачи → «В цели недели».</p>';
+}
+
+// ---------- SkyBlock calendar ----------
+const EP=1560275700000,DM=12e5,MD=31,YD=372;
+const MON=["Early Spring","Spring","Late Spring","Early Summer","Summer","Late Summer","Early Autumn","Autumn","Late Autumn","Early Winter","Winter","Late Winter"];
+const sbTs=(y,m,d)=>EP+((y-1)*YD+m*MD+(d-1))*DM;
+function sbNow(t){const di=Math.floor((t-EP)/DM),dy=di%YD;return{y:Math.floor(di/YD)+1,m:Math.floor(dy/MD),d:dy%MD+1}}
+const EVS=[
+ {k:"jacob",n:"Jacob's Farming Contest",s:"каждый час, 20 минут",hourly:15,len:20},
+ {k:"hoppity",n:"Hoppity's Hunt",s:"вся весна: яйца Hoppity",m:0,d:1,len:93},
+ {k:"mayor",n:"Новый мэр",s:"Late Spring 27 ≈",m:2,d:27,len:1},
+ {k:"zoo1",n:"Traveling Zoo",s:"Early Summer 1–3 ≈",m:3,d:1,len:3},
+ {k:"spooky",n:"Spooky Festival",s:"Autumn 29–31: Candy и Bat-таланты",m:7,d:29,len:3},
+ {k:"zoo2",n:"Traveling Zoo",s:"Early Winter 1–3 ≈",m:9,d:1,len:3},
+ {k:"jerry",n:"Season of Jerry",s:"Late Winter 24–26 ≈",m:11,d:24,len:3},
+ {k:"newyear",n:"New Year Celebration",s:"Late Winter 29–31 ≈",m:11,d:29,len:3},
+ {k:"shen",n:"Конец года: итоги Shen's Auction",s:"смена игрового года",m:0,d:1,len:0,yearStart:1},
+ {k:"star",n:"Cult of the Fallen Star",s:"7, 14, 21, 28 числа ≈",monthly:[7,14,21,28],len:1}
+];
+function evNext(e,now){
+ if(e.hourly!=null){const h=new Date(now);h.setMinutes(e.hourly,0,0);let st=h.getTime();if(now>=st+e.len*6e4)st+=36e5;else if(now<st-36e5+e.len*6e4)st-=36e5;return{st,en:st+e.len*6e4}}
+ const c=sbNow(now);
+ if(e.monthly){for(let k=0;k<14;k++){const mi=c.m+k,y=c.y+Math.floor(mi/12),m=mi%12;for(const d of e.monthly){const st=sbTs(y,m,d),en=st+e.len*DM;if(en>now)return{st,en}}}}
+ for(let y=c.y-1;y<=c.y+1;y++){const st=e.yearStart?sbTs(y+1,0,1):sbTs(y,e.m,e.d),en=st+e.len*DM;if(e.yearStart?st>now:en>now)return{st,en}}
+ return null;
+}
+function evList(){const now=Date.now();return EVS.map(e=>Object.assign({e},evNext(e,now))).filter(x=>x.st!=null).sort((a,b)=>(a.st<=now?a.en:a.st)-(b.st<=now?b.en:b.st))}
+function evRow(x){const now=Date.now(),live=x.st<=now&&now<x.en;
+ return `<div class="ev${live?" live":""}"><b>${x.e.n}</b><span class="when">${live?"идёт · ещё "+fmtDur(x.en-now):"через "+fmtDur(x.st-now)}</span><small>${x.e.s} · ${new Date(live?x.en:x.st).toLocaleString("ru-RU",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}${live?" (конец)":""}</small></div>`}
+function calRender(){const c=sbNow(Date.now());$("sbNow").textContent=`Сейчас в SkyBlock: ${MON[c.m]} ${c.d}, год ${c.y}.`;$("cal").innerHTML=evList().map(evRow).join("");$("hev").innerHTML=evList().slice(0,3).map(evRow).join("")}
+
+// ---------- notifications ----------
+var dk=null;
+function notify(text){try{if(dk&&dk.notification){dk.notification.show({body:text}).catch(()=>{});return}if("Notification" in window&&Notification.permission==="granted")new Notification("Ironman Roadmap",{body:text})}catch(e){}}
+function notifRender(){const O=[["daily","Сброс ежедневок"],["jacob","Jacob's Contest за 5 минут"],["spooky","Spooky Festival за час"]];
+ $("ntOpts").innerHTML=O.map(([k,n])=>`<label><input type="checkbox" data-ntc="${k}"${S.nt[k]?" checked":""}>${n}</label>`).join("");
+ let st="";try{st=dk&&dk.notification?"через приложение":("Notification" in window?{granted:"включены",denied:"запрещены в браузере",default:"не включены"}[Notification.permission]:"браузер не поддерживает")}catch(e){st="недоступны здесь"}
+ $("bNotif").textContent="Уведомления: "+st;}
+$("bNotif").onclick=async()=>{try{if(dk&&dk.permissions){await dk.permissions.request(["notifications"])}else if("Notification" in window)await Notification.requestPermission()}catch(e){}notifRender();notify("Уведомления работают ✔")};
+function tick(){const now=Date.now();calRender();
+ for(const x of evList()){const lead=x.e.k==="jacob"?5*6e4:x.e.k==="spooky"?36e5:0;if(!lead||!S.nt[x.e.k])continue;
+  const key=x.e.k+x.st;if(x.st-now<=lead&&x.st>now&&!S.nk[key]){S.nk[key]=1;notify(`${x.e.n} начнётся через ${fmtDur(x.st-now)}`);
+   const ks=Object.keys(S.nk);if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>delete S.nk[k]);save()}}}
+
+// ---------- accessories ----------
+const RMP={c:3,u:5,r:8,e:12,l:16,m:22};const RO=["c","u","r","e","l","m"];
+const AF=[
+["speed","Коллекция Sugar Cane",1,[["spd1","Speed Talisman","c"],["spd2","Speed Ring","u"],["spd3","Speed Artifact","r"]]],
+["feather","Коллекция Feather",1,[["fth1","Feather Talisman","c"],["fth2","Feather Ring","u"],["fth3","Feather Artifact","r"]]],
+["potion","Коллекция Nether Wart",1,[["pot1","Potion Affinity Talisman","c"],["pot2","Ring of Potion Affinity","u"],["pot3","Potion Affinity Artifact","r"]]],
+["farming","Коллекции Farming",1,[["farm1","Farming Talisman","c",1]]],
+["wood","Коллекция Oak",1,[["wood1","Wood Affinity Talisman","u",1]]],
+["fire","Коллекция Blaze Rod",1,[["fire1","Fire Talisman","c",1]]],
+["heal","Коллекция Lily Pad",1,[["heal1","Healing Talisman","c",1],["heal2","Healing Ring","u",1]]],
+["love","Квест Romero и Juliette (Hub)",1,[["love1","Ring of Love","r",1]]],
+["wolfpaw","Дроп с волков",1,[["wp1","Wolf Paw","u",1]]],
+["sea","Рыбалка и её коллекции",2,[["sea1","Sea Creature Talisman","c",1],["sea2","Sea Creature Ring","u",1],["sea3","Sea Creature Artifact","r",1]]],
+["cat","Коллекции / мобы",2,[["cat1","Cat Talisman","u",1],["cat2","Lynx Talisman","r",1],["cat3","Cheetah Talisman","e",1]]],
+["intim","Боёвка",2,[["int1","Intimidation Talisman","c",1],["int2","Intimidation Ring","u",1],["int3","Intimidation Artifact","r",1]]],
+["campfire","Квест костра (сдача древесины)",2,[["cf1","Campfire Initiate Badge","c",1],["cf2","Campfire Adept Badge","u",1],["cf3","Campfire Cultist Badge","r",1],["cf4","Campfire Scion Badge","e",1],["cf5","Campfire God Badge","l",1]]],
+["zombie","Revenant Slayer",2,[["zom1","Zombie Talisman","c",1],["zom2","Zombie Ring","r",1],["zom3","Zombie Artifact","l",1]]],
+["spider","Tarantula Slayer",2,[["spi1","Spider Talisman","u",1],["spi2","Spider Ring","r",1],["spi3","Spider Artifact","e",1]]],
+["redclaw","Sven Slayer",2,[["rc1","Red Claw Talisman","u",1],["rc2","Red Claw Ring","r",1],["rc3","Red Claw Artifact","e",1]]],
+["titanium","Dwarven Mines (Titanium)",2,[["ti1","Titanium Talisman","u",1],["ti2","Titanium Ring","r",1],["ti3","Titanium Artifact","e",1],["ti4","Titanium Relic","l",1]]],
+["candy","Spooky Festival",2,[["cd1","Candy Talisman","u"],["cd2","Candy Ring","r"],["cd3","Candy Artifact","e"],["cd4","Candy Relic","l"]]],
+["bat","Spooky Festival",2,[["bat1","Bat Talisman","r"],["bat2","Bat Ring","e"],["bat3","Bat Artifact","l"]]],
+["haste","Коллекция Cobblestone (IV и VIII)",1,[["hs1","Haste Talisman","c",1],["hs3","Haste Artifact","r",1]]],
+["autostep","Коллекция Copper Ingot IV",1,[["as1","Autostep Talisman","c",1]]],
+["emerald","Коллекция Emerald V",1,[["em1","Emerald Talisman","c",1],["em2","Emerald Ring","u",1]]],
+["xp","Коллекция Lapis Lazuli V",1,[["xp1","Experience Ring","u",1],["xp2","Experience Artifact","r",1]]],
+["hotspot","Рыбалка: Hotspot",2,[["ht1","Hotspot Talisman","c",1],["ht2","Hotspot Ring","u",1],["ht3","Hotspot Artifact","r",1]]],
+["pd","Крафт: Personal Deletor",2,[["pd1","Personal Deletor 4000","u"],["pd2","Personal Deletor 5000","r"],["pd3","Personal Deletor 6000","e"],["pd4","Personal Deletor 7000","l"]]],
+["scarf","Данжи: Scarf (F2)",2,[["sc1","Scarf's Studies","r"],["sc2","Scarf's Thesis","e"],["sc3","Scarf's Grimoire","l"]]],
+["treasure","Данжи",3,[["tr1","Treasure Talisman","r"],["tr2","Treasure Ring","e"],["tr3","Treasure Artifact","l"]]],
+["pulse","Рыбалка (Thunder)",3,[["pu1","Pulse Ring","u",1]]]
+];
+function accAll(){const L=[];
+ if(OFF){const af={};AF.forEach(([f,src,eff,items])=>items.forEach(([id,n])=>af[n]={f,src,eff}));
+  OFF.L.forEach(x=>{const m=af[x.n];L.push({id:x.id,n:x.n,r:TMAP[x.t]||"c",u:false,f:m?m.f:famOf(x.n),grp:m?m.f:"other",src:m?m.src:"Остальные — официальный список Hypixel",eff:m?m.eff:2,tier:0})})}
+ else AF.forEach(([f,src,eff,items])=>items.forEach(([id,n,r,u],i)=>L.push({id,n,r,u:!!u,f,src,eff,tier:i})));
+ (S.accC||[]).forEach(a=>L.push({id:a.id,n:a.n,r:a.r,u:false,f:a.id,src:a.src||"своё",eff:2,tier:0,c:1}));(S.apiAcc||[]).forEach(a=>L.push({id:a.id,n:a.n,r:a.r,u:false,f:a.id,grp:"api",src:"Из сумки по API (нет в списке)",eff:2,tier:0,api:1}));return L}
+const accR=a=>{let r=S.ar[a.id]||a.r;const st=S.acc[a.id];if(st&&st.rc){const i=RO.indexOf(r);r=RO[Math.min(i+1,RO.length-1)]}return r};
+const accMP=a=>RMP[accR(a)]||0;
+function famBest(L){const m={};L.forEach(a=>{if(S.acc[a.id]&&S.acc[a.id].o){const v=accMP(a);if(!m[a.f]||v>m[a.f])m[a.f]=v}});return m}
+function accRender(){
+ $("offSt").innerHTML=OFF?`Список: <b>официальный, ${OFF.L.length} аксессуаров</b> (обновлён ${new Date(OFF.t).toLocaleDateString("ru-RU")}). <button id="offLoad" style="min-height:36px;font-size:13px">Обновить</button>`:`Список: базовый, из ${AF.reduce((s,f)=>s+f[3].length,0)} предметов. <button id="offLoad" style="min-height:36px;font-size:13px">Загрузить полный официальный</button>`;
+ $("offLoad").onclick=async()=>{$("offLoad").disabled=true;try{await loadItems(true);accRender();toastMsg("Официальный список загружен: "+OFF.L.length)}catch(e){toastMsg(e instanceof TypeError?"Запрос заблокирован: работает только в скачанном файле":"Ошибка: "+e.message);$("offLoad").disabled=false}};
+ const L=accAll(),fb=famBest(L),mp=Object.values(fb).reduce((a,b)=>a+b,0),own=L.filter(a=>S.acc[a.id]&&S.acc[a.id].o).length;
+ $("accMP").textContent=mp;$("tbAcc").textContent=mp;
+ const fams=new Set(L.map(a=>a.f)).size;
+ $("accInfo").innerHTML=`Отмечено: ${own} предметов в ${Object.keys(fb).length} из ${fams} семейств.`+(S.api&&S.api.mp?` По API: <b>${S.api.mp} MP</b> (с учётом всех бонусов игры).`:"")+(S.apiAccT?`<br>Сумка прочитана из API: ${new Date(S.apiAccT).toLocaleString("ru-RU")}.`:"")+` <button data-v="sync" style="min-height:36px;font-size:13px;margin-top:6px">${S.apiAccT?"Обновить из API":"Отметить автоматически из API"}</button>`;
+ const cand=L.filter(a=>!(S.acc[a.id]&&S.acc[a.id].o)).map(a=>({a,g:accMP(a)-(fb[a.f]||0)})).filter(x=>x.g>0).sort((x,y)=>y.g/y.a.eff-x.g/x.a.eff||y.g-x.g);
+ const seen=new Set(),top=[];for(const x of cand){if(seen.has(x.a.f))continue;seen.add(x.a.f);top.push(x);if(top.length>=5)break}
+ $("accNext").innerHTML=top.length?top.map(x=>`<div class="nxr"><b style="color:var(--gold)">+${x.g}</b><div><span class="nm ${accR(x.a)}">${esc(x.a.n)}</span><p>${esc(x.a.src)} · сложность ${"●".repeat(x.a.eff)}${"○".repeat(3-x.a.eff)}</p></div><button data-anext="${x.a.id}">Есть</button></div>`).join(""):'<p class="note" style="margin:0">Всё из списка собрано. Добавь свои аксессуары внизу.</p>';
+ $("aflt").innerHTML=[["all","Все"],["no","Нет"],["own","Есть"],["q","Проверить редкость"]].map(([k,v])=>`<button class="chip" data-af="${k}" aria-pressed="${S.ui.af===k}">${v}</button>`).join("");
+ const q=$("aq").value.trim().toLowerCase(),f=S.ui.af;
+ const ok=a=>{const o=S.acc[a.id]&&S.acc[a.id].o;return(f==="all"||(f==="own"&&o)||(f==="no"&&!o)||(f==="q"&&a.u&&!S.ar[a.id]))&&(!q||(a.n+" "+a.src).toLowerCase().includes(q))};
+ const groups={};L.forEach(a=>{if(ok(a)){const g=a.grp||a.f;(groups[g]=groups[g]||[]).push(a)}});
+ const ropt=sel=>RO.map(r=>`<option value="${r}"${r===sel?" selected":""}>${RN[r]}</option>`).join("");
+ $("accList").innerHTML=Object.entries(groups).sort((x,y)=>(x[0]==="other")-(y[0]==="other")).map(([fam,items])=>`<div class="af"><h3>${items.length>1||!items[0].c?esc(items[0].src):"Свои"}<small>${fam==="other"?items.length+" шт.":fam==="api"?items.length+" шт. · "+items.reduce((s,a)=>s+accMP(a),0)+" MP":fb[fam]?"в зачёте "+fb[fam]+" MP":"пока 0 MP"}</small></h3>
+ ${items.map(a=>{const st=S.acc[a.id]||{},o=!!st.o,best=o&&accMP(a)===fb[a.f];return `<div class="ar${best?" own":""}"><input type="checkbox" data-ao="${a.id}"${o?" checked":""} aria-label="Есть: ${esc(a.n)}"><span class="an ${accR(a)}">${esc(a.n)}${a.u&&!S.ar[a.id]?'<span class="q" title="Редкость из памяти — сверь в игре">?</span>':""}</span>
+ ${a.api?`<span class="tag">${RN[a.r]||a.r}</span><span></span>`:`<select data-arr="${a.id}" aria-label="Редкость">${ropt(S.ar[a.id]||a.r)}</select><label class="rc"><input type="checkbox" data-arc="${a.id}"${st.rc?" checked":""}>Recomb</label>`}<em>${o?(best?accMP(a):"—"):accMP(a)}</em>${a.c?`<button data-adel="${a.id}" style="grid-column:2;justify-self:start;min-height:34px;font-size:13px">Удалить</button>`:""}</div>`}).join("")}</div>`).join("")||'<p class="empty">Ничего не найдено.</p>';
+}
+$("aq").addEventListener("input",accRender);
+$("acR").innerHTML=RO.map(r=>`<option value="${r}">${RN[r]}</option>`).join("");
+$("acAdd").onclick=()=>{const n=$("acN").value.trim();if(!n)return;S.accC.push({id:"a"+Date.now().toString(36),n,r:$("acR").value,src:$("acS").value.trim()||"своё"});$("acN").value="";$("acS").value="";save();accRender();toastMsg("Аксессуар добавлен")};
+
+// ---------- accessories from API (NBT) ----------
+RN.s="Special";RN.vs="Very Special";RMP.s=0;RMP.vs=5;RMP.d=22;
+async function nbtRead(b64){
+ const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+ if(typeof DecompressionStream==="undefined")throw new Error("Браузер слишком старый для распаковки (нет DecompressionStream).");
+ const buf=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+ const dv=new DataView(buf),td=new TextDecoder();let o=0;
+ const str=()=>{const l=dv.getUint16(o);o+=2;const s=td.decode(new Uint8Array(buf,o,l));o+=l;return s};
+ const pay=t=>{switch(t){
+  case 1:return dv.getInt8(o++);
+  case 2:{const v=dv.getInt16(o);o+=2;return v}
+  case 3:{const v=dv.getInt32(o);o+=4;return v}
+  case 4:{const v=Number(dv.getBigInt64(o));o+=8;return v}
+  case 5:{const v=dv.getFloat32(o);o+=4;return v}
+  case 6:{const v=dv.getFloat64(o);o+=8;return v}
+  case 7:{const n=dv.getInt32(o);o+=4+n;return null}
+  case 8:return str();
+  case 9:{const et=dv.getInt8(o++),n=dv.getInt32(o);o+=4;const a=[];for(let i=0;i<n;i++)a.push(pay(et));return a}
+  case 10:{const r={};for(;;){const ty=dv.getInt8(o++);if(ty===0)break;const k=str();r[k]=pay(ty)}return r}
+  case 11:{const n=dv.getInt32(o);o+=4+4*n;return null}
+  case 12:{const n=dv.getInt32(o);o+=4+8*n;return null}}
+  throw new Error("Неизвестный NBT-тег "+t)};
+ const t=dv.getInt8(o++);str();return pay(t);
+}
+const RWORD=[["VERY SPECIAL","vs"],["UNCOMMON","u"],["COMMON","c"],["RARE","r"],["EPIC","e"],["LEGENDARY","l"],["MYTHIC","m"],["DIVINE","d"],["SPECIAL","s"]];
+const mcClean=s=>String(s||"").replace(/§./g,"").trim();
+const nid=n=>n.toUpperCase().replace(/'/g,"").replace(/[^A-Z0-9]+/g,"_").replace(/^_|_$/g,"");
+async function accFromApi(m){
+ const b=(m.inventory&&m.inventory.bag_contents&&m.inventory.bag_contents.talisman_bag)||m.talisman_bag;
+ if(!b||!b.data)return{err:"Сумка аксессуаров не пришла в ответе API — включи Inventory API в игре (Settings → API Settings)."};
+ const root=await nbtRead(b.data),items=(root&&root.i||[]).filter(x=>x&&x.tag&&x.tag.ExtraAttributes);
+ const L=accAll().filter(a=>!a.api);
+ (S.apiAcc||[]).forEach(a=>delete S.acc[a.id]);S.apiAcc=[];
+ let matched=0;
+ for(const x of items){
+  const ea=x.tag.ExtraAttributes,id=String(ea.id||""),disp=x.tag.display||{},name=mcClean(disp.Name);
+  const lore=(disp.Lore||[]).map(mcClean);let r="c";
+  for(let i=lore.length-1;i>=0;i--){const w=RWORD.find(([k])=>lore[i].toUpperCase().includes(k));if(w){r=w[1];break}}
+  const rc=(ea.rarity_upgrades||0)>0;
+  const a=L.find(a=>a.id===id)||L.find(a=>nid(a.n)===id||name.endsWith(a.n));
+  if(a){const i=RO.indexOf(r),base=rc&&i>0?RO[i-1]:r;S.acc[a.id]={o:1,rc:rc?1:0};if(RO.includes(base)&&base!==a.r)S.ar[a.id]=base;else delete S.ar[a.id];matched++}
+  else{const aid="api_"+(id||nid(name));if(S.apiAcc.some(q=>q.id===aid))continue;S.apiAcc.push({id:aid,n:name||id,r});S.acc[aid]={o:1}}
+ }
+ S.apiAccT=Date.now();
+ return{total:items.length,matched,extra:S.apiAcc.length};
+}
+
+// ---------- official accessory list ----------
+var OFF=null,PRICES=null;try{PRICES=JSON.parse(localStorage.getItem(K+"-prices"))}catch(e){}try{const c=JSON.parse(localStorage.getItem(K+"-items"));if(c&&c.L&&c.L.length)OFF=c}catch(e){}
+const TMAP={COMMON:"c",UNCOMMON:"u",RARE:"r",EPIC:"e",LEGENDARY:"l",MYTHIC:"m",SPECIAL:"s",VERY_SPECIAL:"vs",DIVINE:"d"};
+const famOf=n=>n.replace(/\s\d{3,5}$/,"").replace(/\b(Talisman|Ring|Artifact|Relic)\b/g,"").replace(/\s+/g," ").trim().toLowerCase()||n.toLowerCase();
+function migrateAcc(){if(!OFF)return;const byName={};OFF.L.forEach(x=>byName[x.n]=x.id);let ch=0;
+ AF.forEach(([f,src,eff,items])=>items.forEach(([id,n])=>{const oid=byName[n];if(!oid)return;if(S.acc[id]){S.acc[oid]=Object.assign({},S.acc[oid],S.acc[id]);delete S.acc[id];ch=1}if(S.ar[id]){delete S.ar[id];ch=1}}));
+ (S.apiAcc||[]).forEach(a=>{const oid=a.id.replace(/^api_/,"");if(OFF.L.some(x=>x.id===oid)){S.acc[oid]=Object.assign({},S.acc[oid],{o:1});delete S.acc[a.id];ch=1}});
+ if(ch){S.apiAcc=(S.apiAcc||[]).filter(a=>!OFF.L.some(x=>"api_"+x.id===a.id));save()}}
+async function loadItems(force){
+ if(!force&&OFF&&PRICES&&Date.now()-OFF.t<7*864e5)return OFF;
+ const r=await fetch("https://api.hypixel.net/v2/resources/skyblock/items");const j=await r.json();
+ if(!j||!j.success||!j.items)throw new Error("справочник предметов не пришёл");
+ const L=j.items.filter(x=>x.category==="ACCESSORY"&&x.name&&!/rift/i.test(x.id)).map(x=>({id:x.id,n:mcClean(x.name),t:x.tier||"COMMON"}));
+ PRICES={};j.items.forEach(x=>{if(x.npc_sell_price>0)PRICES[x.id]=[x.npc_sell_price,mcClean(x.name)]});try{localStorage.setItem(K+"-prices",JSON.stringify(PRICES))}catch(e){}
+ OFF={t:Date.now(),L};try{localStorage.setItem(K+"-items",JSON.stringify(OFF))}catch(e){}
+ migrateAcc();return OFF}
+
+// ---------- items & sacks from API ----------
+async function invScan(p,m){
+ const inv=m.inventory||{},blobs=[];
+ const walk=o=>{if(!o||typeof o!=="object")return;if(typeof o.data==="string"&&o.data.length>20){blobs.push(o.data);return}for(const k in o)if(k!=="sacks_counts")walk(o[k])};walk(inv);
+ const c={};let ok=0;
+ for(const b of blobs){try{const r=await nbtRead(b);ok++;const walkI=a=>{(a||[]).forEach(x=>{const ea=x&&x.tag&&x.tag.ExtraAttributes;if(ea&&ea.id)c[ea.id]=(c[ea.id]||0)+(x.Count||1)})};walkI(r&&r.i)}catch(e){}}
+ const sk=inv.sacks_counts||m.sacks_counts||{};for(const k in sk)c[k]=(c[k]||0)+(+sk[k]||0);
+ const coins=Math.floor(((m.currencies&&m.currencies.coin_purse)||0)+((p.banking&&p.banking.balance)||0));
+ S.inv={c,coins,t:Date.now(),blobs:ok};
+ if(PRICES){S.invP={};for(const id in c)if(PRICES[id])S.invP[id]=PRICES[id]}
+ let n=0;for(const id in ITEMT)if(!S.done[id]&&ITEMT[id](c)){S.done[id]=1;n++}
+ return{blobs:ok,items:Object.keys(c).length,marked:n};
+}
+const hasRx=(c,rx)=>Object.keys(c).some(k=>rx.test(k));
+const setRx=(c,rx)=>new Set(Object.keys(c).filter(k=>rx.test(k)).map(k=>k.match(rx)[1])).size>=4;
+const ITEMT={
+ jungle:c=>hasRx(c,/^JUNGLE_PICKAXE$/),
+ cleaver:c=>hasRx(c,/^(SUPER_|HYPER_|GIANT_)?CLEAVER$/),
+ super:c=>hasRx(c,/^(SUPER|HYPER|GIANT)_CLEAVER$/),
+ hyper:c=>hasRx(c,/^(HYPER|GIANT)_CLEAVER$/),
+ giant:c=>hasRx(c,/^GIANT_CLEAVER$/),
+ flame:c=>setRx(c,/FLAME_?BREAKER_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/)||setRx(c,/(?:^|_)YOG_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ yog:c=>setRx(c,/(?:^|_)YOG_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ divan:c=>setRx(c,/^DIVAN_(HELMET|CHESTPLATE|LEGGINGS|BOOTS)$/),
+ orbs:c=>hasRx(c,/^(RADIANT|MANA_FLUX|OVERFLUX|PLASMAFLUX)_POWER_ORB$/),
+ f6:c=>hasRx(c,/^GIANTS_SWORD$/)
+};
+const RESID={"Yoggie":["YOGGIE"],"Hard Stone":["HARD_STONE"],"Sludge Juice":["SLUDGE_JUICE"],"Gold Ingot":["GOLD_INGOT"],"Stick":["STICK"],"Hyper Cleaver":["HYPER_CLEAVER"],"Divan Fragment":["DIVAN_FRAGMENT"]};
+function apiHave(name){if(!S.inv)return null;if(/^монеты$|^coins$/i.test(name))return S.inv.coins;const ids=RESID[name]||[nid(name)];let s=0,f=false;ids.forEach(i=>{if(S.inv.c[i]!=null){s+=S.inv.c[i];f=true}});return f?s:0}
+
+// ---------- mayor / minister (public election endpoint) ----------
+const MAYOR={
+ cole:{t:"Майнинг: Mining Fiesta весь срок мэра (+25% Mining Fortune), до 5 Fiesta Flasks у Brynmor.",m:["hollows","gems","jungle","glacite","commis"]},
+ marina:{t:"Рыбалка: Fishing Festival — больше морских существ и уникальные дропы.",m:["fishing"]},
+ finnegan:{t:"Фарминг и Garden в приоритете.",m:["crops","helianthus"]},
+ aatrox:{t:"Слейеры: хорошее время качать Slayer.",m:["slayer"]},
+ paul:{t:"Данжи: хорошее время для ранов.",m:["dungeons","latedun","dunloot"]},
+ diana:{t:"Мифологический ритуал (Griffin, Daedalus Stick — 500k у NPC).",m:[]},
+ foxy:{t:"Больше событий в календаре.",m:[]},
+ diaz:{t:"Экономический мэр.",m:["minions"]},
+ derpy:{t:"Особый мэр — сверь перки ниже.",m:[]},
+ jerry:{t:"Особый мэр — перки меняются.",m:[]},
+ scorpius:{t:"Особый мэр — сверь перки ниже.",m:[]}
+};
+const mKey=()=>S.elec&&S.elec.mayor&&String(S.elec.mayor.key||S.elec.mayor.name||"").toLowerCase();
+const mayorBoost=id=>{const k=mKey(),mk=S.elec&&S.elec.min&&String(S.elec.min.key||S.elec.min.name||"").toLowerCase();return !!((MAYOR[k]&&MAYOR[k].m.includes(id))||(MAYOR[mk]&&MAYOR[mk].m.includes(id)))};
+async function loadElection(force){
+ if(!force&&S.elec&&Date.now()-S.elec.t<36e5)return S.elec;
+ const r=await fetch("https://api.hypixel.net/v2/resources/skyblock/election");const j=await r.json();
+ if(!j||!j.success||!j.mayor)throw new Error("нет данных о выборах");
+ const m=j.mayor,mi=m.minister;
+ S.elec={t:Date.now(),mayor:{key:m.key,name:mcClean(m.name),perks:(m.perks||[]).map(p=>({n:mcClean(p.name),d:mcClean(p.description)}))},
+  min:mi?{key:mi.key,name:mcClean(mi.name),perk:mi.perk?{n:mcClean(mi.perk.name),d:mcClean(mi.perk.description)}:null}:null};
+ save();return S.elec;
+}
+function mayorRender(){
+ const el=$("mayor");if(!el)return;const E=S.elec;
+ if(!E){el.innerHTML='<p class="note" style="margin:0">Данных о мэре пока нет. Они загружаются сами в скачанном файле (открытый API, ключ не нужен) — или нажми «Обновить».</p>';return}
+ const k=mKey(),tip=MAYOR[k];
+ el.innerHTML=`<div class="dhead" style="margin:0 0 6px"><span>Мэр: <b style="color:var(--gold)">${esc(E.mayor.name)}</b></span>${E.min?`<span>Министр: <b>${esc(E.min.name)}</b></span>`:""}<span>обновлено ${new Date(E.t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span></div>
+ ${tip?`<p style="margin:0 0 8px">${esc(tip.t)}</p>`:""}
+ <ul style="margin:0;padding-left:18px;font-size:14.5px">${E.mayor.perks.map(p=>`<li><b>${esc(p.n)}</b> — <span style="color:var(--mut)">${esc(p.d)}</span></li>`).join("")}${E.min&&E.min.perk?`<li><b>${esc(E.min.perk.n)}</b> (министр) — <span style="color:var(--mut)">${esc(E.min.perk.d)}</span></li>`:""}</ul>`;
+}
+async function mayorRefresh(force){try{await loadElection(force);mayorRender();money()}catch(e){if(force)toastMsg(e instanceof TypeError?"Запрос заблокирован: мэр обновляется в скачанном файле":"Мэр: "+e.message)}}
+
+// ---------- sell now + savings goal ----------
+function goalIds(){const s=new Set();goals().forEach(g=>g.res.forEach(([n])=>{(RESID[n]||[nid(n)]).forEach(i=>s.add(i))}));return s}
+function sellRender(){
+ const el=$("sellNow");if(!el)return;
+ if(!S.inv){el.innerHTML='<p class="note" style="margin:0">Синхронизируйся с API («Ещё → Профиль и данные») — здесь появится, что из мешков и инвентаря можно продать NPC и на сколько.</p>';return}
+ const P=S.invP||{},keep=goalIds();
+ const rows=Object.entries(S.inv.c).filter(([id])=>P[id]&&P[id][0]>0).map(([id,q])=>({id,q,pr:P[id][0],n:P[id][1]||id,tot:q*P[id][0],keep:keep.has(id)})).sort((a,b)=>b.tot-a.tot);
+ if(!rows.length){el.innerHTML='<p class="note" style="margin:0">Цен NPC для твоих предметов пока нет — они подтягиваются при синхронизации в скачанном файле.</p>';return}
+ const free=rows.filter(r=>!r.keep),tot=free.reduce((a,r)=>a+r.tot,0);
+ el.innerHTML=`<div class="dhead" style="margin:0 0 8px"><span>Можно выручить: <b style="color:var(--gold)">${short(tot)}</b></span><span>${free.length} видов предметов</span><span>данные от ${new Date(S.inv.t).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span></div>
+ <table class="tbl stack"><thead><tr><th>Предмет</th><th class="n">Кол-во</th><th class="n">Цена</th><th class="n">Итого</th></tr></thead><tbody>${rows.slice(0,15).map(r=>`<tr><td data-l="Предмет">${esc(r.n)}${r.keep?' <span class="tag wk">нужно для цели</span>':""}</td><td data-l="Кол-во" class="n">${num(r.q)}</td><td data-l="Цена" class="n">${short(r.pr)}</td><td data-l="Итого" class="n"${r.keep?' style="color:var(--mut)"':""}>${short(r.tot)}</td></tr>`).join("")}</tbody></table>
+ <p class="note">Учитываются мешки, инвентарь, Ender Chest, рюкзаки и гардероб. Предметы для твоих целей из калькулятора не входят в сумму. Проверь, что не продаёшь нужный гир.</p>`;
+}
+function bestRate(){const by={};S.log.forEach(x=>{const b=by[x.m]=by[x.m]||{c:0,min:0};b.c+=x.c;b.min+=x.min});let best=null;for(const m in by){const r=by[m].c/(by[m].min/60);if(!best||r>best.r)best={m,r}}return best}
+function saveRender(){
+ const el=$("saveGoal");if(!el)return;
+ const have=S.inv?S.inv.coins:null,G=goals().map(g=>({g,need:(g.res.find(([n])=>/^монеты$/i.test(n))||[0,0])[1]})).filter(x=>x.need>0);
+ if(!G.length){el.innerHTML='<p class="note" style="margin:0">Добавь цель с монетами в «Ещё → Калькулятор» — тут появится, сколько осталось накопить.</p>';return}
+ const br=bestRate(),nm=br?(M.find(m=>m.id===br.m)||{n:"Другое"}).n:"";
+ el.innerHTML=G.map(({g,need})=>{const left=Math.max(0,need-(have||0)),pct=have!=null?Math.min(100,Math.round((have||0)/need*100)):0;
+  return `<div style="margin-bottom:10px"><div class="dhead" style="margin:0"><span><b>${esc(g.n)}</b></span><span>нужно ${short(need)}</span>${have!=null?`<span>${left?"не хватает <b>"+short(left)+"</b>":"<b style='color:var(--u)'>хватает ✔</b>"}</span>`:""}${left&&br?`<span>≈ ${fmtDur(left/br.r*36e5)} на «${esc(nm)}»</span>`:""}</div><div class="wkbar"><i style="width:${pct}%;background:var(--gold)"></i></div></div>`}).join("")
+ +(have==null?'<p class="note" style="margin:0">Синхронизируйся с API, чтобы подставить твои монеты (кошелёк + банк).</p>':"")+(!br?'<p class="note" style="margin:0">Запиши хотя бы одну сессию в «Журнал фарма» — посчитаю время по твоему реальному доходу.</p>':"");
+}
+
+// ---------- craft calculator ----------
+const CG=[
+ {id:"yog",n:"Yog Armor",res:[["Yoggie",160],["Hard Stone",276480]]},
+ {id:"jungle",n:"Jungle Pickaxe",res:[["Sludge Juice",200]]},
+ {id:"cleaver",n:"Cleaver → Hyper Cleaver",res:[["Gold Ingot",4],["Stick",2],["Монеты",880000]]},
+ {id:"giant",n:"Giant Cleaver",res:[["Hyper Cleaver",1],["Монеты",5000000]]}
+];
+const goals=()=>CG.concat(S.cgC||[]);
+function calcRender(){
+ $("invSt").textContent=S.inv?`Данные инвентаря: ${new Date(S.inv.t).toLocaleString("ru-RU")} · монеты (кошелёк + банк): ${num(S.inv.coins)}`:"Инвентарь ещё не синхронизирован — «Ещё → Профиль и данные».";
+ const G=goals();let g=G.find(x=>x.id===S.ui.cg)||G[0];
+ $("cgoals").innerHTML=G.map(x=>`<button class="chip" data-cg="${x.id}" aria-pressed="${x.id===g.id}">${esc(x.n)}</button>`).join("");
+ const st=S.calc[g.id]||{h:{},r:{}};let tot=0,got=0,maxH=0,unk=0;
+ const rows=g.res.map(([n,need],i)=>{const ah=apiHave(n),man=st.h[i]!=null&&st.h[i]!=="",have=Math.min(man?+st.h[i]:(ah||0),need),rate=+st.r[i]||0,left=need-have;tot+=need;got+=have;
+  const hrs=left>0&&rate>0?left/rate:0;if(left>0&&!rate)unk++;maxH+=hrs;
+  return `<tr><td data-l="Ресурс"><b>${esc(n)}</b></td><td data-l="Нужно" class="n">${num(need)}</td><td data-l="Есть"><input class="ci" type="number" inputmode="numeric" min="0" data-ch="${g.id}:${i}" value="${man?st.h[i]:""}" placeholder="${ah!=null?ah:0}" aria-label="Есть ${esc(n)}">${!man&&ah!=null?'<small style="display:block;color:var(--d);font-size:12px">из API</small>':""}</td><td data-l="В час"><input class="ci" type="number" inputmode="numeric" min="0" data-cr="${g.id}:${i}" value="${st.r[i]||""}" placeholder="—" aria-label="Добыча в час ${esc(n)}"></td><td data-l="Осталось" class="n">${left?num(left):"✔"}</td><td data-l="Время" class="n">${left?(rate?fmtDur(hrs*36e5):"—"):"готово"}</td></tr>`}).join("");
+ const pct=tot?Math.round(got/tot*100):0;
+ $("cbody").innerHTML=`<div class="dhead"><span>Собрано: <b>${pct}%</b></span><span>Осталось фарма: <b>${maxH?fmtDur(maxH*36e5):"—"}</b>${unk?` (без ${unk} рес. без скорости)`:""}</span></div><div class="wkbar"><i style="width:${pct}%;background:var(--u)"></i></div>
+ <table class="tbl stack"><thead><tr><th>Ресурс</th><th class="n">Нужно</th><th>Есть</th><th>Добываю в час</th><th class="n">Осталось</th><th class="n">Время</th></tr></thead><tbody>${rows}</tbody></table>
+ ${g.cust?`<button data-cgdel="${g.id}" style="margin-top:10px">Удалить цель</button>`:""}`;
+}
+document.addEventListener("input",e=>{const el=e.target,d=el.dataset||{};const k=d.ch||d.cr;if(!k)return;const[g,i]=k.split(":");S.calc[g]=S.calc[g]||{h:{},r:{}};S.calc[g][d.ch?"h":"r"][i]=el.value===""?undefined:Math.max(0,+el.value);clearTimeout(nt);nt=setTimeout(()=>{save();const f=document.activeElement&&document.activeElement.dataset,key=f&&(f.ch||f.cr),typ=f&&f.ch?"ch":"cr",pos=document.activeElement.selectionStart;calcRender();if(key){const n=document.querySelector(`[data-${typ}="${key}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}},500)});
+$("cgAdd").onclick=()=>{const n=$("cgN").value.trim(),res=$("cgR").value.split("\n").map(l=>l.split(";")).filter(a=>a.length>=2&&a[0].trim()&&+a[1]>0).map(a=>[a[0].trim(),Math.round(+a[1])]);
+ if(!n||!res.length){toastMsg("Нужны название и хотя бы одна строка «ресурс; количество»");return}
+ const id="g"+Date.now().toString(36);S.cgC.push({id,n,res,cust:1});S.ui.cg=id;$("cgN").value="";$("cgR").value="";save();calcRender();toastMsg("Цель добавлена")};
+
+// ---------- farm log ----------
+function myRate(mid){const L=S.log.filter(x=>x.m===mid);if(!L.length)return"";const c=L.reduce((a,x)=>a+x.c,0),h=L.reduce((a,x)=>a+x.min,0)/60;return `<span class="tag ok">твоё: ${short(c/h)}/ч</span>`}
+function logRender(){
+ const opts=M.map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join("")+'<option value="other">Другое</option>';if($("lgM").innerHTML.length<10)$("lgM").innerHTML=opts;
+ const by={};S.log.forEach(x=>{const b=by[x.m]=by[x.m]||{c:0,min:0,n:0};b.c+=x.c;b.min+=x.min;b.n++});
+ const rows=Object.entries(by).map(([m,b])=>({m,name:(M.find(x=>x.id===m)||{n:"Другое"}).n,...b,r:b.c/(b.min/60)})).sort((a,b)=>b.r-a.r);
+ $("lgStats").innerHTML=rows.length?`<table class="tbl"><thead><tr><th>Способ</th><th class="n">Сессий</th><th class="n">Часов</th><th class="n">Монет/ч</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===0?"best":""}"><td>${esc(r.name)}${i===0?" ★":""}</td><td class="n">${r.n}</td><td class="n">${(r.min/60).toFixed(1)}</td><td class="n">${short(r.r)}</td></tr>`).join("")}</tbody></table><p class="note">Всего заработано: <b>${short(S.log.reduce((a,x)=>a+x.c,0))}</b> за ${(S.log.reduce((a,x)=>a+x.min,0)/60).toFixed(1)} ч.</p>`:'<p class="note" style="margin:0">Пока пусто. Запиши первую сессию — здесь появится твой лучший способ.</p>';
+ $("lgList").innerHTML=S.log.length?`<table class="tbl stack"><thead><tr><th>Дата</th><th>Способ</th><th class="n">Время</th><th class="n">Монеты</th><th class="n">В час</th><th></th></tr></thead><tbody>${S.log.slice(-30).reverse().map(x=>`<tr><td data-l="Дата">${new Date(x.t).toLocaleDateString("ru-RU")}</td><td data-l="Способ">${esc((M.find(m=>m.id===x.m)||{n:"Другое"}).n)}${x.note?`<br><small style="color:var(--mut)">${esc(x.note)}</small>`:""}</td><td data-l="Время" class="n">${x.min} мин</td><td data-l="Монеты" class="n">${short(x.c)}</td><td data-l="В час" class="n">${short(x.c/(x.min/60))}</td><td><button data-lgdel="${x.id}" style="min-height:34px;font-size:13px">Удалить</button></td></tr>`).join("")}</tbody></table>`:"";
+}
+$("lgAdd").onclick=()=>{const min=Math.round(+$("lgMin").value),c=Math.round(+$("lgC").value);if(!(min>0)||!(c>=0)||$("lgC").value===""){toastMsg("Укажи минуты и сумму монет");return}
+ S.log.push({id:"l"+Date.now().toString(36),m:$("lgM").value,min,c,note:$("lgNote").value.trim(),t:Date.now()});if(S.log.length>500)S.log.shift();
+ $("lgC").value="";$("lgNote").value="";save();logRender();money();checkAch();toastMsg(`Сессия сохранена: ${short(c/(min/60))}/ч`)};
+
+// ---------- history ----------
+function snap(){const k=dkey(),d=T.filter(t=>S.done[t.id]).length,D=S.api;
+ const v={p:Math.round(d/T.length*100),d,amp:Object.values(famBest(accAll())).reduce((a,b)=>a+b,0)};if(D){v.mp=D.mp;v.sbl=D.sbl;v.hotm=D.hotm;v.cl=D.cl}
+ const o=S.hp[k];if(o&&JSON.stringify(o)===JSON.stringify(Object.assign({},o,v)))return;S.hp[k]=Object.assign({},o,v);
+ const ks=Object.keys(S.hp).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(x=>delete S.hp[x])}
+const HM={p:"Прогресс %",d:"Задач выполнено",amp:"MP (по списку)",mp:"MP (API)",sbl:"SkyBlock lvl",cl:"Catacombs",hotm:"HotM"};
+var histRO=null;
+function histRender(){
+ $("hm").innerHTML=Object.entries(HM).map(([k,v])=>`<button class="chip" data-hm="${k}" aria-pressed="${S.ui.hm===k}">${v}</button>`).join("");
+ const k=S.ui.hm,P=Object.keys(S.hp).sort().map(d=>[d,S.hp[d][k]]).filter(x=>x[1]!=null);
+ const svg=$("hsvg");
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  if(P.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#c3bbd6" font-size="15">${P.length?"Нужно хотя бы 2 дня данных — заходи завтра":"Данных пока нет"}</text>`;return}
+  const pl=44,pr=14,pt=14,pb=28,vs=P.map(x=>x[1]),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1;
+  const X=i=>pl+i*(W-pl-pr)/(P.length-1),Y=v=>pt+(1-(v-mn)/rg)*(H-pt-pb);
+  const pts=P.map((x,i)=>`${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(" ");
+  const ticks=[mn,mn+rg/2,mx].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a2040"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" fill="#c3bbd6" font-size="12">${short(v)}</text>`).join("");
+  const lab=W<520?[0,P.length-1]:[0,Math.floor((P.length-1)/2),P.length-1];
+  svg.innerHTML=ticks+`<polyline points="${pts}" fill="none" stroke="#ffaa00" stroke-width="2.5" stroke-linejoin="round"/>`+P.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[1])}" r="3" fill="#ffaa00"><title>${x[0]}: ${x[1]}</title></circle>`).join("")+lab.map(i=>`<text x="${X(i)}" y="${H-8}" text-anchor="${i===0?"start":i===P.length-1?"end":"middle"}" fill="#c3bbd6" font-size="12">${P[i][0].slice(5).split("-").reverse().join(".")}</text>`).join("")};
+ if(!histRO){histRO=new ResizeObserver(()=>histRender._d&&histRender._d());histRO.observe(svg)}histRender._d=draw;draw();
+ $("hnote").textContent=`Снимок сохраняется раз в день автоматически. Дней в истории: ${Object.keys(S.hp).length}.`+(["mp","sbl","cl","hotm"].includes(k)?" Эта метрика пишется после синхронизации с API.":"");
+}
+
+// ---------- achievements ----------
+const stDone=k=>{const a=T.filter(t=>t.s===k&&!t.c);return a.length&&a.every(t=>S.done[t.id])};
+const nDone=()=>T.filter(t=>S.done[t.id]).length;
+const ACH=[
+ ["first","Первый шаг","Отметь первую задачу",()=>nDone()>=1],
+ ["t10","Разогрев","10 задач выполнено",()=>nDone()>=10],
+ ["t30","В процессе","30 задач выполнено",()=>nDone()>=30],
+ ["t50","Ветеран","50 задач выполнено",()=>nDone()>=50],
+ ["se","Early Game пройден","Все задачи Early Game",()=>stDone("e")],
+ ["sm","Mid Game пройден","Все задачи Mid Game",()=>stDone("m")],
+ ["sl","Late Game пройден","Все задачи Late Game",()=>stDone("l")],
+ ["sx","Эндгейм","Все задачи End Game",()=>stDone("x")],
+ ["hyper","Hyper Cleaver","Получи Hyper Cleaver",()=>!!S.done.hyper],
+ ["yog","В огне","Собери Yog Armor",()=>!!S.done.yog],
+ ["dfull","Все ежедневки","Закрой все ежедневки за день",()=>allDaily()||S.streak>0],
+ ["s7","Неделя подряд","Серия ежедневок 7 дней",()=>Math.max(S.best,S.streak+(allDaily()?1:0))>=7],
+ ["s30","Месяц дисциплины","Серия ежедневок 30 дней",()=>Math.max(S.best,S.streak+(allDaily()?1:0))>=30],
+ ["log1","Бухгалтер","Запиши первую сессию фарма",()=>S.log.length>=1],
+ ["log10","Аналитик","10 сессий в журнале",()=>S.log.length>=10],
+ ["m100","Первый миллион","1M монет записано в журнал",()=>S.log.reduce((a,x)=>a+x.c,0)>=1e6],
+ ["mp100","Магия","100 MP по списку аксессуаров",()=>Object.values(famBest(accAll())).reduce((a,b)=>a+b,0)>=100],
+ ["api","На связи","Синхронизируйся с Hypixel API",()=>!!S.api],
+ ["own","Своё мнение","Добавь свою задачу",()=>S.ct.length>0],
+ ["wk","План на неделю","Выполни все цели недели (3+)",()=>S.wk.length>=3&&S.wk.every(id=>S.done[id])]
+];
+function checkAch(){let nw=[];for(const[k,n,,f]of ACH){if(!S.ach[k]){let ok=false;try{ok=f()}catch(e){}if(ok){S.ach[k]=Date.now();nw.push(n)}}}if(nw.length){save();toastMsg("Достижение: "+nw.join(", "));notify("Новое достижение: "+nw.join(", "))}}
+function achRender(){const n=ACH.filter(a=>S.ach[a[0]]).length;$("achN").textContent=`${n}/${ACH.length}`;
+ $("achs").innerHTML=ACH.map(([k,nm,ds])=>`<div class="ach${S.ach[k]?" on":""}"><b>${S.ach[k]?"★ ":""}${nm}</b><small>${ds}${S.ach[k]?" · "+new Date(S.ach[k]).toLocaleDateString("ru-RU"):""}</small></div>`).join("")}
+
+// ---------- coop ----------
+function coopRender(p){try{
+ const ids=Object.keys(p.members||{});if(ids.length<2){$("coop").innerHTML='<p class="note" style="margin:0">В этом профиле один участник.</p>';return}
+ const R=ids.map(u=>{try{return[u,derive(p,u)]}catch(e){return null}}).filter(Boolean);
+ const nm=u=>u===UUID?"Ты":u.slice(0,8);
+ const met=[["SkyBlock lvl",D=>D.sbl],["Magical Power",D=>D.mp],["HotM",D=>D.hotm],["Catacombs",D=>D.cl],...["farming","mining","combat","foraging","fishing","enchanting"].map(s=>[s[0].toUpperCase()+s.slice(1),D=>D.sk[s]||0]),["Slayers Z/S/W/E",D=>`${D.sl.zombie}/${D.sl.spider}/${D.sl.wolf}/${D.sl.enderman}`]];
+ $("coop").innerHTML=`<table class="tbl"><thead><tr><th>Стат</th>${R.map(([u])=>`<th class="n" data-u="${u}">${nm(u)}</th>`).join("")}</tr></thead><tbody>${met.map(([n,f])=>{const v=R.map(([,D])=>f(D)),mx=Math.max(...v.filter(x=>typeof x==="number"));return `<tr><td>${n}</td>${v.map(x=>`<td class="n"${typeof x==="number"&&x===mx&&v.filter(y=>y===mx).length===1?' style="color:var(--gold)"':""}>${x}</td>`).join("")}</tr>`}).join("")}</tbody></table>`;
+ R.forEach(([u])=>{if(u===UUID)return;fetch("https://playerdb.co/api/player/minecraft/"+u).then(r=>r.json()).then(j=>{const n=j&&j.data&&j.data.player&&j.data.player.username;const th=document.querySelector(`#coop th[data-u="${u}"]`);if(n&&th)th.textContent=n}).catch(()=>{})});
+}catch(e){$("coop").textContent="Не удалось разобрать участников."}}
+
+// ---------- extras render ----------
+function extras(){
+ mayorRender();snap();wkRender();calRender();accRender();checkAch();
+ const v=S.ui.v,sub=S.ui.sub;
+ if(v==="more"){if(sub==="calc")calcRender();if(sub==="log")logRender();if(sub==="hist")histRender();if(sub==="ach")achRender();if(sub==="sync")notifRender()}
+}
+document.addEventListener("change",e=>{const el=e.target,d=el.dataset||{};
+ if(d.ao){S.acc[d.ao]=Object.assign({},S.acc[d.ao],{o:el.checked?1:0});save();accRender();checkAch()}
+ else if(d.arc){S.acc[d.arc]=Object.assign({},S.acc[d.arc],{rc:el.checked?1:0});save();accRender()}
+ else if(d.arr){const a=accAll().find(x=>x.id===d.arr);if(el.value===a.r&&!a.c)delete S.ar[d.arr];else S.ar[d.arr]=el.value;if(a.c){const c=S.accC.find(x=>x.id===a.id);if(c)c.r=el.value;delete S.ar[d.arr]}save();accRender()}
+ else if(d.ntc){S.nt[d.ntc]=el.checked?1:0;save()}
+});
+
+// ---------- cloud sync (artifact db) ----------
+var cloud=null,cloudBusy=false,cloudDirty=false,cloudT=0;
+const cst=t=>{const e=$("cloudSt");if(e)e.textContent="Облачная синхронизация: "+t};
+function cloudQ(){if(!cloud)return;cloudDirty=true;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,2500)}
+async function cloudPush(){if(!cloud||cloudBusy||!cloudDirty)return;cloudBusy=true;cloudDirty=false;
+ try{const body=JSON.stringify(S);if(body.length>240000){cst("сохранение слишком большое — почисти журнал фарма");return}
+  await cloud.set({s:body,mt:S.mt});cst("включена · сохранено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}))}
+ catch(e){cst(e&&e.code==="quota_exceeded"?"хранилище заполнено":"ошибка сохранения, повторю позже");cloudDirty=true}
+ finally{cloudBusy=false;if(cloudDirty){clearTimeout(cloudT);cloudT=setTimeout(cloudPush,5000)}}}
+function adopt(r){try{const st=JSON.parse(r.s);S=Object.assign(DEF(),st);S.ui=Object.assign(DEF().ui,S.ui||{});S.synced=1;fS=S.ui.fS||"all";fB=S.ui.fB||"all";lastSaved=JSON.stringify(Object.assign({},S,{mt:0}));try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}ui();all();go(S.ui.v==="more"?S.ui.sub:S.ui.v,1);return true}catch(e){return false}}
+async function cloudPull(first){if(!cloud)return;try{const snap=await cloud.get();
+ if(snap.exists){const r=snap.data();
+  if(first&&!S.synced){let rd=0;try{rd=Object.keys(JSON.parse(r.s).done||{}).length}catch(e){}
+   if(rd>=nDone()){if(adopt(r)){save();cst("загружено из облака · "+new Date(r.mt).toLocaleString("ru-RU"))}}else{S.synced=1;save();cloudDirty=true;cloudPush()}return}
+  if(r&&r.mt>(S.mt||0)+1000){if(adopt(r))cst("загружено из облака · "+new Date(r.mt).toLocaleString("ru-RU"));}else if((S.mt||0)>(r&&r.mt||0)+1000){cloudDirty=true;cloudPush()}else cst("включена · всё актуально")}
+ else{S.synced=1;save();cloudDirty=true;cloudPush()}}catch(e){if(first)cst("не удалось подключиться — работаю локально")}}
+async function cloudInit(){
+ if(typeof claude==="undefined"||!claude.use){cst("недоступна в файле — работает только на странице в Claude. Для переноса используй экспорт.");return}
+ const to=setTimeout(()=>cst("не отвечает — работаю локально"),10000);
+ try{const[db,us]=await Promise.all([claude.use("db"),claude.use("user")]);clearTimeout(to);
+  if(!db||!us){cst("недоступна (нужен вход в Claude)");return}
+  const id=await us.id();if(!id){cst("недоступна для этого просмотра");return}
+  cloud=db.doc("data/users/"+id+"/state");cst("подключаюсь…");await cloudPull(true);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")cloudPull()});
+ }catch(e){clearTimeout(to);cst("недоступна — работаю локально")}}
+
+// ---------- desktop app ----------
+function drawIcon(){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,"#2d0a63");g.addColorStop(1,"#110e1a");x.fillStyle=g;x.fillRect(0,0,256,256);
+ x.strokeStyle="#5b1fb8";x.lineWidth=12;x.strokeRect(10,10,236,236);x.fillStyle="#ffaa00";x.font="bold 150px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("♲",128,136);return c.toDataURL("image/png")}
+async function appInit(){
+ try{$("whereSt").textContent=(typeof claude!=="undefined"&&claude.use)?"Сейчас открыто: страница в Claude — облако работает, загрузка из Hypixel недоступна.":(location.protocol==="file:"?"Сейчас открыто: файл на устройстве — загрузка из Hypixel работает, облака нет.":"Сейчас открыто: твоя копия на хостинге — загрузка из Hypixel работает, облака нет.")}catch(e){}
+ if(typeof claude==="undefined"||!claude.use){$("appSt").textContent="Как приложение: в браузере можно «Добавить на главный экран» через меню браузера.";notifRender();return}
+ try{dk=await claude.use("desktop")}catch(e){dk=null}
+ if(dk&&dk.window){$("appSt").textContent="Открыто как приложение ✔";dk.app.dock.setIcon(drawIcon()).catch(()=>{});
+  const upd=()=>{const n=onD().filter(d=>!S.daily[d[0]]).length;dk.app.dock.setBadge(n?String(n):"").catch(()=>{})};upd();setInterval(upd,60000)}
+ else if(dk&&dk.install){try{const st=await dk.install.state();
+  if(st==="available"){$("bInstall").hidden=false;$("bInstall").onclick=()=>dk.install.request().then(r=>{if(r==="installed")$("appSt").textContent="Приложение установлено ✔"}).catch(()=>{});$("appSt").textContent="Можно установить как отдельное приложение на компьютер (Claude Desktop)."}
+  else if(st==="installed"&&dk.install.open){$("bInstall").hidden=false;$("bInstall").textContent="Открыть приложение";$("bInstall").onclick=()=>dk.install.open().catch(()=>{});$("appSt").textContent="Приложение уже установлено."}
+  else $("appSt").textContent="Установка как приложения доступна в Claude Desktop на компьютере."}catch(e){}}
+ notifRender();
+}
+
+migrateAcc();lastSaved=JSON.stringify(Object.assign({},S,{mt:0}));ui();rollover();all();go(location.hash.slice(1)||S.ui.v);tbh();setInterval(()=>{rollover();dclock();tick()},30000);cloudInit();appInit();$("bMayor").onclick=()=>mayorRefresh(true);mayorRefresh(false);
+}
+</script>
+</body>
+</html>
