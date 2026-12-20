@@ -7,12 +7,12 @@
 <title>Ironman Roadmap</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: игровой справочник — плотный, уверенный, без лишних слов
    IDEA: каждая задача — всплывающая подсказка предмета Minecraft (тёмная плашка с фиолетовой рамкой)
    PICTURE: большой счётчик прогресса и XP-полосы веток в шапке
-   COLOUR and TYPE: ночное небо SkyBlock, цвета редкостей как акценты; Rubik для всего текста, пиксельный шрифт только у большого процента
+   COLOUR and TYPE: ночное небо SkyBlock, цвета редкостей как акценты; Rubik для всего текста
    LAYOUT: шапка-прогресс, панель фильтров, ежедневки, список задач по стадиям */
 :root{color-scheme:dark;--bg:#110e1a;--bg2:#1a1527;--tip:#100010f2;--bd:#2d0a63;--bd2:#5b1fb8;--ink:#e9e4f5;--mut:#c3bbd6;--c:#fff;--u:#55ff55;--r:#5555ff;--e:#aa00aa;--l:#ffaa00;--m:#ff55ff;--d:#55ffff;--gold:#ffaa00}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -149,7 +149,7 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,3vw,40px);align-items:center}
 .hero h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}.hero h1 span{color:var(--mut)}
 .lead{color:var(--mut);margin:12px 0 18px;max-width:52ch}
-.big{display:flex;align-items:baseline;gap:12px}.big b{font-family:"Pixelify Sans";font-size:clamp(56px,9vw,96px);color:var(--gold);line-height:1;text-shadow:4px 4px 0 #3f2a00}
+.big{display:flex;align-items:baseline;gap:12px}.big b{font-family:Rubik,system-ui,sans-serif;font-weight:800;font-size:clamp(52px,8vw,84px);color:var(--gold);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
 .big small{color:var(--mut)}
 .xp{height:14px;background:#0a0712;border:2px solid #000;box-shadow:inset 0 0 0 1px #333;margin-top:8px}.xp i{display:block;height:100%;background:linear-gradient(#80ff20,#3c9a00);transition:width .4s}
 .br{display:grid;gap:10px;padding:18px;background:var(--tip);border:3px solid var(--bd);box-shadow:0 0 0 2px #000,inset 0 0 0 1px var(--bd2)}
