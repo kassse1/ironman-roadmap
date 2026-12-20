@@ -152,17 +152,17 @@ def fmt_dur(s):
 P=["HELMET","CHESTPLATE","LEGGINGS","BOOTS"]
 def setof(pref):return [f"{pref}_{p}" for p in P]
 SPEC={
-"mine":[("Кирка и дрель",[("lazy",None,None),("jungle",["JUNGLE_PICKAXE"],None),("drill1",["MITHRIL_DRILL_1"],None),("drill1b",["MITHRIL_DRILL_2"],None),("drill2",["TITANIUM_DRILL_1"],None),("drill2b",["TITANIUM_DRILL_2"],None),("drill2c",["TITANIUM_DRILL_3"],None),("drill2d",["TITANIUM_DRILL_4"],None),("divdrill",["DIVAN_DRILL"],None)]),
-        ("Броня",[("prosp",setof("MINER_OUTFIT"),"Prospector Armor"),("glacarm",setof("GLACITE"),"Glacite Armor"),("flame",setof("FLAME_BREAKER"),"Flamebreaker Armor"),("yog",setof("ARMOR_OF_YOG"),"Armor of Yog"),("sorrow",setof("SORROW"),"Sorrow Armor"),("divan",setof("DIVAN"),"Armor of Divan")]),
+"mine":[("Кирка и дрель",[("lazy",None,None),("mithpick",["MITHRIL_PICKAXE"],None),("jungle",["JUNGLE_PICKAXE"],None),("titpick",["REFINED_TITANIUM_PICKAXE"],None),("drill1",["MITHRIL_DRILL_1"],None),("drill1b",["MITHRIL_DRILL_2"],None),("drill2",["TITANIUM_DRILL_1"],None),("drill2b",["TITANIUM_DRILL_2"],None),("drill2c",["TITANIUM_DRILL_3"],None),("drill2d",["TITANIUM_DRILL_4"],None),("divdrill",["DIVAN_DRILL"],None)]),
+        ("Броня",[("prosp",setof("MINER_OUTFIT"),"Prospector Armor"),("glacarm",setof("GLACITE"),"Glacite Armor"),("mineral",["MINERAL_HELMET","MINERAL_CHESTPLATE","MINERAL_LEGGINGS","MINERAL_BOOTS"],"Mineral Armor"),("flame",setof("FLAME_BREAKER"),"Flamebreaker Armor"),("yog",setof("ARMOR_OF_YOG"),"Armor of Yog"),("sorrow",setof("SORROW"),"Sorrow Armor"),("divan",setof("DIVAN"),"Armor of Divan")]),
         ("Зоны и HotM",[("golem",None,None),("deepcav",None,None),("hotm3",None,None),("mithril",None,None),("gem",None,None),("glacite",None,None),("hotm10",None,None)])],
 "fish":[("Удочка",[("challrod",["CHALLENGE_ROD"],None),("champrod",["CHAMP_ROD"],None),("legrod",["LEGEND_ROD"],None),("seasrod",["ROD_OF_THE_SEA"],None)]),
         ("Броня",[("angler",setof("ANGLER"),"Angler Armor"),("sponge",setof("SPONGE"),"Sponge Armor"),("sharkscale",setof("SHARK_SCALE"),"Shark Scale Armor"),("diver",setof("DIVER"),"Diver's Armor"),("thunder",setof("THUNDER"),"Thunder Armor"),("magmalord",setof("MAGMA_LORD"),"Magma Lord Armor")]),
         ("Прогресс",[("fish1",None,None),("dolphin",None,None),("fish2",None,None),("fish3",None,None)])],
-"farm":[("Мотыга (пример: пшеница)",[("hoe1",["THEORETICAL_HOE_WHEAT_1"],None),("hoe2",["THEORETICAL_HOE_WHEAT_2"],None),("hoe3",["THEORETICAL_HOE_WHEAT_3"],None)]),
-        ("Броня",[("haymaker",setof("FARM_ARMOR"),"Haymaker Armor"),("sprout",setof("PUMPKIN"),"Sprout Armor"),("tater",setof("MELON"),"Tater Armor"),("cropie",setof("CROPIE"),"Cropie Armor"),("squash",setof("SQUASH"),"Squash Armor"),("fermento",setof("FERMENTO"),"Fermento Armor"),("helian",setof("HELIANTHUS"),"Helianthus Armor")]),
+"farm":[("Мотыга (пример: пшеница)",[("advhoe",["ADVANCED_GARDENING_HOE"],None),("hoe1",["THEORETICAL_HOE_WHEAT_1"],None),("hoe2",["THEORETICAL_HOE_WHEAT_2"],None),("hoe3",["THEORETICAL_HOE_WHEAT_3"],None)]),
+        ("Броня",[("haymaker",setof("FARM_ARMOR"),"Haymaker Armor"),("sprout",setof("PUMPKIN"),"Sprout Armor"),("tater",setof("MELON"),"Tater Armor"),("ranchers",["RANCHERS_BOOTS"],None),("cropie",setof("CROPIE"),"Cropie Armor"),("squash",setof("SQUASH"),"Squash Armor"),("fermento",setof("FERMENTO"),"Fermento Armor"),("helian",setof("HELIANTHUS"),"Helianthus Armor")]),
         ("Garden и Greenhouse",[("garden",None,None),("jacob",None,None),("beth",None,None),("skymart",None,None),("compost",None,None),("mut",None,None),("rose",None,None)])],
 "cmb":[("Оружие",[("cleaver",["CLEAVER"],None),("super",["SUPER_CLEAVER"],None),("hyper",["HYPER_CLEAVER"],None),("aote",["ASPECT_OF_THE_END"],None),("livid",["LIVID_DAGGER"],None),("giant",["GIANT_CLEAVER"],None),("sfury",["SHADOW_FURY"],None),("hyperion",["HYPERION"],None)]),
-        ("Броня",[("golemarm",setof("GOLEM_ARMOR"),"Golem Armor"),("tarantula",setof("TARANTULA"),"Tarantula Armor"),("shadowass",setof("SHADOW_ASSASSIN"),"Shadow Assassin Armor"),("primordial",setof("PRIMORDIAL"),"Primordial Armor"),("necron",setof("POWER_WITHER"),"Necron's Armor")]),
+        ("Броня",[("golemarm",setof("GOLEM_ARMOR"),"Golem Armor"),("enderarm",["END_HELMET","END_CHESTPLATE","END_LEGGINGS","END_BOOTS"],"Ender Armor"),("youngdrag",setof("YOUNG_DRAGON"),"Young Dragon Armor"),("unstdrag",setof("UNSTABLE_DRAGON"),"Unstable Dragon Armor"),("tarantula",setof("TARANTULA"),"Tarantula Armor"),("zsoldier",["ZOMBIE_SOLDIER_CHESTPLATE"],None),("shadowass",setof("SHADOW_ASSASSIN"),"Shadow Assassin Armor"),("primordial",setof("PRIMORDIAL"),"Primordial Armor"),("necron",setof("POWER_WITHER"),"Necron's Armor")]),
         ("Данжи",[("f13",None,None),("f45",None,None),("f6",None,None),("f7",None,None)])],
 "for":[("Топор",[("treecap",["TREECAPITATOR_AXE"],None)]),("Galatea",[("galatea",None,None),("agatha",None,None),("hunt",None,None),("chapters",None,None)])],
 "rift":[("Слейеры",[("revs",None,None),("orbs",None,None),("slay4",None,None),("vamp",None,None),("sven5",None,None),("t5",None,None)]),("Rift",[("rift",None,None)])]
@@ -180,6 +180,106 @@ for b,tracks in SPEC.items():
                 n["slot"]=SLOT.get(tn,"");n["b"]=b;NODES[tid]=n
             ids_out.append(tid)
         TR[b].append([tn,ids_out])
+# ---- resource sources ----
+def ingr(i):
+    r=recipe(i);return list(r[1].keys()) if r else []
+want=set()
+for n in NODES.values():
+    for row in n["rec"]:
+        k=row[2]
+        if k=="SKYBLOCK_COIN":continue
+        want.add(k)
+        for a in ingr(k):
+            want.add(a)
+            for b in ingr(a):want.add(b)
+gens={}
+for i,d in idx.items():
+    if i.endswith("_GENERATOR_1"):gens[clean(d["displayname"]).replace(" Minion I","").strip().lower()]=i
+for name,g in gens.items():
+    for i,d in idx.items():
+        if clean(d["displayname"]).lower()==name and not i.endswith("_GENERATOR_1"):want.add(i);break
+EXTRA=["WATER_LILY","SPONGE","INK_SACK","PRISMARINE_SHARD","PRISMARINE_CRYSTALS","MAGMA_FISH","HARD_STONE","MITHRIL_ORE","SULPHUR","SLIME_BALL","ENDER_PEARL","BLAZE_ROD","GHAST_TEAR","STRING","SPIDER_EYE","BONE","ROTTEN_FLESH","SULPHUR_ORE","GLACITE","UMBER","TUNGSTEN","YOGGIE","SORROW","SLUDGE_JUICE","TARANTULA_WEB","CROPIE","SQUASH","FERMENTO","JACOBS_TICKET","RUSTY_COIN","TREASURITE","GLACITE_JEWEL","DIVAN_FRAGMENT","SHARK_FIN","GREAT_WHITE_SHARK_TOOTH","TARANTULA_SILK"]
+want|=set(EXTRA)
+def pct(c):
+    m=re.match(r"([\d.]+)%",str(c or "100%"));return float(m.group(1))/100 if m else None
+DROPS={}
+for i,d in idx.items():
+    for r in d.get("recipes",[]):
+        if r.get("type")!="drops":continue
+        extra=[clean(x).strip(" -") for x in r.get("extra",[]) if clean(x).strip() and "Requirements" not in clean(x)]
+        for x in r.get("drops",[]):
+            tid,_,amt=x["id"].partition(":")
+            if tid not in want:continue
+            a=amt.split("-")[-1] if amt else "1"
+            try:a=int(float(a))
+            except:a=1
+            p=pct(x.get("chance"))
+            DROPS.setdefault(tid,[]).append({"m":clean(r.get("name") or d["displayname"]),"a":a,"c":x.get("chance") or "","e":(a*p) if p is not None else 0,"req":" · ".join(extra[:3]),"lv":r.get("level")})
+SRCDB={}
+for k in sorted(want):
+    ent={}
+    L=sorted(DROPS.get(k,[]),key=lambda x:-x["e"])
+    seen=set();top=[]
+    for x in L:
+        key=(x["m"],x["a"],x["c"])
+        if key in seen:continue
+        seen.add(key);top.append({kk:x[kk] for kk in("m","a","c","req","lv") if x[kk] not in (None,"")})
+        if len(top)>=4:break
+    if top:ent["d"]=top
+    g=gens.get(nm(k).lower())
+    if g:ent["min"]=1
+    shops=[s for s in SRC.get(k,[]) if s[0]=="npc"][:2]
+    if shops:ent["npc"]=[s[1]+": "+", ".join(f"{int(q) if q==int(q) else q}× {('монет' if c=='SKYBLOCK_COIN' else nm(c))}" for c,q in parse_cost(s[2])) for s in shops]
+    r=recipe(k)
+    if r and r[0]=="craft" and len(r[1])==1:
+        b,q=list(r[1].items())[0];ent["from"]=[b,int(q)]
+    if ent:ent["n"]=nm(k);SRCDB[k]=ent
+print("const SRCDB="+json.dumps(SRCDB,ensure_ascii=False,separators=(",",":"))+";")
 print("const NEU="+json.dumps(NODES,ensure_ascii=False)+";")
 print("const NEU_TRACKS="+json.dumps(TR,ensure_ascii=False)+";")
 print("const NEU_DATE="+json.dumps(sys.argv[2])+";")
+
+# ---- meta setups (ids resolved to names here) ----
+P4=lambda pre:[pre+"_HELMET",pre+"_CHESTPLATE",pre+"_LEGGINGS",pre+"_BOOTS"]
+def piece(i,*pres):return [p[i] for p in map(P4,pres)]
+META={
+"cmb":[
+ {"n":"Старт: до данжей","w":"Hub, Spider's Den, The End, F1–F2","tip":"Ender Armor в The End даёт двойные статы. Dragon Armor (Young — скорость, Unstable — крит) собирается из фрагментов драконов.","s":[
+  ["Оружие",["HYPER_CLEAVER","ASPECT_OF_THE_END","SUPER_CLEAVER","CLEAVER"]],
+  ["Шлем",piece(0,"UNSTABLE_DRAGON","YOUNG_DRAGON","END","GOLEM_ARMOR")],["Нагрудник",piece(1,"UNSTABLE_DRAGON","YOUNG_DRAGON","END","GOLEM_ARMOR")],
+  ["Поножи",piece(2,"UNSTABLE_DRAGON","YOUNG_DRAGON","END","GOLEM_ARMOR")],["Ботинки",piece(3,"UNSTABLE_DRAGON","YOUNG_DRAGON","END","GOLEM_ARMOR")]]},
+ {"n":"Ранние данжи F3–F6 (Berserk)","w":"Catacombs F3–F6","tip":"Мета: 3/4 Shadow Assassin + Zombie Soldier Chestplate. Части SA дают силу и крит-урон, а нагрудник Zombie Soldier — больше HP и защиты. Нет его — бери Zombie Knight Chestplate, он дешёвый и тоже с F3.","s":[
+  ["Оружие",["GIANT_CLEAVER","HYPER_CLEAVER"]],
+  ["Шлем",["SHADOW_ASSASSIN_HELMET"]],["Нагрудник",["ZOMBIE_SOLDIER_CHESTPLATE","SHADOW_ASSASSIN_CHESTPLATE","ZOMBIE_KNIGHT_CHESTPLATE"]],
+  ["Поножи",["SHADOW_ASSASSIN_LEGGINGS"]],["Ботинки",["SHADOW_ASSASSIN_BOOTS"]]]},
+ {"n":"Поздно: F7","w":"Catacombs F6–F7","tip":"Giant's Sword — гринди F6 с RNG Meter на него. Necron и Hyperion — только F7.","s":[
+  ["Оружие",["HYPERION","GIANTS_SWORD","GIANT_CLEAVER"]],["Шлем",["POWER_WITHER_HELMET"]],["Нагрудник",["POWER_WITHER_CHESTPLATE"]],["Поножи",["POWER_WITHER_LEGGINGS"]],["Ботинки",["POWER_WITHER_BOOTS"]]]}],
+"mine":[
+ {"n":"Старт: Dwarven Mines","w":"Royal Mines, коммишены, Mining Events","tip":"Glacite Armor носи до Crystal Hollows: Prospector лучше в самом начале, но быстро устаревает. Пет — Legendary Silverfish или Mithril Golem.","s":[
+  ["Кирка",["REFINED_TITANIUM_PICKAXE","TITANIUM_PICKAXE","MITHRIL_PICKAXE","RUSTY_TITANIUM_PICKAXE"]],
+  ["Шлем",piece(0,"GLACITE","MINER_OUTFIT")],["Нагрудник",piece(1,"GLACITE","MINER_OUTFIT")],["Поножи",piece(2,"GLACITE","MINER_OUTFIT")],["Ботинки",piece(3,"GLACITE","MINER_OUTFIT")]]},
+ {"n":"Crystal Hollows","w":"Jungle, Magma Fields, Mithril Deposits","tip":"В Magma Fields нужна Heat Resistance — Flamebreaker, потом Armor of Yog (из 160 Yoggie).","s":[
+  ["Дрель",["TITANIUM_DRILL_4","TITANIUM_DRILL_3","TITANIUM_DRILL_2","TITANIUM_DRILL_1","MITHRIL_DRILL_2","MITHRIL_DRILL_1","JUNGLE_PICKAXE"]],
+  ["Шлем",piece(0,"ARMOR_OF_YOG","FLAME_BREAKER")],["Нагрудник",piece(1,"ARMOR_OF_YOG","FLAME_BREAKER")],["Поножи",piece(2,"ARMOR_OF_YOG","FLAME_BREAKER")],["Ботинки",piece(3,"ARMOR_OF_YOG","FLAME_BREAKER")]]},
+ {"n":"Гемстоуны","w":"Crystal Hollows, Glacite Tunnels","tip":"Armor of Divan куётся из Divan Fragment (Mines of Divan) и Gemstone Mixture.","s":[
+  ["Дрель",["DIVAN_DRILL","TITANIUM_DRILL_4"]],["Шлем",piece(0,"DIVAN")],["Нагрудник",piece(1,"DIVAN")],["Поножи",piece(2,"DIVAN")],["Ботинки",piece(3,"DIVAN")]]}],
+"farm":[
+ {"n":"Старт Garden","w":"Garden, Hub","tip":"Advanced Gardening Hoe/Axe за Copper — у них уже есть Replenish, это главный инструмент, пока нет книг.","s":[
+  ["Инструмент",["THEORETICAL_HOE_WHEAT_3","THEORETICAL_HOE_WHEAT_2","THEORETICAL_HOE_WHEAT_1","ADVANCED_GARDENING_HOE"]],
+  ["Шлем",piece(0,"PUMPKIN","FARM_ARMOR")],["Нагрудник",piece(1,"PUMPKIN","FARM_ARMOR")],["Поножи",piece(2,"PUMPKIN","FARM_ARMOR")],["Ботинки",piece(3,"PUMPKIN","FARM_ARMOR")]]},
+ {"n":"Фарм-сет по гайду","w":"Garden","tip":"Порядок: 3/4 Tater (Melon) → Rancher's Boots (Farming 21) → 3/4 Cropie → 3/4 Squash → 3/4 Fermento → Fermento Boots. Helianthus — в последнюю очередь.","s":[
+  ["Шлем",piece(0,"FERMENTO","SQUASH","CROPIE","MELON")],["Нагрудник",piece(1,"FERMENTO","SQUASH","CROPIE","MELON")],["Поножи",piece(2,"FERMENTO","SQUASH","CROPIE","MELON")],["Ботинки",["FERMENTO_BOOTS","RANCHERS_BOOTS"]]]}],
+"fish":[
+ {"n":"Старт","w":"Backwater Bayou","tip":"Challenging Rod = обычная удочка + 8 Rusty Coin у Junker Joel. Rusty Coin — мусор с рыбалки в Bayou.","s":[
+  ["Удочка",["CHALLENGE_ROD"]],["Шлем",["ANGLER_HELMET"]],["Нагрудник",["ANGLER_CHESTPLATE"]],["Поножи",["ANGLER_LEGGINGS"]],["Ботинки",["ANGLER_BOOTS"]]]},
+ {"n":"Средний","w":"Backwater Bayou","tip":"Lily Pad для удочек быстрее всего с Bayou Sludge (Fishing 15). Sponge — покупай у Builder.","s":[
+  ["Удочка",["LEGEND_ROD","CHAMP_ROD"]],["Шлем",piece(0,"SPONGE")],["Нагрудник",piece(1,"SPONGE")],["Поножи",piece(2,"SPONGE")],["Ботинки",piece(3,"SPONGE")]]},
+ {"n":"Поздний","w":"Fishing Festival, Crimson Isle","tip":"Shark Scale — из Sponge Armor и Shark Fin (Fishing Festival). Thunder и Magma Lord — лава-рыбалка на Crimson Isle.","s":[
+  ["Удочка",["ROD_OF_THE_SEA"]],["Шлем",piece(0,"MAGMA_LORD","THUNDER","SHARK_SCALE")],["Нагрудник",piece(1,"MAGMA_LORD","THUNDER","SHARK_SCALE")],["Поножи",piece(2,"MAGMA_LORD","THUNDER","SHARK_SCALE")],["Ботинки",piece(3,"MAGMA_LORD","THUNDER","SHARK_SCALE")]]}]}
+miss=[]
+for b,L in META.items():
+    for m in L:
+        for sl in m["s"]:
+            sl.append([nm(i) if i in idx else (miss.append(i) or i) for i in sl[1]])
+if miss:sys.stderr.write("META missing: "+",".join(miss)+"\n")
+print("const META="+json.dumps(META,ensure_ascii=False,separators=(",",":"))+";")
