@@ -155,6 +155,10 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 .wl{color:inherit;text-decoration:none}.wl:hover{text-decoration:underline}
 .stp.cur .sb{background:#181c24;border-color:#3a414e}.stp.cur .dot{border-color:var(--acc);box-shadow:0 0 0 4px #f5b83d22}
 .nowb{background:var(--acc)!important}
+.anx{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 10px;padding:12px;border:1px solid var(--bd);border-left:3px solid var(--acc);border-radius:10px;background:#11141a}
+.anx .g{font-size:20px;color:var(--acc);align-self:center}.anx .nm{font-size:16px;font-weight:700}.anx p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.anx .ab{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.anx .ab>*{flex:1 1 140px;min-height:40px;font-size:14px}
+.pn{color:var(--mut);font-weight:500;font-size:14px;margin-left:2px;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -174,7 +178,7 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:7.5em minmax(0,1fr) 3em}}
 </style>
 <nav class="topbar" id="topbar" aria-label="Разделы"><div class="tb">
- <a class="brand" href="#home">♲ Ironman</a>
+ <a class="brand" href="#home">♲ Ironman<span id="profName" class="pn"></span></a>
  <div class="mini" title="Общий прогресс"><b id="miniP">0%</b><div class="xp"><i id="miniBar" style="width:0"></i></div></div>
  <div class="tabs" role="tablist">
   <button class="tab" data-v="home">Главная</button>
@@ -330,7 +334,8 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 <section class="band" style="padding-top:0" data-view="more" data-sub="sync"><div class="wrap panel">
  <h2 style="font-size:24px;margin-bottom:8px">Данные</h2>
  <p class="note" style="margin:0 0 12px">Прогресс хранится в этом браузере. Чтобы перенести его на другое устройство, сделай экспорт и вставь JSON там.</p>
- <div class="tools" style="margin:0"><button id="bExp">Экспорт / импорт</button><button id="bWipe">Сбросить всё</button></div>
+ <div class="tools" style="margin:0"><button id="bExp">Экспорт / импорт</button><button id="bResetP">Сбросить этот профиль</button><button id="bWipe">Сбросить всё</button></div>
+ <p class="note" id="slotSt"></p>
  <p class="note">Горячие клавиши: <b>1–5</b> — разделы (Главная, Задачи, Заработок, Аксессуары, Ещё), <b>/</b> — поиск, <b>Ctrl+Z</b> — отменить отметку.</p>
 </div></section>
 
@@ -648,7 +653,7 @@ const DAILY=[
 ["hop","Hoppity / Chocolate Factory","Pity ретроактивен: до 1 Mythic и 1 Divine"]
 ];
 const K="ironman-guide-v1";
-const DEF=()=>({mt:0,colDef:null,invP:{},elec:null,inv:null,apiAcc:[],apiAccT:0,ct:[],wk:[],acc:{},ar:{},accC:[],calc:{},cgC:[],log:[],hp:{},ach:{},nt:{daily:1,jacob:0,spooky:1},nk:{},ui:{sub:"daily",af:"all",hm:"p",cg:"yog",v:"home",cmp:0,fx:0,fS:"all",fB:"all",hide:0,ms:"now",mt:"all"},pin:{},done:{},res:{},daily:{},last:0,open:{e:1,m:1,l:0,x:0},notes:{},off:{},day:"",streak:0,best:0});
+const DEF=()=>({mt:0,pid:null,pname:"",slots:{},colDef:null,invP:{},elec:null,inv:null,apiAcc:[],apiAccT:0,ct:[],wk:[],acc:{},ar:{},accC:[],calc:{},cgC:[],log:[],hp:{},ach:{},nt:{daily:1,jacob:0,spooky:1},nk:{},ui:{sub:"daily",af:"all",hm:"p",cg:"yog",v:"home",cmp:0,fx:0,fS:"all",fB:"all",hide:0,ms:"now",mt:"all"},pin:{},done:{},res:{},daily:{},last:0,open:{e:1,m:1,l:0,x:0},notes:{},off:{},day:"",streak:0,best:0});
 let S=DEF();
 try{const v=JSON.parse(localStorage.getItem(K));if(v)S=Object.assign(S,v)}catch(e){}
 var lastSaved="";
@@ -662,6 +667,7 @@ const RN={c:"Common",u:"Uncommon",r:"Rare",e:"Epic",l:"Legendary",m:"Mythic",d:"
 
 function progress(){
  const d=T.filter(t=>S.done[t.id]).length,p=Math.round(d/T.length*100);
+ $("profName").textContent=S.pname?" · "+S.pname:"";
  $("miniP").textContent=p+"%";$("miniBar").style.width=p+"%";$("tbRoad").textContent=T.length-d;
  $("tot").textContent=p+"%";$("totn").textContent=`${d} из ${T.length} задач`;$("totbar").style.width=p+"%";
  $("branches").innerHTML=Object.entries(BR).map(([k,[n,c]])=>{const a=T.filter(t=>t.b===k),x=a.filter(t=>S.done[t.id]).length,q=a.length?Math.round(x/a.length*100):0;
@@ -816,7 +822,24 @@ function derive(p,uuid){
 }
 let PROF=[],UUID="";
 const smsg=(t,c)=>{const e=$("smsg");e.textContent=t;e.className="smsg "+(c||"")};
+// ---------- per-profile saves ----------
+const PF=["done","res","notes","acc","ar","accC","apiAcc","apiAccT","inv","invP","api","wk","calc","cgC","hp","log","ach","daily","day","streak","best","ct","colDef"];
+const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
+function switchProfile(pid,name){
+ if(!S.slots)S.slots={};
+ if(S.pid===pid){S.pname=name;return false}
+ const d=DEF();
+ if(S.pid){const keep={};PF.forEach(k=>keep[k]=clone(S[k]));S.slots[S.pid]=keep}
+ const sl=S.slots[pid];
+ if(sl){PF.forEach(k=>S[k]=clone(sl[k]!==undefined?sl[k]:d[k]))}
+ else if(S.pid){PF.forEach(k=>S[k]=clone(d[k]))}
+ else{["acc","ar","apiAcc","apiAccT","inv","invP","api"].forEach(k=>S[k]=clone(d[k]))}
+ S.pid=pid;S.pname=name;hist=[];return true;
+}
+function resetProfile(){const d=DEF();PF.forEach(k=>{if(k!=="colDef")S[k]=clone(d[k])});hist=[];save();all()}
+
 function applyProfile(p){
+ const switched=switchProfile(p.profile_id||p.cute_name||"p",p.cute_name||"?");
  try{const D=derive(p,UUID);S.api=D;let n=0;
   for(const id in AUTO)if(AUTO[id](D)&&!S.done[id]){S.done[id]=1;n++}
   coopRender(p);save();all();smsg(`Профиль ${D.name}${D.mode==="ironman"?" ♲":""} загружен. Новых авто-отметок: ${n}. Читаю сумку аксессуаров…`,"ok");
@@ -956,6 +979,7 @@ function ask(t,x,fn){$("ct").textContent=t;$("cx").textContent=x;pend=fn;$("conf
 $("cNo").onclick=()=>{$("confirm").classList.remove("on");pend=null};
 $("cYes").onclick=()=>{$("confirm").classList.remove("on");if(pend)pend();pend=null};
 $("bDaily").onclick=()=>{S.daily={};S.last=Date.now();save();daily()};
+$("bResetP").onclick=()=>ask("Сбросить текущий профиль?","Удалятся отметки, аксессуары, журнал и данные API только у "+(S.pname||"этого профиля")+". Другие профили не тронутся.",resetProfile);
 $("bWipe").onclick=()=>ask("Сбросить весь прогресс?","Все отметки задач, ресурсов и ежедневок будут удалены. Сначала сделай экспорт, если хочешь сохранить копию.",()=>{S=DEF();hist=[];save();all()});
 $("bExp").onclick=()=>{$("ta").value=JSON.stringify({v:1,date:new Date().toLocaleString("ru-RU"),state:S},null,1);$("msg").textContent="";$("modal").classList.add("on");$("ta").focus()};
 $("bClose").onclick=()=>$("modal").classList.remove("on");
@@ -1070,7 +1094,7 @@ const AF=[
 ];
 function accAll(){const L=[];
  if(OFF){const af={};AF.forEach(([f,src,eff,items])=>items.forEach(([id,n])=>af[n]={f,src,eff}));
-  OFF.L.forEach(x=>{const m=af[x.n];L.push({id:x.id,n:x.n,r:TMAP[x.t]||"c",u:false,f:m?m.f:famOf(x.n),grp:m?m.f:"other",src:m?m.src:"Остальные — официальный список Hypixel",eff:m?m.eff:2,tier:0})})}
+  OFF.L.forEach(x=>{const m=af[x.n];L.push({id:x.id,n:x.n,r:TMAP[x.t]||"c",u:false,f:m?m.f:famOf(x.n),grp:m?m.f:"other",src:m?m.src:"Остальные аксессуары (официальный список Hypixel)",eff:m?m.eff:2,tier:0})})}
  else AF.forEach(([f,src,eff,items])=>items.forEach(([id,n,r,u],i)=>L.push({id,n,r,u:!!u,f,src,eff,tier:i})));
  (S.accC||[]).forEach(a=>L.push({id:a.id,n:a.n,r:a.r,u:false,f:a.id,src:a.src||"своё",eff:2,tier:0,c:1}));(S.apiAcc||[]).forEach(a=>L.push({id:a.id,n:a.n,r:a.r,u:false,f:a.id,grp:"api",src:"Из сумки по API (нет в списке)",eff:2,tier:0,api:1}));return L}
 const accR=a=>{let r=S.ar[a.id]||a.r;const st=S.acc[a.id];if(st&&st.rc){const i=RO.indexOf(r);r=RO[Math.min(i+1,RO.length-1)]}return r};
@@ -1085,7 +1109,7 @@ function accRender(){
  $("accInfo").innerHTML=`Отмечено: ${own} предметов в ${Object.keys(fb).length} из ${fams} семейств.`+(S.api&&S.api.mp?` По API: <b>${S.api.mp} MP</b> (с учётом всех бонусов игры).`:"")+(S.apiAccT?`<br>Сумка прочитана из API: ${new Date(S.apiAccT).toLocaleString("ru-RU")}.`:"")+` <button data-v="sync" style="min-height:36px;font-size:13px;margin-top:6px">${S.apiAccT?"Обновить из API":"Отметить автоматически из API"}</button>`;
  const cand=L.filter(a=>!(S.acc[a.id]&&S.acc[a.id].o)).map(a=>({a,g:accMP(a)-(fb[a.f]||0)})).filter(x=>x.g>0).sort((x,y)=>y.g/y.a.eff-x.g/x.a.eff||y.g-x.g);
  const seen=new Set(),top=[];for(const x of cand){if(seen.has(x.a.f))continue;seen.add(x.a.f);top.push(x);if(top.length>=5)break}
- $("accNext").innerHTML=top.length?top.map(x=>`<div class="nxr"><b style="color:var(--gold)">+${x.g}</b><div><span class="nm ${accR(x.a)}">${esc(x.a.n)}</span><p>${esc(x.a.src)} · сложность ${x.a.eff} из 3</p></div><div class="acts" style="flex-direction:column"><a class="btn" href="${wikiUrl(x.a.n)}" target="_blank" rel="noopener">Как получить ↗</a><button data-anext="${x.a.id}">Уже есть</button></div></div>`).join(""):'<p class="note" style="margin:0">Всё из списка собрано. Добавь свои аксессуары внизу.</p>';
+ $("accNext").innerHTML=top.length?top.map(x=>`<div class="anx"><b class="g">+${x.g}</b><div class="t"><span class="nm ${accR(x.a)}">${esc(x.a.n)}</span><p>${x.a.src&&!/официальный список/.test(x.a.src)?esc(x.a.src)+" · ":""}сложность ${x.a.eff} из 3</p></div><div class="ab"><a class="btn" href="${wikiUrl(x.a.n)}" target="_blank" rel="noopener">Как получить ↗</a><button data-anext="${x.a.id}">Уже есть</button></div></div>`).join(""):'<p class="note" style="margin:0">Всё из списка собрано. Добавь свои аксессуары внизу.</p>';
  $("aflt").innerHTML=[["all","Все"],["no","Нет"],["own","Есть"],["q","Проверить редкость"]].map(([k,v])=>`<button class="chip" data-af="${k}" aria-pressed="${S.ui.af===k}">${v}</button>`).join("");
  const q=$("aq").value.trim().toLowerCase(),f=S.ui.af;
  const ok=a=>{const o=S.acc[a.id]&&S.acc[a.id].o;return(f==="all"||(f==="own"&&o)||(f==="no"&&!o)||(f==="q"&&a.u&&!S.ar[a.id]))&&(!q||(a.n+" "+a.src).toLowerCase().includes(q))};
@@ -1131,7 +1155,7 @@ async function accFromApi(m){
  if(!b||!b.data)return{err:"Сумка аксессуаров не пришла в ответе API — включи Inventory API в игре (Settings → API Settings)."};
  const root=await nbtRead(b.data),items=(root&&root.i||[]).filter(x=>x&&x.tag&&x.tag.ExtraAttributes);
  const L=accAll().filter(a=>!a.api);
- (S.apiAcc||[]).forEach(a=>delete S.acc[a.id]);S.apiAcc=[];
+ S.acc={};S.ar={};S.apiAcc=[];
  let matched=0;
  for(const x of items){
   const ea=x.tag.ExtraAttributes,id=String(ea.id||""),disp=x.tag.display||{},name=mcClean(disp.Name);
@@ -1464,6 +1488,7 @@ function coopRender(p){try{
 
 // ---------- extras render ----------
 function extras(){
+ try{const n=Object.keys(S.slots||{}).filter(k=>k!==S.pid).length;$("slotSt").textContent=S.pname?`Активный профиль: ${S.pname}. У каждого профиля своё отдельное сохранение${n?` (сохранено ещё: ${n})`:""}.`:"Профиль ещё не выбран: загрузи его через синхронизацию — у каждого профиля будет своё сохранение."}catch(e){}
  mayorRender();snap();wkRender();calRender();accRender();checkAch();
  const v=S.ui.v,sub=S.ui.sub;
  if(v==="more"){if(sub==="calc")calcRender();if(sub==="speed")speedRender();if(sub==="log")logRender();if(sub==="hist")histRender();if(sub==="ach")achRender();if(sub==="sync")notifRender()}
