@@ -100,6 +100,41 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 .tag.my{color:#9fe0ff;border-color:#1f4a63}.tag.wk{color:var(--d);border-color:#1f5a63}
 @media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.ar{grid-template-columns:auto minmax(0,1fr) 3em;}.ar select,.ar .rc{grid-column:2}.ar em{grid-row:1;grid-column:3}}
 @media(max-width:600px){.fm .r2{grid-template-columns:minmax(0,1fr)}.tbl.stack td{padding:3px 0;padding-inline-start:7em;border:0}.tbl.stack td.n{text-align:left}.tbl.stack .ci{max-width:none;text-align:left}}
+.brail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.brail::-webkit-scrollbar{display:none}
+.bb{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:4px 14px 4px 6px;border-radius:26px;border:2px solid #3a2d58;background:#150f22;text-align:left}
+.bb[aria-pressed=true]{border-color:var(--gold);background:#2a1f05}.bb b{font-size:14px;display:block;white-space:nowrap}.bb small{display:block;font-size:12px;color:var(--mut)}
+.ring{width:36px;height:36px;flex:none}
+.frow #bNewT{min-width:48px;font-size:22px;padding:0}.frow #bHide[aria-pressed=true]{background:var(--bd2);color:#fff}
+.bintro{padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#24164a,#150f22);border:1px solid #3a2d58}
+.bintro h2{font-size:24px}.bintro p{margin:6px 0 0;color:#d6cfe8;font-size:15px;line-height:1.5}
+.stg{margin-top:26px}.stgh{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px}.stgh h2{font-size:22px}.stgh span{color:var(--mut);font-size:14px}
+.sbar{flex:1 1 120px;height:8px;border-radius:4px;background:#2a2040;overflow:hidden;min-width:80px}.sbar i{display:block;height:100%;background:linear-gradient(90deg,#3c9a00,#80ff20)}
+.tl{display:grid}
+.stp{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;position:relative}
+.stp::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#2a2040}
+.stp:first-child::before{top:22px}.stp:last-child::before{bottom:auto;height:22px}.stp:only-child::before{display:none}
+.dot{position:relative;z-index:1;width:44px;height:44px;min-height:44px;border-radius:50%;border:3px solid #4a3a6e;background:#100c1a;padding:0;font-size:20px;font-weight:700;color:transparent;display:grid;place-items:center;transition:transform .15s}
+.dot:hover{border-color:var(--u);color:#3c6b2a}.dot:active{transform:scale(.92)}
+.stp.ok .dot{background:#2f8a00;border-color:var(--u);color:#fff}
+.stp.cur .dot{border-color:var(--gold);box-shadow:0 0 0 5px #ffaa0026}
+.sb{padding:8px 12px 12px;margin-bottom:10px;border-radius:12px;cursor:pointer;border:1px solid transparent;min-width:0}
+.sb:hover{background:#ffffff0a}.sb:focus-visible{outline:3px solid var(--d)}
+.stp.cur .sb{background:#1d1530;border-color:#5b1fb8}.stp.open .sb{background:#1a1428;border-color:#3a2d58;margin-bottom:0;border-radius:12px 12px 0 0}
+.sn{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.sn .nm{font-size:17px;cursor:pointer}
+.now{font-size:11.5px;font-weight:700;color:#1a1000;background:var(--gold);border-radius:10px;padding:2px 8px;letter-spacing:.02em}
+.sy{color:#cfc7e2;font-size:14.5px;margin-top:3px;line-height:1.45}
+.sc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sc .tag{font-size:12.5px}
+.stp.ok .nm{text-decoration:line-through;opacity:.65}.stp.ok .sy{opacity:.6}
+.sx{grid-column:2;margin:0 0 14px;padding:12px 14px 14px;border-radius:0 0 12px 12px;background:#1a1428;border:1px solid #3a2d58;border-top:1px dashed #3a2d58;display:grid;gap:12px}
+.sx dl{margin:0;display:grid;gap:6px;font-size:15px}.sx dt{font-weight:600;color:var(--mut);font-size:13.5px}.sx dd{margin:0}
+.sx textarea{width:100%;min-height:60px;font-size:15px;padding:8px;border-radius:8px;border:2px solid #3a2d58;background:#0d0a15;resize:vertical}
+.rl{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}.rl label{display:flex;gap:10px;align-items:center;min-height:38px;cursor:pointer;font-size:15px}.rl b{margin-left:auto;font-variant-numeric:tabular-nums}
+.dn{margin-top:6px}.dn>summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:22px;border:1px solid #22661f;color:var(--u);font-weight:600;list-style:none}.dn>summary::-webkit-details-marker{display:none}.dn[open]>summary{margin-bottom:10px}
+#road{padding-bottom:110px}.toast{bottom:96px}
+.nextbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:6;width:min(760px,calc(100% - 20px));display:flex;gap:8px;align-items:center;padding:8px 8px 8px 14px;border-radius:16px;background:#1d1233f5;border:2px solid var(--gold);box-shadow:0 10px 30px #000b}
+.nextbar .t{flex:1;min-width:0}.nextbar small{display:block;color:var(--gold);font-size:11.5px;font-weight:700;letter-spacing:.03em}.nextbar b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.nextbar button{min-height:44px;padding:0 12px;font-size:14.5px;white-space:nowrap}.nextbar .ok{background:#2f8a00;border-color:var(--u);color:#fff;font-weight:700}
+@media(max-width:760px){.nextbar{bottom:78px}.toast{bottom:160px}.stp{grid-template-columns:40px minmax(0,1fr);column-gap:10px}.dot{width:40px;height:40px;min-height:40px}.stp::before{left:19px}main[data-view=road] .fbar{position:static}.fbar .frow{flex-wrap:nowrap}.fbar .frow input[type=search]{flex:1 1 0}.fbar .frow #bHide,.fbar .frow #bNewT{flex:none}.nextbar button[data-go]{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -326,6 +361,14 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 </div></div>
 </section>
 
+<section class="band" data-view="more" data-sub="speed"><div class="wrap panel">
+ <h2 style="font-size:24px;margin-bottom:8px">Калькулятор скорости майнинга</h2>
+ <div class="fm" style="max-width:520px"><div class="r2"><label>Твой Mining Speed<input id="spIn" type="number" inputmode="numeric" min="0" placeholder="например 1800"></label><label>Блок<select id="spBlk"></select></label></div></div>
+ <div id="spMain" style="margin:14px 0"></div>
+ <div class="scroll" id="spOut"></div>
+ <p class="note">Формула: тиков на блок = 30 × прочность ÷ Mining Speed (округление, минимум 4 тика); при скорости от 60 × прочность блок ломается мгновенно. Прочность Ruby, Topaz, Jasper и Onyx — по патчу 0.27.3, остальные — по вики. «Следующий порог» — сколько скорости нужно, чтобы ломать на тик быстрее. Mining Spread и Pristine не учтены.</p>
+</div></section>
+
 <section class="band" data-view="more" data-sub="calc"><div class="wrap panel">
  <h2 style="font-size:24px;margin-bottom:8px">Калькулятор крафтов</h2>
  <p class="note" style="margin:0 0 10px">Выбери цель и впиши, сколько добываешь в час. «Есть» подставляется из мешков и инвентаря после синхронизации с API (метка «из API»); впиши число сам, чтобы заменить.</p><p class="note" id="invSt" style="margin:0 0 10px"></p>
@@ -387,16 +430,14 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 
 <main data-view="road">
 <div class="fbar"><div class="in">
- <div class="frow"><input type="search" id="q" placeholder="Предмет, NPC, заметка… ( / )" aria-label="Поиск"><button id="bFx" aria-pressed="false">Фильтры</button><button id="bCmp" aria-pressed="false">Компактно</button><button id="bNewT">+ Задача</button></div>
+ <div class="brail" id="brs" role="group" aria-label="Ветка"></div>
+ <div class="frow"><input type="search" id="q" placeholder="Поиск: предмет, NPC, заметка…" aria-label="Поиск"><button id="bHide" aria-pressed="false" title="Скрыть выполненные">Скрыть ✓</button><button id="bNewT" title="Своя задача">+</button></div>
  <div class="chips" id="stages" role="group" aria-label="Стадия"></div>
- <div class="fx" id="fx" hidden>
-  <div class="chips" id="brs" role="group" aria-label="Ветка"></div>
-  <label class="sw" style="min-height:36px"><input type="checkbox" id="hide"> Скрыть блок «Выполнено»</label>
-  <p class="note" style="margin:0">Метка <b style="color:var(--l)">⚠ проверить</b> — механика из задания, которую не удалось подтвердить по вики.</p>
- </div>
+ <input type="checkbox" id="hide" hidden>
  <div class="fcount" id="fcount"></div>
 </div></div>
-<div class="band" style="padding-top:8px"><div class="wrap" id="road"></div>
+<div class="band" style="padding-top:12px"><div class="wrap"><div class="bintro" id="bintro"></div><div id="road"></div></div>
+<div class="nextbar" id="nextbar"></div>
 <div class="wrap foot">Источники: Hypixel SkyBlock Wiki (Ironman, Shop, Jungle Pickaxe, Armor of Yog, Crop Analyzer, Super/Hyper Cleaver, Moonglade Marsh), патчноуты 0.23.5 и 0.24. Цифры могут меняться с патчами — сверяйся с <a href="https://hypixelskyblock.minecraft.wiki/">вики</a>.</div></div></main>
 
 <style>
@@ -599,10 +640,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const num=n=>n.toLocaleString("ru-RU");
 const RN={c:"Common",u:"Uncommon",r:"Rare",e:"Epic",l:"Legendary",m:"Mythic",d:"Divine"};
 
-function chips(){
- $("stages").innerHTML=[["all","Все стадии"],...Object.entries(ST)].map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${fS===k}">${v}</button>`).join("");
- $("brs").innerHTML=[["all","Все ветки"],...Object.entries(BR).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button class="chip" data-b="${k}" aria-pressed="${fB===k}">${v}</button>`).join("");
-}
 function progress(){
  const d=T.filter(t=>S.done[t.id]).length,p=Math.round(d/T.length*100);
  $("miniP").textContent=p+"%";$("miniBar").style.width=p+"%";$("tbRoad").textContent=T.length-d;
@@ -610,42 +647,73 @@ function progress(){
  $("branches").innerHTML=Object.entries(BR).map(([k,[n,c]])=>{const a=T.filter(t=>t.b===k),x=a.filter(t=>S.done[t.id]).length,q=a.length?Math.round(x/a.length*100):0;
   return `<button class="brow" data-b="${k}" title="Показать только эту ветку"><span>${n}</span><div class="bar"><i style="width:${q}%;background:${c}"></i></div><em>${x}/${a.length}</em></button>`}).join("");
 }
-function card(t){
- const res=t.res?`<details class="res"${S.open["r"+t.id]?" open":""} data-r="${t.id}"><summary>Ресурсы для крафта (${t.res.length})</summary><ul>${t.res.map((r,i)=>`<li><label><input type="checkbox" data-res="${t.id}:${i}"${S.res[t.id+":"+i]?" checked":""}>${esc(r[0])}<b>${num(r[1])}</b></label></li>`).join("")}</ul></details>`:"";
- const note=S.notes[t.id]||"";
- return `<article class="tip${S.done[t.id]?" done":""}" id="c-${t.id}"><div class="top"><input type="checkbox" id="t-${t.id}" data-t="${t.id}"${S.done[t.id]?" checked":""}><label class="nm ${t.r}" for="t-${t.id}">${esc(t.n)}</label></div>
- <div class="meta">${t.c?'<span class="tag my">своя</span>':""}${S.wk.includes(t.id)?'<span class="tag wk">цель недели</span>':""}${KEY.has(t.id)?'<span class="tag k">★ ключевое</span>':""}<span class="tag ${t.r}">${RN[t.r]}</span><span class="tag">${BR[t.b][0]}</span>${t.w?'<span class="tag w">⚠ проверить</span>':""}${apiTags(t.id)}${note?'<span class="tag n">заметка</span>':""}</div>
- <dl><dt>Зачем</dt><dd>${esc(t.y)}</dd></dl>
- <details class="more"${S.open["m"+t.id]?" open":""} data-m="${t.id}"><summary>Как получить, требования${t.res?", ресурсы":""} и заметка</summary><div>
- <dl><dt>Как получить</dt><dd>${esc(t.h)}</dd><dt>Требования</dt><dd>${esc(t.q)}</dd></dl>${res}
- <textarea data-note="${t.id}" placeholder="Твоя заметка: где лежит, сколько осталось…" aria-label="Заметка">${esc(note)}</textarea>
- <div class="acts"><button data-wk="${t.id}" aria-pressed="${S.wk.includes(t.id)}">${S.wk.includes(t.id)?"Убрать из целей недели":"В цели недели"}</button>${t.c?`<button data-del="${t.id}">Удалить задачу</button>`:""}</div></div></details></article>`;
-}
 function next(){
  const si={e:0,m:1,l:2,x:3},D=S.api;
  const sc=t=>si[t.s]*100-(KEY.has(t.id)?30:0)-(D&&REQ[t.id]&&REQ[t.id](D)?20:0)+(D&&REQ[t.id]&&!REQ[t.id](D)?40:0)+(t.w?15:0)+T.indexOf(t)*0.01;
  const L=T.filter(t=>!S.done[t.id]).sort((a,b)=>sc(a)-sc(b)).slice(0,4);
  $("next").innerHTML=L.length?L.map(t=>`<div class="nxr"><input type="checkbox" data-t="${t.id}" aria-label="Выполнено: ${esc(t.n)}"><div><span class="nm ${t.r}">${esc(t.n)}</span> <span class="tag">${ST[t.s]}</span>${KEY.has(t.id)?' <span class="tag k">★</span>':""}<p>${esc(t.y)}</p></div><button data-go="${t.id}">К карточке</button></div>`).join(""):'<p class="sub" style="color:var(--u)">Все задачи выполнены. Ты прошёл Ironman-роадмап.</p>';
 }
+const PRI={lazy:-40,golem:-39,deepcav:-38,prosp:-37,hotm3:-36,jungle:-35,compactor:-5,fish1:-3,dolphin:-2};
+const ordered=L=>L.slice().sort((a,b)=>(PRI[a.id]||0)-(PRI[b.id]||0)||T.indexOf(a)-T.indexOf(b));
+const BRI={
+ all:["Весь путь Ironman","Выбери ветку сверху — она откроется как пошаговый гайд. Ставь отметки кружком слева, нажми на шаг, чтобы увидеть детали."],
+ mine:["Путь майнинга","Lazy Miner → Golemforge → Deep Caverns → Dwarven Mines и HotM → Jungle Pickaxe → Crystal Hollows → Flamebreaker → Yog → Gemstones → Divan → Glacite.",'<button data-v="speed">Калькулятор скорости майнинга</button><button data-v="calc">Калькулятор крафтов</button>'],
+ farm:["Путь фарминга","Wheat → Garden и визитёры → Jacob's Contests → Beth и Crop Analyzer → рефорджи и Copper → Greenhouse-мутации → Rose Dragon."],
+ cmb:["Путь боёвки и данжей","Cleaver → Super Cleaver → F1–F3 → Hyper Cleaver → F4–F5 → Bestiary → F6 и Giant's Sword → Giant Cleaver → F7 и Master Mode."],
+ for:["Путь форейджинга","Galatea и Heart of the Forest → Agatha's Contest каждый день → Hunting и шарды → все главы Moonglade Marsh."],
+ rift:["Путь Rift и слейеров","Rift → Revenant и Tarantula → Power Orbs → Sven и Voidgloom → Vampire → Slayers T5 и Sven Packmaster."],
+ fish:["Путь рыбалки","Главы Gerald на Fishing Outpost → Hub Fishing Challenge → Trophy Fishing у Odger → сезонная рыбалка."],
+ acc:["Путь аксессуаров","Лёгкие таланты из коллекций → слоты через Redstone и Jacobus → квестовые таланты → Maxwell → Enrichments → максимум MP.",'<button data-v="acc">Открыть аксессуары</button>'],
+ eco:["Деньги и база","Booster Cookie, миньоны, банк, компакторы и Experimentation Table — фундамент, на котором держится всё остальное.",'<button data-v="money">Способы заработка</button>']
+};
+const ring=(p,c)=>`<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#2a2040" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(p*94.25/100).toFixed(1)} 94.25" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#e9e4f5">${p}</text></svg>`;
+function chips(){
+ $("stages").innerHTML=[["all","Все стадии"],...Object.entries(ST)].map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${fS===k}">${v}</button>`).join("");
+ const B=[["all","Всё","#ffaa00"],...Object.entries(BR).map(([k,v])=>[k,v[0],v[1]])];
+ $("brs").innerHTML=B.map(([k,n,c])=>{const a=k==="all"?T:T.filter(t=>t.b===k),x=a.filter(t=>S.done[t.id]).length,p=a.length?Math.round(x/a.length*100):0;
+  return `<button class="bb" data-b="${k}" aria-pressed="${fB===k}">${ring(p,c)}<span><b>${esc(n.split(" / ")[0])}</b><small>${x}/${a.length}</small></span></button>`}).join("");
+}
+const shortY=y=>{const m=String(y).match(/^.*?[.!?](\s|$)/);return m?m[0].trim():y};
+function curStep(L){return L.find(t=>!S.done[t.id])}
+function row(t,cur){
+ const ok=!!S.done[t.id],op=S.ui.op===t.id,note=S.notes[t.id]||"";
+ const res=t.res?`<div><b style="font-size:13.5px;color:var(--mut)">Ресурсы</b><ul class="rl">${t.res.map((r,i)=>`<li><label><input type="checkbox" data-res="${t.id}:${i}"${S.res[t.id+":"+i]?" checked":""}>${esc(r[0])}<b>${num(r[1])}</b></label></li>`).join("")}</ul></div>`:"";
+ const tags=`${KEY.has(t.id)?'<span class="tag k">★ ключевое</span>':""}${t.w?'<span class="tag w">⚠ проверить</span>':""}${apiTags(t.id)}${t.res?`<span class="tag">ресурсы ${t.res.filter((r,i)=>S.res[t.id+":"+i]).length}/${t.res.length}</span>`:""}${S.wk.includes(t.id)?'<span class="tag wk">цель недели</span>':""}${note?'<span class="tag n">заметка</span>':""}${t.c?'<span class="tag my">своя</span>':""}${fB==="all"?`<span class="tag">${esc(BR[t.b][0])}</span>`:""}`;
+ return `<div class="stp${ok?" ok":""}${cur?" cur":""}${op?" open":""}" id="c-${t.id}">
+ <button class="dot" data-tg="${t.id}" aria-label="${ok?"Снять отметку":"Отметить выполненным"}: ${esc(t.n)}" aria-pressed="${ok}">✓</button>
+ <div class="sb" data-op="${t.id}" role="button" tabindex="0" aria-expanded="${op}"><div class="sn"><span class="nm ${t.r}">${esc(t.n)}</span>${cur?'<span class="now">сейчас</span>':""}</div>
+ <div class="sy">${esc(op?t.y:shortY(t.y))}</div>${tags?`<div class="sc">${tags}</div>`:""}</div>
+ ${op?`<div class="sx"><dl><dt>Как получить</dt><dd>${esc(t.h)}</dd><dt>Требования</dt><dd>${esc(t.q)}</dd></dl>${res}
+ <textarea data-note="${t.id}" placeholder="Заметка: где лежит, сколько осталось…" aria-label="Заметка">${esc(note)}</textarea>
+ <div class="acts"><button data-tg="${t.id}">${ok?"Снять отметку":"✓ Выполнено"}</button><button data-wk="${t.id}" aria-pressed="${S.wk.includes(t.id)}">${S.wk.includes(t.id)?"Убрать из целей недели":"В цели недели"}</button>${t.c?`<button data-del="${t.id}">Удалить</button>`:""}</div></div>`:""}
+ </div>`;
+}
 function road(){
  const q=$("q").value.trim().toLowerCase(),hide=$("hide").checked;
+ const bi=BRI[fB]||BRI.all;
+ $("bintro").innerHTML=`<h2>${bi[0]}</h2><p>${bi[1]}</p>${bi[2]?`<div class="tools" style="margin-top:10px">${bi[2]}</div>`:""}`;
+ const match=t=>(fB==="all"||t.b===fB)&&(!q||(t.n+" "+t.y+" "+t.h+" "+t.q+" "+(t.res||[]).map(r=>r[0]).join(" ")+" "+(S.notes[t.id]||"")+" "+BR[t.b][0]).toLowerCase().includes(q));
+ const flat=ordered(T.filter(match)).sort((a,b)=>"emlx".indexOf(a.s)-"emlx".indexOf(b.s));
+ const cur=curStep(flat);
  let html="",any=0;
  for(const [k,name] of Object.entries(ST)){
   if(fS!=="all"&&fS!==k)continue;
-  const all=T.filter(t=>t.s===k),done=all.filter(t=>S.done[t.id]).length;
-  const match=t=>(fB==="all"||t.b===fB)&&(!q||(t.n+" "+t.y+" "+t.h+" "+t.q+" "+(t.res||[]).map(r=>r[0]).join(" ")+" "+(S.notes[t.id]||"")+" "+BR[t.b][0]).toLowerCase().includes(q));
-  const todo=all.filter(t=>!S.done[t.id]&&match(t)),fin=hide?[]:all.filter(t=>S.done[t.id]&&match(t));
-  if(!todo.length&&!fin.length)continue;any=1;
-  const open=q||fS!=="all"||S.open[k],dOpen=q||S.open["d"+k];
-  const todoHtml=todo.length?`<p class="sub">Осталось: <b>${todo.length}</b></p><div class="list">${todo.map(card).join("")}</div>`:`<p class="sub" style="color:var(--u)">Всё в этой стадии выполнено ✔</p>`;
-  const finHtml=fin.length?`<details class="donebox" data-dn="${k}"${dOpen?" open":""}><summary>Выполнено: ${fin.length}</summary><div class="list">${fin.map(card).join("")}</div></details>`:"";
-  html+=`<details class="stage${done===all.length?" full":""}" data-st="${k}"${open?" open":""}><summary><h2>${name}</h2><span>${done}/${all.length} · ${STD[k]}</span></summary>${todoHtml}${finHtml}</details>`;
+  const L=flat.filter(t=>t.s===k);if(!L.length)continue;any=1;
+  const todo=L.filter(t=>!S.done[t.id]),fin=L.filter(t=>S.done[t.id]),p=Math.round(fin.length/L.length*100);
+  const dOpen=q||S.open["d"+k];
+  html+=`<section class="stg"><div class="stgh"><h2${todo.length?"":' style="color:var(--gold)"'}>${name}</h2><span>${fin.length}/${L.length}${todo.length?"":" · пройдено ✔"}</span><div class="sbar"><i style="width:${p}%"></i></div></div>
+  ${todo.length?`<div class="tl">${todo.map(t=>row(t,t===cur)).join("")}</div>`:""}
+  ${fin.length&&!hide?`<details class="dn" data-dn="${k}"${dOpen?" open":""}><summary>✓ Выполнено: ${fin.length}</summary><div class="tl">${fin.map(t=>row(t,false)).join("")}</div></details>`:""}</section>`;
  }
- S.ui.fS=fS;S.ui.fB=fB;S.ui.hide=$("hide").checked?1:0;save();
- const vis=T.filter(t=>(fS==="all"||t.s===fS)&&(fB==="all"||t.b===fB)),vd=vis.filter(t=>S.done[t.id]).length;
- $("fcount").textContent=`Показано: ${vis.length} задач · выполнено ${vd}`+(fB!=="all"?` · ветка «${BR[fB][0]}»`:"")+(q?` · поиск «${$("q").value.trim()}»`:"");
- $("road").innerHTML=any?html:`<p class="empty">Ничего не найдено. Измени поиск или фильтры.</p>`;
+ S.ui.fS=fS;S.ui.fB=fB;S.ui.hide=hide?1:0;save();
+ $("fcount").textContent=q?`Найдено: ${flat.length}`:"";
+ $("road").innerHTML=any?html:`<p class="empty">Ничего не найдено. Измени поиск или ветку.</p>`;
+ $("bHide").setAttribute("aria-pressed",hide);
+ $("nextbar").innerHTML=cur?`<div class="t"><small>СЛЕДУЮЩИЙ ШАГ${fB!=="all"?" · "+esc(BR[fB][0]):""}</small><b class="${cur.r}">${esc(cur.n)}</b></div><button data-go="${cur.id}">Открыть</button><button class="ok" data-tg="${cur.id}">✓ Готово</button>`:'<div class="t"><small>ВЕТКА ПРОЙДЕНА</small><b>Всё выполнено ✔</b></div>';
 }
+document.addEventListener("click",e=>{const sb=e.target.closest("[data-op]");if(!sb)return;const id=sb.dataset.op;S.ui.op=S.ui.op===id?null:id;save();road();const c=$("c-"+id);if(c&&S.ui.op){const r=c.getBoundingClientRect();if(r.top<100||r.top>innerHeight-200)c.scrollIntoView({behavior:"smooth",block:"center"})}});
+document.addEventListener("keydown",e=>{const sb=e.target.closest&&e.target.closest("[data-op]");if(sb&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sb.click()}});
+
 let dEdit=false;
 const utcKey=d=>d.toISOString().slice(0,10);
 const onD=()=>DAILY.filter(d=>!S.off[d[0]]);
@@ -796,6 +864,7 @@ document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.s){fS=b.dataset.s;chips();road()}
  if(b.dataset.v){go(b.dataset.v);return}
+ if(b.dataset.tg){setDone(b.dataset.tg,!S.done[b.dataset.tg]);return}
  if(b.dataset.ms){S.ui.ms=b.dataset.ms;save();money();return}
  if(b.dataset.wk){const i=S.wk.indexOf(b.dataset.wk);i>=0?S.wk.splice(i,1):S.wk.push(b.dataset.wk);save();road();extras();return}
  if(b.dataset.del){const id=b.dataset.del;S.ct=S.ct.filter(t=>t.id!==id);delete S.done[id];S.wk=S.wk.filter(x=>x!==id);save();all();return}
@@ -811,12 +880,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.dataset.mt){S.ui.mt=b.dataset.mt;save();money();return}
  if(b.dataset.pin){S.pin[b.dataset.pin]=S.pin[b.dataset.pin]?undefined:1;save();money();return}
  if(b.dataset.b){if(b.classList.contains("brow"))go("road");fB=fB===b.dataset.b&&b.classList.contains("brow")?"all":b.dataset.b;chips();road();}
- if(b.dataset.go){go("road");fS="all";fB="all";$("q").value="";S.open[T.find(t=>t.id===b.dataset.go).s]=1;chips();road();const c=$("c-"+b.dataset.go);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.style.outline="3px solid var(--gold)";setTimeout(()=>c.style.outline="",1800)}}
+ if(b.dataset.go){go("road");S.ui.op=b.dataset.go;fS="all";fB="all";$("q").value="";S.open[T.find(t=>t.id===b.dataset.go).s]=1;chips();road();const c=$("c-"+b.dataset.go);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.style.outline="3px solid var(--gold)";setTimeout(()=>c.style.outline="",1800)}}
  if(b.dataset.off){S.off[b.dataset.off]=S.off[b.dataset.off]?undefined:1;save();daily()}
 });
 let hist=[],tt=0,nt=0;
-const VIEWS=["home","road","money","acc","more"],SUBS=["daily","calc","log","cal","hist","ach","sync"];
-const SUBN={daily:"Ежедневки",calc:"Калькулятор",log:"Журнал фарма",cal:"Календарь",hist:"История",ach:"Достижения",sync:"Профиль и данные"};
+const VIEWS=["home","road","money","acc","more"],SUBS=["daily","calc","speed","log","cal","hist","ach","sync"];
+const SUBN={daily:"Ежедневки",calc:"Калькулятор",speed:"Скорость майнинга",log:"Журнал фарма",cal:"Календарь",hist:"История",ach:"Достижения",sync:"Профиль и данные"};
 function go(v,keep){
  let sub=null;if(SUBS.includes(v)){sub=v;v="more"}
  if(!VIEWS.includes(v))v="home";
@@ -832,12 +901,9 @@ function go(v,keep){
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
 const tbh=()=>document.documentElement.style.setProperty("--tbh",$("topbar").offsetHeight+"px");
 new ResizeObserver(tbh).observe($("topbar"));
-function ui(){
- $("road").classList.toggle("compact",!!S.ui.cmp);$("bCmp").setAttribute("aria-pressed",!!S.ui.cmp);
- $("fx").hidden=!S.ui.fx;$("bFx").setAttribute("aria-pressed",!!S.ui.fx);$("hide").checked=!!S.ui.hide;
-}
-$("bCmp").onclick=()=>{S.ui.cmp=S.ui.cmp?0:1;save();ui()};
-$("bFx").onclick=()=>{S.ui.fx=S.ui.fx?0:1;save();ui()};
+function ui(){$("hide").checked=!!S.ui.hide;if(S.ui.msp)$("spIn").value=S.ui.msp}
+$("bHide").onclick=()=>{$("hide").checked=!$("hide").checked;road()};
+$("spIn").addEventListener("input",speedRender);$("spBlk").addEventListener("change",e=>{S.ui.blk=e.target.value;speedRender()});
 function setDone(id,v){
  hist.push([id,S.done[id]]);if(hist.length>50)hist.shift();
  S.done[id]=v||undefined;save();progress();road();next();money();extras();
@@ -1152,6 +1218,18 @@ function saveRender(){
  +(have==null?'<p class="note" style="margin:0">Синхронизируйся с API, чтобы подставить твои монеты (кошелёк + банк).</p>':"")+(!br?'<p class="note" style="margin:0">Запиши хотя бы одну сессию в «Журнал фарма» — посчитаю время по твоему реальному доходу.</p>':"");
 }
 
+// ---------- mining speed calculator ----------
+const BLK=[["Hard Stone",50],["Mithril (серый)",500],["Mithril (зелёный)",800],["Mithril (синий)",1500],["Titanium",2000],["Ruby",2500],["Amber",3000],["Amethyst",3000],["Jade",3000],["Sapphire",3000],["Opal",3000],["Topaz",3500],["Jasper",4000],["Onyx",4000],["Aquamarine",5200],["Citrine",5200],["Peridot",5200],["Umber",5600],["Tungsten",5600],["Glacite",6000]];
+function brk(spd,str){if(spd<=0)return null;if(spd>=60*str)return{t:1,insta:1};const t=Math.max(4,Math.round(30*str/spd));let nx=null;if(t>4){nx=Math.floor(30*str/(t-0.5))+1}else nx=60*str;return{t,nx}}
+function speedRender(){
+ const el=$("spOut");if(!el)return;const spd=Math.max(0,+$("spIn").value||0);S.ui.msp=spd;save();
+ const pick=S.ui.blk||"Topaz";
+ $("spBlk").innerHTML=BLK.map(([n])=>`<option${n===pick?" selected":""}>${n}</option>`).join("");
+ const b=BLK.find(x=>x[0]===pick)||BLK[0],r=brk(spd,b[1]);
+ $("spMain").innerHTML=r?`<div class="big2">${r.insta?"мгновенно":(r.t/20).toFixed(2)+" с"}</div><p class="note" style="margin:6px 0 0">${esc(b[0])} (прочность ${num(b[1])}): ${r.insta?"ломается без задержки":`${r.t} тиков на блок ≈ ${Math.round(1200/r.t)} блоков в минуту`}${r.nx&&!r.insta?` · до ${r.t>4?r.t-1+" тиков":"мгновенного"} нужно <b>${num(r.nx)}</b> Mining Speed (ещё +${num(Math.max(0,r.nx-spd))})`:""}</p>`:'<p class="note">Впиши свой Mining Speed (смотри в /stats).</p>';
+ el.innerHTML=`<table class="tbl stack"><thead><tr><th>Блок</th><th class="n">Прочность</th><th class="n">Тиков</th><th class="n">Блоков/мин</th><th class="n">Следующий порог</th></tr></thead><tbody>${BLK.map(([n,s])=>{const x=brk(spd,s);return `<tr${n===pick?' class="best"':""}><td data-l="Блок">${n}</td><td data-l="Прочность" class="n">${num(s)}</td><td data-l="Тиков" class="n">${x?(x.insta?"мгновенно":x.t):"—"}</td><td data-l="Блоков/мин" class="n">${x?(x.insta?"—":Math.round(1200/x.t)):"—"}</td><td data-l="Порог" class="n">${x&&!x.insta?num(x.nx)+(x.t>4?" → "+(x.t-1)+" т.":" → мгновенно"):"—"}</td></tr>`}).join("")}</tbody></table>`;
+}
+
 // ---------- craft calculator ----------
 const CG=[
  {id:"yog",n:"Yog Armor",res:[["Yoggie",160],["Hard Stone",276480]]},
@@ -1257,7 +1335,7 @@ function coopRender(p){try{
 function extras(){
  mayorRender();snap();wkRender();calRender();accRender();checkAch();
  const v=S.ui.v,sub=S.ui.sub;
- if(v==="more"){if(sub==="calc")calcRender();if(sub==="log")logRender();if(sub==="hist")histRender();if(sub==="ach")achRender();if(sub==="sync")notifRender()}
+ if(v==="more"){if(sub==="calc")calcRender();if(sub==="speed")speedRender();if(sub==="log")logRender();if(sub==="hist")histRender();if(sub==="ach")achRender();if(sub==="sync")notifRender()}
 }
 document.addEventListener("change",e=>{const el=e.target,d=el.dataset||{};
  if(d.ao){S.acc[d.ao]=Object.assign({},S.acc[d.ao],{o:el.checked?1:0});save();accRender();checkAch()}
