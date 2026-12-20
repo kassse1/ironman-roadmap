@@ -263,6 +263,41 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 .bench output{display:block;margin-top:12px;color:#80dfbf}
 .srcLink{font-size:14px}
 @media(max-width:600px){.topicBar button{font-size:13px;padding:7px 10px}.pairs{margin:12px 0}.pairs>div{padding:12px}.tactic p{font-size:15px}.tactic h2{font-size:23px}.methods button{padding:15px}.methods b{font-size:18px}}
+.eta{color:#ffd17c;font-weight:600}#labGoal{width:100%;min-height:44px;padding:10px;border-radius:9px;font-size:16px;margin-top:5px}#runDialog{width:min(470px,94vw);max-height:90dvh;overflow:auto;background:#131b26;color:#edf4ff;border:1px solid #385267;border-radius:20px;padding:22px}
+#runDialog::backdrop{background:#05090dd9}
+#runDialog label,#measure label{color:#b5c4d7;display:block;font-size:14px;margin:12px 0 0}
+#runDialog input,#runDialog select,#labUnit{display:block;width:100%;padding:10px;margin-top:4px;border-radius:9px;background:#0c131e;color:#fff;border:1px solid #344558;font-size:16px;min-height:44px}
+.fastHead,.shortcut,.clockArea,.sample>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fastHead h2,.fastHead b{font-size:21px;margin:0}
+.clockArea{background:#0b131a;margin-top:16px;padding:12px;border-radius:12px}
+#readout,#liveRun{font-variant-numeric:tabular-nums;color:#8cf4cf}
+#liveRun{font-size:13px;white-space:nowrap;min-height:36px;padding:6px 9px;border-color:#385c55;flex-shrink:0}
+#readout{font-size:clamp(23px,6vw,34px);font-weight:700}
+#runError,#storageError{color:#ffb07c;font-size:14px}
+#storageError{padding:10px;text-align:center;background:#361f13}
+.runFields,.labTools,.period{display:flex;gap:8px;flex-wrap:wrap}
+.runFields label{flex:1}
+.labTools,.period{margin:12px 0}
+.labTools button,.period button,.fastHead button,.shortcut button,.sample button{font-size:14px;min-height:38px;padding:7px 11px}
+.labTools [aria-pressed=true],.period [aria-pressed=true]{border-color:#ce9b45;color:#ffd484;background:#332a1a}
+.shortcut,.sample{border-top:1px solid #2c3949;padding:12px 0;overflow-wrap:anywhere}
+.shortcut button:first-child{color:#99e9d6;border:0;background:none;padding:0;text-align:left}
+.shortcut button:last-child,.sample strong{flex-shrink:0}
+.lastTrial{margin:0;color:#a9bbd2;overflow-wrap:anywhere}
+.lastTrial b,.sample strong{color:#81e8c3}
+#quickHome{margin-top:16px;background:linear-gradient(115deg,#162831,#131b25);padding:18px;border:1px solid #2c454f;border-radius:16px}
+#quickHome .fastHead{margin-bottom:8px}
+#measure{margin-bottom:20px;overflow-wrap:anywhere}
+#compareBody h3{font-size:18px}
+#compareBody small,.quickFind small{display:block;font-weight:400;color:#abbdd2}
+#compareBody summary{cursor:pointer;padding:10px 0}
+.gauge{height:7px;margin:8px 0;background:#25303d;border-radius:7px;overflow:hidden}
+.gauge i{display:block;height:100%;background:#68d6b4}
+.quickFind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin:12px 0 18px}
+.quickFind button{display:block;text-align:left;white-space:normal;padding:12px;overflow-wrap:anywhere;border-left:3px solid #67d8b5}
+.quickFind button[data-foundacc]{border-left-color:#eeb450}
+.hero h1{font-size:clamp(26px,3vw,38px)}
+@media(max-width:600px){#runDialog{padding:16px}.labTools button{font-size:13px;padding:6px 8px}.fastHead h2{font-size:18px}.fastHead button{font-size:13px}.fastHead{flex-wrap:wrap}#liveRun{font-size:12px}.topbar:has(#liveRun:not([hidden])) .mini{display:none}.topbar:has(#liveRun:not([hidden])) .brand{overflow:hidden}.labTools{gap:6px}#measure{padding:14px}}
 </style>
 </head>
 <body>
@@ -330,11 +365,55 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 .bench output{display:block;margin-top:12px;color:#80dfbf}
 .srcLink{font-size:14px}
 @media(max-width:600px){.topicBar button{font-size:13px;padding:7px 10px}.pairs{margin:12px 0}.pairs>div{padding:12px}.tactic p{font-size:15px}.tactic h2{font-size:23px}.methods button{padding:15px}.methods b{font-size:18px}}
+.eta{color:#ffd17c;font-weight:600}#labGoal{width:100%;min-height:44px;padding:10px;border-radius:9px;font-size:16px;margin-top:5px}#runDialog{width:min(470px,94vw);max-height:90dvh;overflow:auto;background:#131b26;color:#edf4ff;border:1px solid #385267;border-radius:20px;padding:22px}
+#runDialog::backdrop{background:#05090dd9}
+#runDialog label,#measure label{color:#b5c4d7;display:block;font-size:14px;margin:12px 0 0}
+#runDialog input,#runDialog select,#labUnit{display:block;width:100%;padding:10px;margin-top:4px;border-radius:9px;background:#0c131e;color:#fff;border:1px solid #344558;font-size:16px;min-height:44px}
+.fastHead,.shortcut,.clockArea,.sample>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fastHead h2,.fastHead b{font-size:21px;margin:0}
+.clockArea{background:#0b131a;margin-top:16px;padding:12px;border-radius:12px}
+#readout,#liveRun{font-variant-numeric:tabular-nums;color:#8cf4cf}
+#liveRun{font-size:13px;white-space:nowrap;min-height:36px;padding:6px 9px;border-color:#385c55;flex-shrink:0}
+#readout{font-size:clamp(23px,6vw,34px);font-weight:700}
+#runError,#storageError{color:#ffb07c;font-size:14px}
+#storageError{padding:10px;text-align:center;background:#361f13}
+.runFields,.labTools,.period{display:flex;gap:8px;flex-wrap:wrap}
+.runFields label{flex:1}
+.labTools,.period{margin:12px 0}
+.labTools button,.period button,.fastHead button,.shortcut button,.sample button{font-size:14px;min-height:38px;padding:7px 11px}
+.labTools [aria-pressed=true],.period [aria-pressed=true]{border-color:#ce9b45;color:#ffd484;background:#332a1a}
+.shortcut,.sample{border-top:1px solid #2c3949;padding:12px 0;overflow-wrap:anywhere}
+.shortcut button:first-child{color:#99e9d6;border:0;background:none;padding:0;text-align:left}
+.shortcut button:last-child,.sample strong{flex-shrink:0}
+.lastTrial{margin:0;color:#a9bbd2;overflow-wrap:anywhere}
+.lastTrial b,.sample strong{color:#81e8c3}
+#quickHome{margin-top:16px;background:linear-gradient(115deg,#162831,#131b25);padding:18px;border:1px solid #2c454f;border-radius:16px}
+#quickHome .fastHead{margin-bottom:8px}
+#measure{margin-bottom:20px;overflow-wrap:anywhere}
+#compareBody h3{font-size:18px}
+#compareBody small,.quickFind small{display:block;font-weight:400;color:#abbdd2}
+#compareBody summary{cursor:pointer;padding:10px 0}
+.gauge{height:7px;margin:8px 0;background:#25303d;border-radius:7px;overflow:hidden}
+.gauge i{display:block;height:100%;background:#68d6b4}
+.quickFind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin:12px 0 18px}
+.quickFind button{display:block;text-align:left;white-space:normal;padding:12px;overflow-wrap:anywhere;border-left:3px solid #67d8b5}
+.quickFind button[data-foundacc]{border-left-color:#eeb450}
+.hero h1{font-size:clamp(26px,3vw,38px)}
+@media(max-width:600px){#runDialog{padding:16px}.labTools button{font-size:13px;padding:6px 8px}.fastHead h2{font-size:18px}.fastHead button{font-size:13px}.fastHead{flex-wrap:wrap}#liveRun{font-size:12px}.topbar:has(#liveRun:not([hidden])) .mini{display:none}.topbar:has(#liveRun:not([hidden])) .brand{overflow:hidden}.labTools{gap:6px}#measure{padding:14px}}
 </style>
-<nav class="topbar" id="topbar" aria-label="Разделы"><div class="tb">
+<dialog id="runDialog" aria-labelledby="runTitle"><div class="fastHead"><h2 id="runTitle">Замер фарма</h2><button id="runClose" aria-label="Свернуть">Свернуть</button></div>
+<label>Способ<select id="runKey"></select></label>
+<label>Название для сравнения<input id="runLabel" maxlength="110" autocomplete="off"></label>
+<label>Что измеряем<select id="runUnit"></select></label>
+<div class="clockArea"><output id="readout">00:00:00</output><button id="runToggle">Старт</button></div>
+<p class="hint">Секундомер продолжит отсчёт, если свернуть окно. Нажми паузу перед вводом результата.</p>
+<div class="runFields"><label id="runManual">Минут вручную<input type="number" min="0" inputmode="decimal" placeholder="15" id="runMin"></label>
+<label>Получено за замер<input type="number" min="0" inputmode="decimal" id="runValue" placeholder="Прирост"></label></div>
+<div role="alert" id="runError"></div><div class="labTools"><button id="saveRun" class="pri">Сохранить</button><button id="stopRun">Сбросить</button></div></dialog>
+<div id="storageError" hidden role="alert">Не удалось сохранить изменения в браузере. Открой «Ещё → Профиль» и скопируй экспорт перед закрытием страницы.</div><nav class="topbar" id="topbar" aria-label="Разделы"><div class="tb">
  <a class="brand" href="#home">♲ Ironman<span id="profName" class="pn"></span></a>
  <div class="mini" title="Прогресс маршрута"><b id="miniP">0%</b><div class="xp"><i id="miniBar" style="width:0"></i></div></div>
- <div class="tabs" role="tablist">
+ <button id="liveRun" hidden aria-label="Открыть секундомер"></button><div class="tabs" role="tablist">
   <button class="tab" data-v="home">Главная</button>
   <button class="tab" data-v="road">Задачи <small id="tbRoad"></small></button>
   <button class="tab" data-v="money">Заработок</button>
@@ -344,13 +423,13 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 </div></nav>
 <header class="band" data-view="home"><div class="wrap hero">
  <div>
-  <h1>Ironman SkyBlock <span>— с нуля до эндгейма</span></h1>
-  <p class="lead">Чек-лист прогрессии Ironman: всё добываешь и крафтишь сам. Отметки сохраняются в этом браузере; перенос — во вкладке «Профиль».</p>
+  <h1>Ironman <span>· SkyBlock</span></h1>
+  <p class="lead">Прогресс хранится в этом браузере. Перенести его можно через профиль.</p>
   <div class="big"><b id="tot">0%</b><small id="totn">0 из 0 задач</small></div>
   <div class="xp"><i id="totbar" style="width:0"></i></div>
   <div class="tools"><button data-v="road">Открыть задачи</button><button data-v="sync">Синхронизация с игрой</button></div>
  </div>
- <div class="br" id="branches" aria-label="Прогресс по веткам"></div>
+ <div><div id="quickHome"></div><details style="margin-top:14px"><summary style="cursor:pointer">Прогресс по веткам</summary><div class="br" id="branches" aria-label="Прогресс по веткам"></div></details></div>
 </div></header>
 
 <section class="band" style="padding-top:0" data-view="home"><div class="wrap panel">
@@ -361,7 +440,7 @@ button.brow:hover span{color:#fff;text-decoration:underline}button.brow:focus-vi
 
 <section class="band" style="padding-top:0" data-view="home"><div class="wrap grid2">
  <div class="panel"><h2 style="font-size:24px;margin-bottom:4px">Цели недели <span id="wkLbl" style="font-size:14px;color:var(--mut);font-weight:500"></span></h2>
-  <div id="wk"></div><button id="openWeek" style="margin-top:12px">План и материалы →</button></div>
+  <div id="wk"></div><button id="openWeek" style="margin-top:12px">Цели недели →</button></div>
  <div class="panel"><h2 style="font-size:24px;margin-bottom:10px">Ближайшие события <button data-v="cal" style="font-size:15px">Календарь</button></h2>
   <div class="nx" id="hev"></div></div>
 </div></section>
@@ -470,6 +549,41 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 .bench output{display:block;margin-top:12px;color:#80dfbf}
 .srcLink{font-size:14px}
 @media(max-width:600px){.topicBar button{font-size:13px;padding:7px 10px}.pairs{margin:12px 0}.pairs>div{padding:12px}.tactic p{font-size:15px}.tactic h2{font-size:23px}.methods button{padding:15px}.methods b{font-size:18px}}
+.eta{color:#ffd17c;font-weight:600}#labGoal{width:100%;min-height:44px;padding:10px;border-radius:9px;font-size:16px;margin-top:5px}#runDialog{width:min(470px,94vw);max-height:90dvh;overflow:auto;background:#131b26;color:#edf4ff;border:1px solid #385267;border-radius:20px;padding:22px}
+#runDialog::backdrop{background:#05090dd9}
+#runDialog label,#measure label{color:#b5c4d7;display:block;font-size:14px;margin:12px 0 0}
+#runDialog input,#runDialog select,#labUnit{display:block;width:100%;padding:10px;margin-top:4px;border-radius:9px;background:#0c131e;color:#fff;border:1px solid #344558;font-size:16px;min-height:44px}
+.fastHead,.shortcut,.clockArea,.sample>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fastHead h2,.fastHead b{font-size:21px;margin:0}
+.clockArea{background:#0b131a;margin-top:16px;padding:12px;border-radius:12px}
+#readout,#liveRun{font-variant-numeric:tabular-nums;color:#8cf4cf}
+#liveRun{font-size:13px;white-space:nowrap;min-height:36px;padding:6px 9px;border-color:#385c55;flex-shrink:0}
+#readout{font-size:clamp(23px,6vw,34px);font-weight:700}
+#runError,#storageError{color:#ffb07c;font-size:14px}
+#storageError{padding:10px;text-align:center;background:#361f13}
+.runFields,.labTools,.period{display:flex;gap:8px;flex-wrap:wrap}
+.runFields label{flex:1}
+.labTools,.period{margin:12px 0}
+.labTools button,.period button,.fastHead button,.shortcut button,.sample button{font-size:14px;min-height:38px;padding:7px 11px}
+.labTools [aria-pressed=true],.period [aria-pressed=true]{border-color:#ce9b45;color:#ffd484;background:#332a1a}
+.shortcut,.sample{border-top:1px solid #2c3949;padding:12px 0;overflow-wrap:anywhere}
+.shortcut button:first-child{color:#99e9d6;border:0;background:none;padding:0;text-align:left}
+.shortcut button:last-child,.sample strong{flex-shrink:0}
+.lastTrial{margin:0;color:#a9bbd2;overflow-wrap:anywhere}
+.lastTrial b,.sample strong{color:#81e8c3}
+#quickHome{margin-top:16px;background:linear-gradient(115deg,#162831,#131b25);padding:18px;border:1px solid #2c454f;border-radius:16px}
+#quickHome .fastHead{margin-bottom:8px}
+#measure{margin-bottom:20px;overflow-wrap:anywhere}
+#compareBody h3{font-size:18px}
+#compareBody small,.quickFind small{display:block;font-weight:400;color:#abbdd2}
+#compareBody summary{cursor:pointer;padding:10px 0}
+.gauge{height:7px;margin:8px 0;background:#25303d;border-radius:7px;overflow:hidden}
+.gauge i{display:block;height:100%;background:#68d6b4}
+.quickFind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin:12px 0 18px}
+.quickFind button{display:block;text-align:left;white-space:normal;padding:12px;overflow-wrap:anywhere;border-left:3px solid #67d8b5}
+.quickFind button[data-foundacc]{border-left-color:#eeb450}
+.hero h1{font-size:clamp(26px,3vw,38px)}
+@media(max-width:600px){#runDialog{padding:16px}.labTools button{font-size:13px;padding:6px 8px}.fastHead h2{font-size:18px}.fastHead button{font-size:13px}.fastHead{flex-wrap:wrap}#liveRun{font-size:12px}.topbar:has(#liveRun:not([hidden])) .mini{display:none}.topbar:has(#liveRun:not([hidden])) .brand{overflow:hidden}.labTools{gap:6px}#measure{padding:14px}}
 </style>
 <nav class="subnav" data-view="more" aria-label="Инструменты" id="subnav"></nav>
 <section class="band" data-view="more" data-sub="daily"><div class="wrap panel">
@@ -544,6 +658,41 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 .bench output{display:block;margin-top:12px;color:#80dfbf}
 .srcLink{font-size:14px}
 @media(max-width:600px){.topicBar button{font-size:13px;padding:7px 10px}.pairs{margin:12px 0}.pairs>div{padding:12px}.tactic p{font-size:15px}.tactic h2{font-size:23px}.methods button{padding:15px}.methods b{font-size:18px}}
+.eta{color:#ffd17c;font-weight:600}#labGoal{width:100%;min-height:44px;padding:10px;border-radius:9px;font-size:16px;margin-top:5px}#runDialog{width:min(470px,94vw);max-height:90dvh;overflow:auto;background:#131b26;color:#edf4ff;border:1px solid #385267;border-radius:20px;padding:22px}
+#runDialog::backdrop{background:#05090dd9}
+#runDialog label,#measure label{color:#b5c4d7;display:block;font-size:14px;margin:12px 0 0}
+#runDialog input,#runDialog select,#labUnit{display:block;width:100%;padding:10px;margin-top:4px;border-radius:9px;background:#0c131e;color:#fff;border:1px solid #344558;font-size:16px;min-height:44px}
+.fastHead,.shortcut,.clockArea,.sample>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fastHead h2,.fastHead b{font-size:21px;margin:0}
+.clockArea{background:#0b131a;margin-top:16px;padding:12px;border-radius:12px}
+#readout,#liveRun{font-variant-numeric:tabular-nums;color:#8cf4cf}
+#liveRun{font-size:13px;white-space:nowrap;min-height:36px;padding:6px 9px;border-color:#385c55;flex-shrink:0}
+#readout{font-size:clamp(23px,6vw,34px);font-weight:700}
+#runError,#storageError{color:#ffb07c;font-size:14px}
+#storageError{padding:10px;text-align:center;background:#361f13}
+.runFields,.labTools,.period{display:flex;gap:8px;flex-wrap:wrap}
+.runFields label{flex:1}
+.labTools,.period{margin:12px 0}
+.labTools button,.period button,.fastHead button,.shortcut button,.sample button{font-size:14px;min-height:38px;padding:7px 11px}
+.labTools [aria-pressed=true],.period [aria-pressed=true]{border-color:#ce9b45;color:#ffd484;background:#332a1a}
+.shortcut,.sample{border-top:1px solid #2c3949;padding:12px 0;overflow-wrap:anywhere}
+.shortcut button:first-child{color:#99e9d6;border:0;background:none;padding:0;text-align:left}
+.shortcut button:last-child,.sample strong{flex-shrink:0}
+.lastTrial{margin:0;color:#a9bbd2;overflow-wrap:anywhere}
+.lastTrial b,.sample strong{color:#81e8c3}
+#quickHome{margin-top:16px;background:linear-gradient(115deg,#162831,#131b25);padding:18px;border:1px solid #2c454f;border-radius:16px}
+#quickHome .fastHead{margin-bottom:8px}
+#measure{margin-bottom:20px;overflow-wrap:anywhere}
+#compareBody h3{font-size:18px}
+#compareBody small,.quickFind small{display:block;font-weight:400;color:#abbdd2}
+#compareBody summary{cursor:pointer;padding:10px 0}
+.gauge{height:7px;margin:8px 0;background:#25303d;border-radius:7px;overflow:hidden}
+.gauge i{display:block;height:100%;background:#68d6b4}
+.quickFind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin:12px 0 18px}
+.quickFind button{display:block;text-align:left;white-space:normal;padding:12px;overflow-wrap:anywhere;border-left:3px solid #67d8b5}
+.quickFind button[data-foundacc]{border-left-color:#eeb450}
+.hero h1{font-size:clamp(26px,3vw,38px)}
+@media(max-width:600px){#runDialog{padding:16px}.labTools button{font-size:13px;padding:6px 8px}.fastHead h2{font-size:18px}.fastHead button{font-size:13px}.fastHead{flex-wrap:wrap}#liveRun{font-size:12px}.topbar:has(#liveRun:not([hidden])) .mini{display:none}.topbar:has(#liveRun:not([hidden])) .brand{overflow:hidden}.labTools{gap:6px}#measure{padding:14px}}
 </style>
 <section class="band" data-view="more" data-sub="sync"><div class="wrap panel sync">
  <h2>Синхронизация с Hypixel API</h2>
@@ -671,6 +820,41 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 .bench output{display:block;margin-top:12px;color:#80dfbf}
 .srcLink{font-size:14px}
 @media(max-width:600px){.topicBar button{font-size:13px;padding:7px 10px}.pairs{margin:12px 0}.pairs>div{padding:12px}.tactic p{font-size:15px}.tactic h2{font-size:23px}.methods button{padding:15px}.methods b{font-size:18px}}
+.eta{color:#ffd17c;font-weight:600}#labGoal{width:100%;min-height:44px;padding:10px;border-radius:9px;font-size:16px;margin-top:5px}#runDialog{width:min(470px,94vw);max-height:90dvh;overflow:auto;background:#131b26;color:#edf4ff;border:1px solid #385267;border-radius:20px;padding:22px}
+#runDialog::backdrop{background:#05090dd9}
+#runDialog label,#measure label{color:#b5c4d7;display:block;font-size:14px;margin:12px 0 0}
+#runDialog input,#runDialog select,#labUnit{display:block;width:100%;padding:10px;margin-top:4px;border-radius:9px;background:#0c131e;color:#fff;border:1px solid #344558;font-size:16px;min-height:44px}
+.fastHead,.shortcut,.clockArea,.sample>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fastHead h2,.fastHead b{font-size:21px;margin:0}
+.clockArea{background:#0b131a;margin-top:16px;padding:12px;border-radius:12px}
+#readout,#liveRun{font-variant-numeric:tabular-nums;color:#8cf4cf}
+#liveRun{font-size:13px;white-space:nowrap;min-height:36px;padding:6px 9px;border-color:#385c55;flex-shrink:0}
+#readout{font-size:clamp(23px,6vw,34px);font-weight:700}
+#runError,#storageError{color:#ffb07c;font-size:14px}
+#storageError{padding:10px;text-align:center;background:#361f13}
+.runFields,.labTools,.period{display:flex;gap:8px;flex-wrap:wrap}
+.runFields label{flex:1}
+.labTools,.period{margin:12px 0}
+.labTools button,.period button,.fastHead button,.shortcut button,.sample button{font-size:14px;min-height:38px;padding:7px 11px}
+.labTools [aria-pressed=true],.period [aria-pressed=true]{border-color:#ce9b45;color:#ffd484;background:#332a1a}
+.shortcut,.sample{border-top:1px solid #2c3949;padding:12px 0;overflow-wrap:anywhere}
+.shortcut button:first-child{color:#99e9d6;border:0;background:none;padding:0;text-align:left}
+.shortcut button:last-child,.sample strong{flex-shrink:0}
+.lastTrial{margin:0;color:#a9bbd2;overflow-wrap:anywhere}
+.lastTrial b,.sample strong{color:#81e8c3}
+#quickHome{margin-top:16px;background:linear-gradient(115deg,#162831,#131b25);padding:18px;border:1px solid #2c454f;border-radius:16px}
+#quickHome .fastHead{margin-bottom:8px}
+#measure{margin-bottom:20px;overflow-wrap:anywhere}
+#compareBody h3{font-size:18px}
+#compareBody small,.quickFind small{display:block;font-weight:400;color:#abbdd2}
+#compareBody summary{cursor:pointer;padding:10px 0}
+.gauge{height:7px;margin:8px 0;background:#25303d;border-radius:7px;overflow:hidden}
+.gauge i{display:block;height:100%;background:#68d6b4}
+.quickFind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin:12px 0 18px}
+.quickFind button{display:block;text-align:left;white-space:normal;padding:12px;overflow-wrap:anywhere;border-left:3px solid #67d8b5}
+.quickFind button[data-foundacc]{border-left-color:#eeb450}
+.hero h1{font-size:clamp(26px,3vw,38px)}
+@media(max-width:600px){#runDialog{padding:16px}.labTools button{font-size:13px;padding:6px 8px}.fastHead h2{font-size:18px}.fastHead button{font-size:13px}.fastHead{flex-wrap:wrap}#liveRun{font-size:12px}.topbar:has(#liveRun:not([hidden])) .mini{display:none}.topbar:has(#liveRun:not([hidden])) .brand{overflow:hidden}.labTools{gap:6px}#measure{padding:14px}}
 </style>
 <section data-view="money">
 <div class="fbar"><div class="in">
@@ -714,7 +898,9 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
   <button id="cgAdd">Добавить цель</button></div></details>
 </div></section>
 
-<section class="band" data-view="more" data-sub="log"><div class="wrap grid2">
+<section class="band" data-view="more" data-sub="log">
+<div class="wrap panel" id="measure"><div class="fastHead"><h2>Сравнение способов</h2><button class="pri" data-record="custom">Новый замер</button></div>
+<label>Показатель<select id="labUnit"></select></label><label>Сколько осталось до цели <input id="labGoal" type="number" min="0" inputmode="numeric" placeholder="Введи остаток для прогноза времени"></label><div id="compareBody"></div></div><div class="wrap grid2">
  <div class="panel fm"><h2 style="font-size:24px">Записать сессию фарма</h2>
   <label>Способ<select id="lgM"></select></label>
   <div class="r2"><label>Минут<input id="lgMin" type="number" inputmode="numeric" min="1" value="60"></label>
@@ -766,7 +952,7 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 <main data-view="road">
 <div class="fbar"><div class="in">
  <div class="brail" id="brs" role="group" aria-label="Ветка"></div>
- <div class="frow"><input type="search" id="q" placeholder="Задача, ресурс или заметка" aria-label="Поиск"><button id="bNewT" aria-label="Добавить задачу" title="Своя задача">+</button></div>
+ <div class="frow"><input type="search" id="q" placeholder="Способ, предмет или задача" aria-label="Поиск"><button id="bNewT" aria-label="Добавить задачу" title="Своя задача">+</button></div>
  <div id="stages" hidden></div>
  <input type="checkbox" id="hide" hidden><button id="bHide" hidden></button>
  <div class="fcount" id="fcount"></div>
@@ -831,6 +1017,41 @@ input[type=checkbox]:checked{background:#2f8a00;border-color:var(--u)}input[type
 .bench output{display:block;margin-top:12px;color:#80dfbf}
 .srcLink{font-size:14px}
 @media(max-width:600px){.topicBar button{font-size:13px;padding:7px 10px}.pairs{margin:12px 0}.pairs>div{padding:12px}.tactic p{font-size:15px}.tactic h2{font-size:23px}.methods button{padding:15px}.methods b{font-size:18px}}
+.eta{color:#ffd17c;font-weight:600}#labGoal{width:100%;min-height:44px;padding:10px;border-radius:9px;font-size:16px;margin-top:5px}#runDialog{width:min(470px,94vw);max-height:90dvh;overflow:auto;background:#131b26;color:#edf4ff;border:1px solid #385267;border-radius:20px;padding:22px}
+#runDialog::backdrop{background:#05090dd9}
+#runDialog label,#measure label{color:#b5c4d7;display:block;font-size:14px;margin:12px 0 0}
+#runDialog input,#runDialog select,#labUnit{display:block;width:100%;padding:10px;margin-top:4px;border-radius:9px;background:#0c131e;color:#fff;border:1px solid #344558;font-size:16px;min-height:44px}
+.fastHead,.shortcut,.clockArea,.sample>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fastHead h2,.fastHead b{font-size:21px;margin:0}
+.clockArea{background:#0b131a;margin-top:16px;padding:12px;border-radius:12px}
+#readout,#liveRun{font-variant-numeric:tabular-nums;color:#8cf4cf}
+#liveRun{font-size:13px;white-space:nowrap;min-height:36px;padding:6px 9px;border-color:#385c55;flex-shrink:0}
+#readout{font-size:clamp(23px,6vw,34px);font-weight:700}
+#runError,#storageError{color:#ffb07c;font-size:14px}
+#storageError{padding:10px;text-align:center;background:#361f13}
+.runFields,.labTools,.period{display:flex;gap:8px;flex-wrap:wrap}
+.runFields label{flex:1}
+.labTools,.period{margin:12px 0}
+.labTools button,.period button,.fastHead button,.shortcut button,.sample button{font-size:14px;min-height:38px;padding:7px 11px}
+.labTools [aria-pressed=true],.period [aria-pressed=true]{border-color:#ce9b45;color:#ffd484;background:#332a1a}
+.shortcut,.sample{border-top:1px solid #2c3949;padding:12px 0;overflow-wrap:anywhere}
+.shortcut button:first-child{color:#99e9d6;border:0;background:none;padding:0;text-align:left}
+.shortcut button:last-child,.sample strong{flex-shrink:0}
+.lastTrial{margin:0;color:#a9bbd2;overflow-wrap:anywhere}
+.lastTrial b,.sample strong{color:#81e8c3}
+#quickHome{margin-top:16px;background:linear-gradient(115deg,#162831,#131b25);padding:18px;border:1px solid #2c454f;border-radius:16px}
+#quickHome .fastHead{margin-bottom:8px}
+#measure{margin-bottom:20px;overflow-wrap:anywhere}
+#compareBody h3{font-size:18px}
+#compareBody small,.quickFind small{display:block;font-weight:400;color:#abbdd2}
+#compareBody summary{cursor:pointer;padding:10px 0}
+.gauge{height:7px;margin:8px 0;background:#25303d;border-radius:7px;overflow:hidden}
+.gauge i{display:block;height:100%;background:#68d6b4}
+.quickFind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin:12px 0 18px}
+.quickFind button{display:block;text-align:left;white-space:normal;padding:12px;overflow-wrap:anywhere;border-left:3px solid #67d8b5}
+.quickFind button[data-foundacc]{border-left-color:#eeb450}
+.hero h1{font-size:clamp(26px,3vw,38px)}
+@media(max-width:600px){#runDialog{padding:16px}.labTools button{font-size:13px;padding:6px 8px}.fastHead h2{font-size:18px}.fastHead button{font-size:13px}.fastHead{flex-wrap:wrap}#liveRun{font-size:12px}.topbar:has(#liveRun:not([hidden])) .mini{display:none}.topbar:has(#liveRun:not([hidden])) .brand{overflow:hidden}.labTools{gap:6px}#measure{padding:14px}}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
  <h2 id="mt" style="font-size:24px">Экспорт / импорт сохранения</h2>
@@ -1014,11 +1235,11 @@ const DAILY=[
 ["hop","Hoppity / Chocolate Factory","Pity ретроактивен: до 1 Mythic и 1 Divine"]
 ];
 const K="ironman-guide-v1";
-const DEF=()=>({choices:{},treeXP:{},target:"",stock:{},mt:0,pid:null,pname:"",slots:{},colDef:null,invP:{},elec:null,inv:null,apiAcc:[],apiAccT:0,ct:[],wk:[],acc:{},ar:{},accC:[],calc:{},cgC:[],log:[],hp:{},ach:{},nt:{daily:1,jacob:0,spooky:1},nk:{},ui:{sub:"daily",af:"all",hm:"p",cg:"yog",v:"home",cmp:0,fx:0,fS:"all",fB:"all",hide:0,ms:"now",mt:"all"},pin:{},done:{},res:{},daily:{},last:0,open:{e:1,m:1,l:0,x:0},notes:{},off:{},day:"",streak:0,best:0});
+const DEF=()=>({goalsLeft:{},watch:null,trials:[],favorites:[],choices:{},treeXP:{},target:"",stock:{},mt:0,pid:null,pname:"",slots:{},colDef:null,invP:{},elec:null,inv:null,apiAcc:[],apiAccT:0,ct:[],wk:[],acc:{},ar:{},accC:[],calc:{},cgC:[],log:[],hp:{},ach:{},nt:{daily:1,jacob:0,spooky:1},nk:{},ui:{sub:"daily",af:"all",hm:"p",cg:"yog",v:"home",cmp:0,fx:0,fS:"all",fB:"all",hide:0,ms:"now",mt:"all"},pin:{},done:{},res:{},daily:{},last:0,open:{e:1,m:1,l:0,x:0},notes:{},off:{},day:"",streak:0,best:0});
 let S=DEF();
 try{const v=JSON.parse(localStorage.getItem(K));if(v)S=Object.assign(S,v)}catch(e){}
 var lastSaved="";
-function save(){const str=JSON.stringify(Object.assign({},S,{mt:0}));if(str===lastSaved)return;lastSaved=str;S.mt=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(typeof cloudQ==="function")cloudQ()}
+function save(){const str=JSON.stringify(Object.assign({},S,{mt:0}));if(str===lastSaved)return;S.mt=Date.now();try{localStorage.setItem(K,JSON.stringify(S));lastSaved=str;$("storageError").hidden=true}catch(e){$("storageError").hidden=false}if(typeof cloudQ==="function")cloudQ()}
 S.ui=Object.assign(DEF().ui,S.ui||{});if(!S.pin)S.pin={};if(!S.ui.ms)S.ui.ms="now";if(!S.ui.mt)S.ui.mt="all";
 let fS=S.ui.fS||"all",fB=S.ui.fB||"all";
 const $=id=>document.getElementById(id);
@@ -1030,7 +1251,7 @@ function progress(){
  const TT=TV(),d=TT.filter(t=>S.done[t.id]).length,p=Math.round(d/TT.length*100);
  $("profName").textContent=S.pname?" · "+S.pname:"";
  $("miniP").textContent=p+"%";$("miniBar").style.width=p+"%";$("tbRoad").textContent=TT.length-d;
- $("tot").textContent=p+"%";$("totn").textContent=`${d} из ${TT.length} шагов сетапа`;$("totbar").style.width=p+"%";
+ $("tot").textContent=p+"%";$("totn").textContent=`${d} из ${TT.length} целей`;$("totbar").style.width=p+"%";
  $("branches").innerHTML=Object.entries(BR).filter(([k])=>TRACKS[k]).map(([k,[n,c]])=>{const a=TV().filter(t=>t.b===k),x=a.filter(t=>S.done[t.id]).length,q=a.length?Math.round(x/a.length*100):0;
   return `<button class="brow" data-b="${k}" title="Показать только эту ветку"><span>${n}</span><div class="bar"><i style="width:${q}%;background:${c}"></i></div><em>${x}/${a.length}</em></button>`}).join("");
 }
@@ -1146,7 +1367,7 @@ function derive(p,uuid){
 let PROF=[],UUID="";
 const smsg=(t,c)=>{const e=$("smsg");e.textContent=t;e.className="smsg "+(c||"")};
 // ---------- per-profile saves ----------
-const PF=["choices","treeXP","target","stock","done","res","notes","acc","ar","accC","apiAcc","apiAccT","inv","invP","api","wk","calc","cgC","hp","log","ach","daily","day","streak","best","ct","colDef"];
+const PF=["goalsLeft","watch","trials","favorites","choices","treeXP","target","stock","done","res","notes","acc","ar","accC","apiAcc","apiAccT","inv","invP","api","wk","calc","cgC","hp","log","ach","daily","day","streak","best","ct","colDef"];
 const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
 function switchProfile(pid,name){
  if(!S.slots)S.slots={};
@@ -1259,7 +1480,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.dataset.adel){S.accC=S.accC.filter(x=>x.id!==b.dataset.adel);delete S.acc[b.dataset.adel];save();accRender();return}
  if(b.dataset.cg){S.ui.cg=b.dataset.cg;save();calcRender();return}
  if(b.dataset.cgdel){S.cgC=S.cgC.filter(g=>g.id!==b.dataset.cgdel);S.ui.cg="yog";save();calcRender();return}
- if(b.dataset.lgdel){S.log=S.log.filter(x=>x.id!==b.dataset.lgdel);save();logRender();money();return}
+ if(b.dataset.lgdel){S.log=S.log.filter(x=>x.id!==b.dataset.lgdel);save();logRender();road();labRefresh();money();return}
  if(b.dataset.hm){S.ui.hm=b.dataset.hm;save();histRender();return}
  if(b.dataset.nt){S.nt[b.dataset.nt]=S.nt[b.dataset.nt]?0:1;save();notifRender();return}
  if(b.id==="wkNew"){S.wk=S.wk.filter(id=>!S.done[id]);save();extras();road();return}
@@ -1320,6 +1541,7 @@ $("bImp").onclick=()=>{try{const v=JSON.parse($("ta").value),st=v.state||v;if(ty
  S=Object.assign(DEF(),st);S.ui=Object.assign(DEF().ui,S.ui||{});hist=[];save();all();$("msg").style.color="var(--u)";$("msg").textContent="Импортировано: "+T.filter(t=>S.done[t.id]).length+" выполненных задач."}
  catch(e){$("msg").style.color="#ff6b6b";$("msg").textContent="Не похоже на сохранение этого гайда. Проверь JSON."}};
 document.addEventListener("keydown",e=>{const tg=e.target.tagName,typing=tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT";
+ if($("runDialog").open)return;
  if(e.key==="/"&&!typing){e.preventDefault();go("road",1);$("q").focus()}
  if(!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key))go(VIEWS[+e.key-1]);
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!typing){e.preventDefault();undo()}
@@ -1485,12 +1707,12 @@ function accRender(){
  const plan=a=>`<button data-showacc="${esc(a.id)}">Как получить</button>`;
  $("accNext").innerHTML=candidates.slice(0,4).map(a=>`<div class="targetRow"><div><b>${esc(a.n)}</b><p>${a.ready?"Есть ресурсы · "+esc(a.src):esc(a.src)}${BOOK[a.id]?.[1]?.SKYBLOCK_COIN?" · "+num(BOOK[a.id][1].SKYBLOCK_COIN)+" монет":""}</p>${plan(a)}</div><strong>+${a.gain} MP</strong></div>`).join("")||"Проверь каталог и доступные источники.";
  const filters=[["all","Все"],["quick","Быстрые MP"],["next","Следующий прирост"],["upgrade","Улучшения"],["shop","У NPC"],["no","Нет"],["own","Есть"],["q","Уточнить"]];
- const f=S.ui.af||"all",q=$("aq").value.trim().toLowerCase();
+ const f=S.ui.af||"all",q=$("aq").value.trim().toLowerCase(),matchesQuery=lookup(q);
  $("aflt").innerHTML=filters.map(([k,v])=>`<button class="chip" data-af="${k}" aria-pressed="${f===k}">${v}</button>`).join("");
  $("offSt").innerHTML=`Hypixel · ${OFF.L.length} записей · ${new Date(OFF.t).toLocaleDateString("ru-RU")} <button id="offLoad">Обновить</button> <a class="wl" href="https://hypixel.net/forums/skyblock-patch-notes.158/" target="_blank" rel="noopener">Патчи ↗</a>`;
  $("offLoad").onclick=async()=>{$("offLoad").disabled=true;try{await loadItems(true);toastMsg("Справочник проверен")}catch{toastMsg("Hypixel недоступен. Использую сохранённые данные.")}finally{accRender()}};
  const matches=L.filter(a=>{
- const d=BOOK[a.id];return (f==="all"||f==="quick"&&candidates.includes(a)||f==="next"&&a.next||f==="upgrade"&&a.upgrade||f==="shop"&&!ODGER[a.id]&&d?.[2]?.startsWith("Купить")||f==="own"&&a.own||f==="no"&&!a.own||f==="q"&&(a.u||!d?.[2]&&!QUICK[a.id]))&&(!q||[a.n,a.src,a.id,d?.[2],d?.[3],recipeText(a.id,1)].join(" ").toLowerCase().includes(q))
+ const d=BOOK[a.id];return (f==="all"||f==="quick"&&candidates.includes(a)||f==="next"&&a.next||f==="upgrade"&&a.upgrade||f==="shop"&&!ODGER[a.id]&&d?.[2]?.startsWith("Купить")||f==="own"&&a.own||f==="no"&&!a.own||f==="q"&&(a.u||!d?.[2]&&!QUICK[a.id]))&&(!q||matchesQuery([a.n,a.src,a.id,d?.[2],d?.[3],recipeText(a.id,1)].join(" ")))
  }).sort((a,b)=>Number(b.id===expandedAcc)-Number(a.id===expandedAcc)||Number(b.n.toLowerCase()===q)-Number(a.n.toLowerCase()===q)||(a.score??999)-(b.score??999)||a.n.localeCompare(b.n));
  $("accList").innerHTML=`<h3>Найдено · ${matches.length}</h3>`+matches.slice(0,limitAcc).map(a=>{
  const id=esc(a.id),open=expandedAcc===a.id,group=families.get(a.f),d=BOOK[a.id];
@@ -1871,6 +2093,180 @@ function initForaging(){
  }
  byTask("galatea").req=[{t:"skill",k:"foraging",lvl:12}];
 }
+const UNITS={coins:"Монеты NPC",wood:"Foraging XP",forest:"HotF XP",mine:"Mining XP",mount:"HotM XP",farming:"Farming XP",garden:"Garden XP",copper:"Copper",fish:"Fishing XP",combat:"Combat XP",cat:"Catacombs XP",zombie:"Zombie Slayer XP",wolf:"Wolf Slayer XP",spider:"Spider Slayer XP",motes:"Motes"};
+const primaryUnit={for:"wood",mine:"mine",farm:"farming",fish:"fish",cmb:"combat",rift:"motes"};
+const methodKeys=Object.entries(PLAYS).flatMap(([br,arr])=>arr.map((p,i)=>br+"."+i));
+const playName=k=>{if(!methodKeys.includes(k))return "";const [br,i]=k.split(".");return PLAYS[br][i][1]};
+const metricFor=k=>({"for.2":"forest","mine.1":"mount","farm.0":"garden","farm.1":"copper","farm.3":"coins","cmb.1":"cat","rift.0":"zombie","rift.2":"wolf"}[k]||primaryUnit[k.split(".")[0]]);
+const logName=k=>M.find(m=>m.id===k)?.n||S.log.find(x=>x.m===k)?.label||"Другое";
+const sessionTime=r=>Math.max(0,r.elapsed+(r.since?Date.now()-r.since:0));
+const clockText=ms=>[Math.floor(ms/36e5),Math.floor(ms/6e4)%60,Math.floor(ms/1000)%60].map(x=>String(x).padStart(2,"0")).join(":");
+let currentUnit="coins",spanMin=30;
+function allRuns(){
+ return [...(S.trials||[]),...S.log.map(x=>({id:x.id,label:x.label||logName(x.m),unit:"coins",value:x.c,ms:x.min*60000,key:x.key,t:x.t}))].filter(x=>x.ms>0&&Number.isFinite(x.value)&&x.value>=0&&UNITS[x.unit]&&typeof x.label==="string").sort((a,b)=>b.t-a.t)
+}
+function estimateTime(speed){
+ const left=S.goalsLeft?.[currentUnit];
+ if(!(left>0))return "";
+ if(!(speed>0))return "Цель не достигнута при этом темпе";
+ const min=Math.ceil(left/speed);
+ return "До цели ≈ "+(min>=60?num(Math.floor(min/60))+" ч ":"")+(min%60?min%60+" мин":"")
+}
+function compareRuns(){
+ const rows=allRuns().filter(x=>x.unit===currentUnit),groups=new Map();
+ for(const x of rows){
+ const key=(x.key||"")+"|"+x.label.toLowerCase().trim();
+ const g=groups.get(key)||{name:x.label,key:x.key,ms:0,sum:0,n:0};
+ g.ms+=x.ms;g.sum+=x.value;g.n++;groups.set(key,g);
+ }
+ const sorted=[...groups.values()].map(g=>({...g,speed:g.sum*60000/g.ms})).sort((a,b)=>b.speed-a.speed);
+ const best=sorted[0],second=sorted[1];
+ const winner=!best?"Пока нет замеров":!second?"Для сравнения замерь ещё один способ":best.speed===second.speed?"Лучшие способы дают одинаковый результат":esc(best.name)+(second.speed?" · на "+num(Math.round((best.speed/second.speed-1)*1000)/10)+"% выше второго места":" · лучший результат");
+ $("compareBody").innerHTML=`<div class="period">${[15,30,60].map(n=>`<button data-span="${n}" aria-pressed="${spanMin===n}">${n} мин</button>`).join("")}</div><h3>${winner}</h3>
+ ${sorted.map(g=>`<div class="sample"><div><b>${esc(g.name)}</b><strong>≈ ${num(Math.round(g.speed*spanMin))}</strong></div><div class="gauge"><i style="width:${best.speed?100*g.speed/best.speed:0}%"></i></div><span class="eta">${estimateTime(g.speed)}</span><small>${num(Math.round(g.speed*10)/10)} в минуту · замеров ${g.n} · ${clockText(g.ms)} ${methodKeys.includes(g.key)?`<button data-play="${g.key}">К способу</button>`:""}</small></div>`).join("")}
+ <p class="hint">${sorted.length?"Прогноз по сумме результатов и общему времени. Для честного сравнения используй одинаковые баффы.":"Открой способ в «Задачах» и нажми «Замерить» или внеси результат вручную."}</p>
+ ${rows.length?`<details><summary>Замеры · ${rows.length}</summary>${rows.map(x=>`<div class="sample"><div><span>${esc(x.label)} · ${num(x.value)}<small>${new Date(x.t).toLocaleDateString("ru-RU")} · ${clockText(x.ms)}</small></span><button data-droptrial="${esc(x.id)}" aria-label="Удалить замер">Удалить</button></div></div>`).join("")}</details>`:""}`;
+}
+function unitOptions(unit){
+ return Object.entries(UNITS).map(([k,n])=>`<option value="${k}" ${k===unit?"selected":""}>${n}</option>`).join("")
+}
+function paintClock(){
+ const r=S.watch;
+ $("liveRun").hidden=!r;
+ if(!r)return;
+ const txt=clockText(sessionTime(r));
+ $("liveRun").textContent=(r.since?"● ":"Ⅱ ")+txt;
+ if($("runDialog").open)$("readout").textContent=txt;
+}
+function pauseRun(){
+ const r=S.watch;if(!r?.since)return;
+ r.elapsed=sessionTime(r);r.since=0;save();paintClock()
+}
+function openRun(key){
+ const r=S.watch;
+ const last=allRuns().find(x=>x.unit===currentUnit&&methodKeys.includes(x.key));
+ const fromLab=key==="custom";
+ if(!methodKeys.includes(key))key=last?.key||(methodKeys.includes(S.favorites?.[0])?S.favorites[0]:methodKeys.find(k=>metricFor(k)===currentUnit)||"for.1");
+ $("runKey").innerHTML=methodKeys.map(k=>`<option value="${k}">${BRN[k.split(".")[0]]} · ${esc(playName(k))}</option>`).join("");
+ $("runKey").value=r?.key||key;
+ $("runKey").disabled=!!r;
+ $("runLabel").value=r?.label||playName(key);
+ $("runUnit").innerHTML=unitOptions(r?.unit||(fromLab?currentUnit:metricFor(key)));
+ $("runValue").value=r?.value??"";
+ $("runMin").value="";$("runError").textContent="";
+ $("runDialog").showModal();updateRunUI();
+}
+function updateRunUI(){
+ const r=S.watch;
+ $("readout").textContent=clockText(r?sessionTime(r):0);
+ $("runToggle").textContent=!r?"Старт":r.since?"Пауза":"Продолжить";
+ $("stopRun").hidden=!r;
+ $("runManual").hidden=!!r;
+ $("runKey").disabled=!!r;
+ $("saveRun").textContent=r?"Завершить и сохранить":"Сохранить вручную";
+ paintClock();
+}
+function syncDraft(){
+ if(!S.watch)return;
+ Object.assign(S.watch,{label:$("runLabel").value,unit:$("runUnit").value,value:$("runValue").value});save();
+}
+function labRefresh(){
+ paintClock();
+ $("labUnit").innerHTML=unitOptions(currentUnit);$("labGoal").value=S.goalsLeft?.[currentUnit]??"";
+ if(S.ui.v==="more"&&S.ui.sub==="log")compareRuns();
+ const fav=(S.favorites||[]).filter(k=>methodKeys.includes(k));
+ const last=allRuns()[0];
+ $("quickHome").innerHTML=`<div class="fastHead"><b>Мои способы</b><button data-openlab>Сравнить</button></div>
+ ${fav.length?fav.map(k=>`<div class="shortcut"><button data-play="${k}">${esc(playName(k))}</button><button data-record="${k}">Замерить</button></div>`).join(""):'<p class="hint">Открой «Задачи», выбери способ и нажми «☆ Закрепить».</p>'}
+ ${last?`<p class="lastTrial">Последний замер · ${esc(last.label)}<br><b>${num(Math.round(last.value*60000/last.ms*10)/10)} ${UNITS[last.unit]}/мин</b></p>`:""}`;
+}
+function showLab(unit){
+ if(Object.hasOwn(UNITS,unit))currentUnit=unit;
+ go("log");labRefresh()
+}
+$("runKey").onchange=()=>{const k=$("runKey").value;$("runLabel").value=playName(k);$("runUnit").value=metricFor(k)};
+for(const id of ["runLabel","runValue","runUnit"])$(id).addEventListener("input",syncDraft);
+$("runToggle").onclick=()=>{
+ if(S.watch?.since)pauseRun();
+ else{
+ if(!S.watch)S.watch={key:$("runKey").value,elapsed:0};
+ S.watch.since=Date.now();syncDraft();
+ }
+ updateRunUI()
+};
+$("stopRun").onclick=()=>{
+ if(!confirm("Сбросить секундомер без записи результата?"))return;
+ S.watch=null;save();updateRunUI();$("runDialog").close()
+};
+$("saveRun").onclick=()=>{
+ const key=$("runKey").value,unit=$("runUnit").value,label=$("runLabel").value.trim(),value=$("runValue").valueAsNumber;
+ const ms=S.watch?sessionTime(S.watch):Math.round($("runMin").valueAsNumber*60000);
+ const fail=msg=>$("runError").textContent=msg;
+ if(!label)return fail("Укажи название замера.");
+ if(!Number.isFinite(ms)||ms<1000)return fail("Запусти секундомер или введи длительность в минутах.");
+ if(!Number.isFinite(value)||value<0)return fail("Укажи полученный результат, можно 0.");
+ const t=Date.now(),id="r"+t.toString(36);
+ if(unit==="coins"){
+ const m="run_"+key+"_"+encodeURIComponent(label.toLowerCase());
+ S.log.push({m,id,label,c:value,min:ms/60000,key,t,note:""});if(S.log.length>500)S.log.shift();
+ }else{
+ S.trials??=[];S.trials.push({id,key,label,unit,value,ms,t});if(S.trials.length>500)S.trials.shift();
+ }
+ S.watch=null;save();$("runDialog").close();road();showLab(unit)
+};
+$("labUnit").onchange=e=>{currentUnit=e.target.value;$("labGoal").value=S.goalsLeft?.[currentUnit]??"";compareRuns()};
+$("labGoal").oninput=e=>{
+ S.goalsLeft??={};
+ if(e.target.valueAsNumber>0)S.goalsLeft[currentUnit]=e.target.valueAsNumber;
+ else delete S.goalsLeft[currentUnit];
+ save();compareRuns()
+};
+$("liveRun").onclick=()=>openRun();
+$("runClose").onclick=()=>$("runDialog").close();
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const d=b.dataset;
+ if(d.record)openRun(d.record);
+ if(b.hasAttribute("data-openlab"))showLab(d.openlab||allRuns()[0]?.unit);
+ if(d.span){spanMin=Number(d.span);compareRuns()}
+ if(d.droptrial)ask("Удалить замер?","Результат исчезнет из сравнения и журнала.",()=>{
+ S.log=S.log.filter(x=>x.id!==d.droptrial);S.trials=(S.trials||[]).filter(x=>x.id!==d.droptrial);save();money();logRender();road();labRefresh()
+ });
+ if(d.star){
+ S.favorites??=[];const idx=S.favorites.indexOf(d.star);
+ if(idx<0)S.favorites.unshift(d.star);else S.favorites.splice(idx,1);
+ save();labRefresh();road();toastMsg(idx<0?"Закреплено на главной":"Убрано с главной")
+ }
+});
+setInterval(paintClock,1000);
+function labButtons(br,i){
+ const k=br+"."+i,on=S.favorites?.includes(k);
+ const runs=allRuns().filter(x=>x.key===k);
+ const unit=runs[0]?.unit||metricFor(k);
+ const same=runs.filter(x=>x.unit===unit);
+ const speed=same.length?same.reduce((a,x)=>a+x.value,0)*60000/same.reduce((a,x)=>a+x.ms,0):0;
+ const hint=same.length?`<p class="lastTrial">Твой темп · <b>${num(Math.round(speed*10)/10)} ${UNITS[unit]}/мин</b> · замеров ${same.length}</p>`:"";
+ return `<div class="labTools"><button class="pri" data-record="${k}">Замерить</button><button data-star="${k}" aria-pressed="${!!on}">${on?"★ На главной":"☆ Закрепить"}</button><button data-openlab="${unit}">Сравнить</button></div>${hint}`;
+}
+const lookupAliases={оджер:"odger",одгер:"odger",йог:"yog",йогги:"yoggie",диван:"divan",хотм:"hotm",хотф:"hotf",мангров:"mangrove",хеликс:"helix",фиг:"fig",галатея:"galatea",фореджинг:"foraging",форейджинг:"foraging",форэджинг:"foraging",руби:"ruby",агата:"agatha",скорость:"speed",талисман:"talisman",слудж:"sludge",сладж:"sludge",катакомбы:"catacombs",хайперион:"hyperion",энд:"ender",джунгли:"jungle",нутро:"nucleus",редстоун:"redstone"};
+function lookup(q){
+ const words=q.toLowerCase().replaceAll("ё","е").trim().split(/\s+/);
+ return s=>{const lower=String(s).toLowerCase().replaceAll("ё","е");return words.every(w=>lower.includes(w)||Object.hasOwn(lookupAliases,w)&&lower.includes(lookupAliases[w]))}
+}
+function quickFind(q){
+ if(q.length<2)return "";
+ const match=lookup(q);
+ const related=methodKeys.filter(k=>{const [br,i]=k.split(".");return match(BRN[br]+" "+PLAYS[br][i].join(" "))}).slice(0,4);
+ const acc=accAll().filter(a=>match(a.n+" "+a.id)).sort((a,b)=>accMP(a)-accMP(b)).slice(0,5);
+ if(!related.length&&!acc.length)return "";
+ return `<div class="quickFind">${related.map(k=>`<button data-play="${k}"><small>Способ · ${BRN[k.split(".")[0]]}</small>${esc(playName(k))}</button>`).join("")}${acc.map(a=>`<button data-foundacc="${esc(a.id)}"><small>Аксессуар · ${S.acc[a.id]?.o?"есть":RN[accR(a)]}</small>${esc(a.n)}</button>`).join("")}</div>`
+}
+document.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-foundacc]");if(!btn)return;
+ expandedAcc=btn.dataset.foundacc;S.ui.af="all";$("aq").value=expandedAcc;go("acc");
+ $("accList").querySelector(".acLine")?.scrollIntoView({block:"start"})
+});
+
 function automatic(br){
  const d=S.api||{},s=d.sk||{},has=id=>!!S.done[id];
  switch(br){
@@ -1902,7 +2298,7 @@ function playCard(br){
  const gate=br==="for"&&i>0&&S.api?.sk?.foraging<12?"Сначала нужен Foraging 12. Открой «До Galatea».":br==="for"&&i===4&&S.api?.hotf!=null&&S.api.hotf<37000?"Пока не хватает опыта HotF до уровня 4. Выбери «HotF и монеты».":br==="fish"&&i===3&&S.api?.sk?.combat<22?"Сейчас закрыто. Для Crimson Isle нужен Combat 22.":br==="farm"&&S.api?.sbl<5?"Сначала нужен SkyBlock 5 для Garden.":br==="rift"&&i===1&&S.api?.sbl<12?"Для входа нужен SkyBlock 12.":"";
  return `<div class="topicBar">${PLAYS[br].map((p,j)=>`<button data-play="${br}.${j}" aria-pressed="${i===j}">${p[0]}</button>`).join("")}<button data-play="${br}.auto">Авто</button></div>
  <section class="focusBox tactic" style="--branch:${BRC[br]}"><div class="kicker">${BRN[br]} · ${show?esc(show.n):selected<0&&S.choices?.[br]==null?"по прогрессу":tag}</div>
- <h2>${name}</h2>${gate?`<p class="gate">${gate}</p>`:""}<p>${how}</p>
+ <h2>${name}</h2>${gate?`<p class="gate">${gate}</p>`:""}<p>${how}</p>${labButtons(br,i)}
  <div class="pairs"><div><b>Почему выгодно</b><p>${why}</p></div><div><b>Когда сменить способ</b><p>${swap}</p></div></div>
  ${show?`<p class="itemFocus"><b>${esc(show.n)}</b> · ${esc(show.how?.join(" · ")||show.h||show.y)} ${(show.req||[]).map(r=>esc(reqState(r).txt)).join(" · ")}</p>`:""}
  <div class="topicBar">${related.split(" ").map(byTask).filter(Boolean).map(t=>`<button data-go="${t.id}">${S.done[t.id]?"✓ ":""}${esc(t.n)} ↗</button>`).join("")}</div>
@@ -1952,12 +2348,12 @@ function toolbar(){
 }
 function catalog(q){
  let list=q?T:mode==="week"?weekly():mode==="own"?T.filter(t=>t.c):T;
- const words=q.split(/\s+/);
+ const match=lookup(q);
  list=list.filter(t=>{
  const hay=[t.n,t.y,t.h,t.slot,PLAYS[t.b]?.[playOf(t.b,t.id)]?.slice(0,2).join(" "),BR[t.b]?.[0],t.how,t.easy,t.rec,t.res,S.notes[t.id]].join(" ").toLowerCase();
- return words.every(w=>hay.includes(w))&&(fS==="all"||t.s===fS)&&(!S.ui.hide||!S.done[t.id]);
+ return match(hay)&&(fS==="all"||t.s===fS)&&(!S.ui.hide||!S.done[t.id]);
  });
- return `<div class="modes"><select id="stageFilter" aria-label="Стадия">${Object.entries({all:"Все стадии",...ST}).map(([k,n])=>`<option value="${k}" ${fS===k?"selected":""}>${n}</option>`).join("")}</select><button id="unfinished" aria-pressed="${!!S.ui.hide}">Только незавершённые</button></div>
+ return `${quickFind(q)}<div class="modes"><select id="stageFilter" aria-label="Стадия">${Object.entries({all:"Все стадии",...ST}).map(([k,n])=>`<option value="${k}" ${fS===k?"selected":""}>${n}</option>`).join("")}</select><button id="unfinished" aria-pressed="${!!S.ui.hide}">Только незавершённые</button></div>
  ${!q&&mode==="week"&&weekly().length?`<details><summary>Рецепты на неделю</summary>${shopping()}</details>`:""}
  ${mode==="list"?'<p class="hint">Процент в шапке учитывает основной маршрут и твои задачи. Здесь есть и дополнительные цели.</p>':""}
  <section class="trk"><div class="trkh"><h3>Задачи · ${list.length}</h3></div><div class="tl">${list.map(t=>row(t,false)).join("")||`<p class="empty">${!q&&mode==="week"&&!S.wk.length?"Открой задачу и нажми «В цели недели».":!q&&mode==="own"&&!S.ct.length?"Нажми + рядом с поиском, чтобы добавить задачу.":"По этим фильтрам ничего нет."}</p>`}</div></section>`;
@@ -2141,12 +2537,12 @@ function sellRender(){
  <table class="tbl stack"><thead><tr><th>Предмет</th><th class="n">Кол-во</th><th class="n">Цена</th><th class="n">Итого</th></tr></thead><tbody>${rows.slice(0,15).map(r=>`<tr><td data-l="Предмет">${esc(r.n)}${r.keep?' <span class="tag wk">нужно для цели</span>':""}</td><td data-l="Кол-во" class="n">${num(r.q)}</td><td data-l="Цена" class="n">${short(r.pr)}</td><td data-l="Итого" class="n"${r.keep?' style="color:var(--mut)"':""}>${short(r.tot)}</td></tr>`).join("")}</tbody></table>
  <p class="note">Учитываются мешки, инвентарь, Ender Chest, рюкзаки и гардероб. Предметы для твоих целей из калькулятора не входят в сумму. Проверь, что не продаёшь нужный гир.</p>`;
 }
-function bestRate(){const by={};S.log.forEach(x=>{const b=by[x.m]=by[x.m]||{c:0,min:0};b.c+=x.c;b.min+=x.min});let best=null;for(const m in by){const r=by[m].c/(by[m].min/60);if(!best||r>best.r)best={m,r}}return best}
+function bestRate(){const by={};S.log.forEach(x=>{const b=by[x.m]=by[x.m]||{c:0,min:0};b.c+=x.c;b.min+=x.min});let best=null;for(const m in by){const r=by[m].c/(by[m].min/60);if(r>0&&(!best||r>best.r))best={m,r}}return best}
 function saveRender(){
  const el=$("saveGoal");if(!el)return;
  const have=S.inv?S.inv.coins:null,G=goals().map(g=>({g,need:(g.res.find(([n])=>/^монеты$/i.test(n))||[0,0])[1]})).filter(x=>x.need>0);
  if(!G.length){el.innerHTML='<p class="note" style="margin:0">Добавь цель с монетами в «Ещё → Калькулятор» — тут появится, сколько осталось накопить.</p>';return}
- const br=bestRate(),nm=br?(M.find(m=>m.id===br.m)||{n:"Другое"}).n:"";
+ const br=bestRate(),nm=br?logName(br.m):"";
  el.innerHTML=G.map(({g,need})=>{const left=Math.max(0,need-(have||0)),pct=have!=null?Math.min(100,Math.round((have||0)/need*100)):0;
   return `<div style="margin-bottom:10px"><div class="dhead" style="margin:0"><span><b>${esc(g.n)}</b></span><span>нужно ${short(need)}</span>${have!=null?`<span>${left?"не хватает <b>"+short(left)+"</b>":"<b style='color:var(--u)'>хватает ✔</b>"}</span>`:""}${left&&br?`<span>≈ ${fmtDur(left/br.r*36e5)} на «${esc(nm)}»</span>`:""}</div><div class="wkbar"><i style="width:${pct}%;background:var(--gold)"></i></div></div>`}).join("")
  +(have==null?'<p class="note" style="margin:0">Синхронизируйся с API, чтобы подставить твои монеты (кошелёк + банк).</p>':"")+(!br?'<p class="note" style="margin:0">Запиши хотя бы одну сессию в «Журнал фарма» — посчитаю время по твоему реальному доходу.</p>':"");
@@ -2234,13 +2630,13 @@ function myRate(mid){const L=S.log.filter(x=>x.m===mid);if(!L.length)return"";co
 function logRender(){
  const opts=M.map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join("")+'<option value="other">Другое</option>';if($("lgM").innerHTML.length<10)$("lgM").innerHTML=opts;
  const by={};S.log.forEach(x=>{const b=by[x.m]=by[x.m]||{c:0,min:0,n:0};b.c+=x.c;b.min+=x.min;b.n++});
- const rows=Object.entries(by).map(([m,b])=>({m,name:(M.find(x=>x.id===m)||{n:"Другое"}).n,...b,r:b.c/(b.min/60)})).sort((a,b)=>b.r-a.r);
+ const rows=Object.entries(by).map(([m,b])=>({m,name:logName(m),...b,r:b.c/(b.min/60)})).sort((a,b)=>b.r-a.r);
  $("lgStats").innerHTML=rows.length?`<table class="tbl"><thead><tr><th>Способ</th><th class="n">Сессий</th><th class="n">Часов</th><th class="n">Монет/ч</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===0?"best":""}"><td>${esc(r.name)}${i===0?" ★":""}</td><td class="n">${r.n}</td><td class="n">${(r.min/60).toFixed(1)}</td><td class="n">${short(r.r)}</td></tr>`).join("")}</tbody></table><p class="note">Всего заработано: <b>${short(S.log.reduce((a,x)=>a+x.c,0))}</b> за ${(S.log.reduce((a,x)=>a+x.min,0)/60).toFixed(1)} ч.</p>`:'<p class="note" style="margin:0">Пока пусто. Запиши первую сессию — здесь появится твой лучший способ.</p>';
- $("lgList").innerHTML=S.log.length?`<table class="tbl stack"><thead><tr><th>Дата</th><th>Способ</th><th class="n">Время</th><th class="n">Монеты</th><th class="n">В час</th><th></th></tr></thead><tbody>${S.log.slice(-30).reverse().map(x=>`<tr><td data-l="Дата">${new Date(x.t).toLocaleDateString("ru-RU")}</td><td data-l="Способ">${esc((M.find(m=>m.id===x.m)||{n:"Другое"}).n)}${x.note?`<br><small style="color:var(--mut)">${esc(x.note)}</small>`:""}</td><td data-l="Время" class="n">${x.min} мин</td><td data-l="Монеты" class="n">${short(x.c)}</td><td data-l="В час" class="n">${short(x.c/(x.min/60))}</td><td><button data-lgdel="${x.id}" style="min-height:34px;font-size:13px">Удалить</button></td></tr>`).join("")}</tbody></table>`:"";
+ $("lgList").innerHTML=S.log.length?`<table class="tbl stack"><thead><tr><th>Дата</th><th>Способ</th><th class="n">Время</th><th class="n">Монеты</th><th class="n">В час</th><th></th></tr></thead><tbody>${S.log.slice(-30).reverse().map(x=>`<tr><td data-l="Дата">${new Date(x.t).toLocaleDateString("ru-RU")}</td><td data-l="Способ">${esc(logName(x.m))}${x.note?`<br><small style="color:var(--mut)">${esc(x.note)}</small>`:""}</td><td data-l="Время" class="n">${num(Math.round(x.min*100)/100)} мин</td><td data-l="Монеты" class="n">${short(x.c)}</td><td data-l="В час" class="n">${short(x.c/(x.min/60))}</td><td><button data-lgdel="${x.id}" style="min-height:34px;font-size:13px">Удалить</button></td></tr>`).join("")}</tbody></table>`:"";
 }
 $("lgAdd").onclick=()=>{const min=Math.round(+$("lgMin").value),c=Math.round(+$("lgC").value);if(!(min>0)||!(c>=0)||$("lgC").value===""){toastMsg("Укажи минуты и сумму монет");return}
  S.log.push({id:"l"+Date.now().toString(36),m:$("lgM").value,min,c,note:$("lgNote").value.trim(),t:Date.now()});if(S.log.length>500)S.log.shift();
- $("lgC").value="";$("lgNote").value="";save();logRender();money();checkAch();toastMsg(`Сессия сохранена: ${short(c/(min/60))}/ч`)};
+ $("lgC").value="";$("lgNote").value="";save();logRender();road();labRefresh();money();checkAch();toastMsg(`Сессия сохранена: ${short(c/(min/60))}/ч`)};
 
 // ---------- history ----------
 function snap(){const k=dkey(),d=T.filter(t=>S.done[t.id]).length,D=S.api;
@@ -2306,6 +2702,7 @@ function coopRender(p){try{
 
 // ---------- extras render ----------
 function extras(){
+ labRefresh();
  try{const n=Object.keys(S.slots||{}).filter(k=>k!==S.pid).length;$("slotSt").textContent=S.pname?`Активный профиль: ${S.pname}. У каждого профиля своё отдельное сохранение${n?` (сохранено ещё: ${n})`:""}.`:"Профиль ещё не выбран: загрузи его через синхронизацию — у каждого профиля будет своё сохранение."}catch(e){}
  mayorRender();snap();wkRender();calRender();accRender();checkAch();
  const v=S.ui.v,sub=S.ui.sub;
