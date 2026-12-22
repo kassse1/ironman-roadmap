@@ -286,3 +286,55 @@ print("const META="+json.dumps(META,ensure_ascii=False,separators=(",",":"))+";"
 
 FORGE={i:int(rr["duration"]) for i,d in idx.items() for rr in d.get("recipes",[]) if rr.get("type")=="forge" and rr.get("duration")}
 print("const FORGE="+json.dumps({k:[nm(k),v] for k,v in sorted(FORGE.items()) if ";" not in k},ensure_ascii=False,separators=(",",":"))+";")
+
+# ---- minions ----
+def _norm(cells):
+    o={}
+    for v in cells:
+        if not v:continue
+        a,_,q=v.rpartition(":") if re.search(r":\d+(\.\d+)?$",v) else (v,"","1")
+        o[a]=o.get(a,0)+int(float(q or 1))
+    return o
+_npc={}
+for i,d in idx.items():
+    for rr in d.get("recipes",[]):
+        if rr.get("type")=="npc_shop" and re.search(r"_GENERATOR_\d+",rr["result"]):
+            _npc.setdefault(rr["result"].split(":")[0],(_norm(rr["cost"]),clean(d["displayname"]).replace(" (NPC)","")))
+def _craft(i):
+    d=idx.get(i)
+    if not d:return None
+    rr=d.get("recipe") or next((x for x in d.get("recipes") or [] if x and x.get("type")=="crafting"),None)
+    if not rr or int(rr.get("count") or 1)!=1:return None
+    return _norm([rr.get(a+b) for a in "ABC" for b in "123"])
+def _raw(i,depth=0):
+    r_=_craft(i) if (i.startswith("ENCHANTED_") or i.endswith("_BLOCK") or i=="CONCENTRATED_STONE") and depth<4 else None
+    if r_ and len(r_)==1:
+        b,q=next(iter(r_.items()));bb,m=_raw(b,depth+1);return bb,m*q
+    return i,1
+MIN={};RAW={}
+fams=sorted({k.rsplit("_GENERATOR_",1)[0] for k in idx if re.search(r"_GENERATOR_\d+$",k)})
+for f in fams:
+    T_=[]
+    for t in range(1,13):
+        k=f"{f}_GENERATOR_{t}";d=idx.get(k)
+        if not d:break
+        npc="";c=_craft(k)
+        if not c and k in _npc:c,npc=_npc[k]
+        m=re.search(r"Actions: ([\d.]+)s"," ".join(clean(x) for x in d["lore"]))
+        L=[[a,q] for a,q in (c or {}).items() if "_GENERATOR_" not in a and not re.match(r"^(WOOD|STONE|IRON|GOLD|DIAMOND)_(PICKAXE|AXE|HOE|SPADE|SWORD)$|^FISHING_ROD$|^SHEARS$|^BOW$",a)]
+        for a,_q in L:
+            b,mm=_raw(a)
+            if mm>1:RAW[a]=[b,mm]
+        T_.append([float(m.group(1)) if m else 0,L if c else 0]+([npc] if npc else []))
+    MIN[f]=[clean(idx[f+"_GENERATOR_1"]["displayname"]).replace(" Minion I",""),(idx[f+"_GENERATOR_1"].get("crafttext") or "").replace("Requires: ",""),T_]
+for k in list(SRCDB):
+    b,mm=_raw(k)
+    if mm>1:RAW[k]=[b,mm]
+for b in {v[0] for v in RAW.values()}:
+    for i in idx:
+        if i.startswith("ENCHANTED_") and i not in RAW:
+            pass
+MN={a:nm(a) for f in MIN.values() for t in f[2] for a,_ in (t[1] or [])}
+for v in RAW.values():MN[v[0]]=nm(v[0])
+J=lambda o:re.sub(r"\b(LOG(?:_2)?|INK_SACK|RAW_FISH|SAND|DOUBLE_PLANT|RED_ROSE|STONE|HUGE_MUSHROOM_1)-(\d+)",r"\1:\2",json.dumps(o,ensure_ascii=False,separators=(",",":")))
+print("const MIN="+J(MIN)+";");print("const RAWOF="+J(RAW)+";");print("const MNAME="+J(MN)+";")
