@@ -338,3 +338,33 @@ MN={a:nm(a) for f in MIN.values() for t in f[2] for a,_ in (t[1] or [])}
 for v in RAW.values():MN[v[0]]=nm(v[0])
 J=lambda o:re.sub(r"\b(LOG(?:_2)?|INK_SACK|RAW_FISH|SAND|DOUBLE_PLANT|RED_ROSE|STONE|HUGE_MUSHROOM_1)-(\d+)",r"\1:\2",json.dumps(o,ensure_ascii=False,separators=(",",":")))
 print("const MIN="+J(MIN)+";");print("const RAWOF="+J(RAW)+";");print("const MNAME="+J(MN)+";")
+
+# ---- pets ----
+_pc=json.load(open(REPO+"/constants/pets.json"))
+PETS={};PETRAW={}
+def _pr(a):
+    b,mm=_raw(a)
+    if mm>1:PETRAW[a]=[b,mm]
+    MN[a]=nm(a);MN[b]=nm(b)
+for k in sorted({k.split(";")[0] for k,d in idx.items() if re.match(r".+;\d$",k) and "[Lvl" in clean(d["displayname"])}):
+    rs=[i for i in range(6) if f"{k};{i}" in idx]
+    if not rs or k=="GOLD_GOLEM":continue
+    e=idx[f"{k};{rs[0]}"];kat={}
+    for i in rs:
+        for r_ in idx[f"{k};{i}"].get("recipes") or []:
+            if r_ and r_.get("type")=="katgrade":
+                it=[[x.rpartition(":")[0] if re.search(r":\d+$",x) else x,int(x.rpartition(":")[2]) if re.search(r":\d+$",x) else 1] for x in r_.get("items",[])]
+                kat[i]=[r_["coins"],it,r_["time"]]
+                for a,_ in it:_pr(a)
+    c=_craft(f"{k};{rs[0]}");o=[rs]
+    ent={"n":re.sub(r"^\[Lvl .*?\] ","",clean(e["displayname"])),"r":rs}
+    if kat:ent["k"]=kat
+    if c:
+        ent["c"]=[[a,q] for a,q in c.items()]
+        for a in c:_pr(a)
+        ent["q"]=re.sub(r"^Requires:? ","",e.get("crafttext") or "")
+    PETS[k]=ent
+print("const PETS="+J(PETS)+";")
+print("const PETRAW="+J(PETRAW)+";Object.assign(RAWOF,PETRAW);")
+print("Object.assign(MNAME,"+J({k:v for k,v in MN.items()})+");")
+print("const PXP="+J(_pc["pet_levels"])+";")
