@@ -244,13 +244,13 @@ P4=lambda pre:[pre+"_HELMET",pre+"_CHESTPLATE",pre+"_LEGGINGS",pre+"_BOOTS"]
 def piece(i,*pres):return [p[i] for p in map(P4,pres)]
 META={
 "cmb":[
- {"n":"Старт: до данжей","w":"Hub, Spider's Den, The End, F1–F2","tip":"Ender Armor в The End даёт двойные статы. Dragon Armor (Young — скорость, Unstable — крит) собирается из фрагментов драконов.","s":[
+ {"n":"Старт: до данжей","w":"Hub, Spider's Den, The End, F1–F2","tip":"Проще всего Golem. Ender Armor удваивает статы на острове The End (нужен Combat 12). Unstable Dragon — Combat 16, даёт крит и собирается из фрагментов.","s":[
   ["Оружие",["HYPER_CLEAVER","ASPECT_OF_THE_END","SUPER_CLEAVER","CLEAVER"]],
   ["Шлем",piece(0,"UNSTABLE_DRAGON","YOUNG_DRAGON","END","GOLEM_ARMOR")],["Нагрудник",piece(1,"UNSTABLE_DRAGON","YOUNG_DRAGON","END","GOLEM_ARMOR")],
   ["Поножи",piece(2,"UNSTABLE_DRAGON","YOUNG_DRAGON","END","GOLEM_ARMOR")],["Ботинки",piece(3,"UNSTABLE_DRAGON","YOUNG_DRAGON","END","GOLEM_ARMOR")]]},
- {"n":"Ранние данжи F3–F6 (Berserk)","w":"Catacombs F3–F6","tip":"Мета: 3/4 Shadow Assassin + Zombie Soldier Chestplate. Части SA дают силу и крит-урон, а нагрудник Zombie Soldier — больше HP и защиты. Нет его — бери Zombie Knight Chestplate, он дешёвый и тоже с F3.","s":[
+ {"n":"Ранние данжи F3–F6 (Berserk)","w":"Catacombs F3–F6","tip":"Цель — 3/4 Shadow Assassin + Zombie Soldier Chestplate. Нагрудник Shadow Assassin по статам лучше, но это около 0,5% из Bedrock-сундука F5, и открыть его стоит 6 млн. Zombie Soldier падает с обычных мобов (2,5%) и надевается с Catacombs 9, поэтому его носят, пока не выпадет свой. Zombie Knight крепче, но нужен Catacombs 14.","s":[
   ["Оружие",["GIANT_CLEAVER","HYPER_CLEAVER"]],
-  ["Шлем",["SHADOW_ASSASSIN_HELMET"]],["Нагрудник",["ZOMBIE_SOLDIER_CHESTPLATE","SHADOW_ASSASSIN_CHESTPLATE","ZOMBIE_KNIGHT_CHESTPLATE"]],
+  ["Шлем",["SHADOW_ASSASSIN_HELMET"]],["Нагрудник",["SHADOW_ASSASSIN_CHESTPLATE","ZOMBIE_KNIGHT_CHESTPLATE","ZOMBIE_SOLDIER_CHESTPLATE"]],
   ["Поножи",["SHADOW_ASSASSIN_LEGGINGS"]],["Ботинки",["SHADOW_ASSASSIN_BOOTS"]]]},
  {"n":"Поздно: F7","w":"Catacombs F6–F7","tip":"Giant's Sword — гринди F6 с RNG Meter на него. Necron и Hyperion — только F7.","s":[
   ["Оружие",["HYPERION","GIANTS_SWORD","GIANT_CLEAVER"]],["Шлем",["POWER_WITHER_HELMET"]],["Нагрудник",["POWER_WITHER_CHESTPLATE"]],["Поножи",["POWER_WITHER_LEGGINGS"]],["Ботинки",["POWER_WITHER_BOOTS"]]]}],
@@ -283,3 +283,6 @@ for b,L in META.items():
             sl.append([nm(i) if i in idx else (miss.append(i) or i) for i in sl[1]])
 if miss:sys.stderr.write("META missing: "+",".join(miss)+"\n")
 print("const META="+json.dumps(META,ensure_ascii=False,separators=(",",":"))+";")
+
+FORGE={i:int(rr["duration"]) for i,d in idx.items() for rr in d.get("recipes",[]) if rr.get("type")=="forge" and rr.get("duration")}
+print("const FORGE="+json.dumps({k:[nm(k),v] for k,v in sorted(FORGE.items()) if ";" not in k},ensure_ascii=False,separators=(",",":"))+";")
