@@ -368,3 +368,21 @@ print("const PETS="+J(PETS)+";")
 print("const PETRAW="+J(PETRAW)+";Object.assign(RAWOF,PETRAW);")
 print("Object.assign(MNAME,"+J({k:v for k,v in MN.items()})+");")
 print("const PXP="+J(_pc["pet_levels"])+";")
+
+# ---- profile viewer ----
+import base64
+_ec=json.load(open(REPO+"/constants/essencecosts.json"));STARS={}
+for k,v in _ec.items():
+    L=[]
+    for t in range(1,6):
+        if str(t) not in v:break
+        L.append([v[str(t)],[[x.rpartition(":")[0],int(x.rpartition(":")[2])] for x in (v.get("items") or {}).get(str(t),[])]])
+    if L:STARS[k]=[v["type"],[x if x[1] else x[0] for x in L]]
+print("const STARS="+J(STARS)+";")
+PTEX={}
+for k,p_ in PETS.items():
+    for t in reversed(p_["r"]):
+        m=re.search(r'Value:"([^"]+)"',idx[f"{k};{t}"].get("nbttag",""))
+        u=m and re.search(rb"texture/([0-9a-f]+)",base64.b64decode(m.group(1)+"=="))
+        if u:PTEX[k]=u.group(1).decode();break
+print("const PTEX="+J(PTEX)+";")
